@@ -25,7 +25,7 @@ async def main() -> int:
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             init = await session.initialize()
-            print("Connected:", init.serverInfo.name, init.protocolVersion)
+            print("Connected:", init.server_info.name, init.protocol_version)
             tools = await session.list_tools()
             print("Tools:", len(tools.tools), [t.name for t in tools.tools])
             result = await session.call_tool(

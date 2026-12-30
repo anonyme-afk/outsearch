@@ -306,6 +306,14 @@ outsearch/
 
 ---
 
+## État de livraison (v0.1.0)
+
+- 61 tests pytest verts.
+- MCP stdio et HTTP streamable validés avec le client MCP officiel (protocole 2025-11-25).
+- Benchmark réel : 29 requêtes, Precision@10 0,907, nDCG@10 0,912, MRR 0,983 (voir `BENCHMARKS.md`).
+- Docker Compose fourni mais non exécuté dans l'environnement de build (Docker absent).
+- Détail complet des critères et limites : `docs/DELIVERY_CHECKLIST.md`.
+
 ## Licence
 
 Apache 2.0. Voir `LICENSE`.

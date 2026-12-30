@@ -7,7 +7,7 @@ from urllib.parse import quote_plus
 
 from ..errors import ProviderError
 from ..models import SearchResult
-from .base import BaseProvider, apply_domain_filter
+from .base import BaseProvider, apply_domain_filter, relevance_guard
 
 _API = "https://{lang}.wikipedia.org/w/api.php"
 
@@ -57,7 +57,10 @@ class WikipediaProvider(BaseProvider):
                     metadata={"language": lang},
                 )
             )
-        return apply_domain_filter(results, domains)[:limit]
+        relevant = relevance_guard(query, apply_domain_filter(results, domains))
+        if not relevant:
+            raise ProviderError("Wikipedia returned only off-topic results")
+        return relevant[:limit]
 
 
 def _strip_html(text: str) -> str:
