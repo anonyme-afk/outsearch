@@ -142,3 +142,21 @@ async def test_job_registry_reports_missing_result() -> None:
     snapshot = job.snapshot()
     assert snapshot["status"] == "completed"
     assert snapshot["has_result"] is False
+
+
+@pytest.mark.asyncio
+async def test_job_cancel_before_start_closes_coroutine() -> None:
+    from outsearch.jobs import JobRegistry
+
+    registry = JobRegistry()
+    job = registry.create("research")
+
+    async def slow():
+        await asyncio.sleep(10)
+
+    registry.start(job, slow())
+    assert registry.cancel(job.id) is True
+    await asyncio.sleep(0.02)
+    snapshot = job.snapshot()
+    assert snapshot["status"] == "cancelled"
+    assert snapshot["progress"] == "cancelled"

@@ -21,6 +21,7 @@ class Job:
     progress: str = "queued"
     cancel_event: asyncio.Event = field(default_factory=asyncio.Event)
     task: asyncio.Task[Any] | None = None
+    coro: Any | None = None
 
     def snapshot(self) -> dict[str, Any]:
         return {
@@ -55,10 +56,12 @@ class JobRegistry:
         return self._jobs.get(job_id)
 
     def start(self, job: Job, coro: Any) -> Job:
+        job.coro = coro
+
         async def runner() -> None:
             try:
                 job.progress = "running"
-                job.result = await coro
+                job.result = await job.coro
                 if job.cancel_event.is_set():
                     job.status = "cancelled"
                     job.progress = "cancelled"
@@ -74,6 +77,7 @@ class JobRegistry:
                 job.progress = "failed"
                 job.error = str(exc)[:500]
             finally:
+                job.coro = None
                 job.updated_at = time.time()
 
         job.task = asyncio.create_task(runner())
@@ -84,9 +88,18 @@ class JobRegistry:
         if job is None:
             return False
         job.cancel_event.set()
+        was_queued = job.progress == "queued"
         if job.task is not None and not job.task.done():
             job.task.cancel()
+        if was_queued:
+            # Cancelled before the runner started: close the pending coroutine
+            # so Python does not emit "coroutine was never awaited".
+            pending = job.coro
+            if pending is not None and hasattr(pending, "close"):
+                pending.close()
+            job.coro = None
         job.status = "cancelled"
+        job.progress = "cancelled"
         job.updated_at = time.time()
         return True
 

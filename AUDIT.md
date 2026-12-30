@@ -20,6 +20,7 @@ Audit du dépôt `outsearch` v0.1.0 : bugs, trous de sécurité, qualité, cohé
 | 12 | Comparaison de jeton non constante | Timing attack théorique sur l'auth HTTP | `hmac.compare_digest` |
 | 13 | Progression des jobs figée | `progress` restait « running » après complétion | Statuts `completed`/`failed`/`cancelled` propagés |
 | 14 | Timeout fournisseur trop agressif (7 s) | DuckDuckGo et arXiv tronqués alors qu'ils répondent en 8-10 s | Retour à 12 s, le retour anticipé (grâce 4 s) borne la latence |
+| 15 | Annulation d'un job avant démarrage | Coroutine jamais attendue (fuite + avertissement Python) | Coroutine fermée proprement, statut/progression `cancelled` |
 
 ## 2. Nettoyage
 
@@ -30,6 +31,7 @@ Audit du dépôt `outsearch` v0.1.0 : bugs, trous de sécurité, qualité, cohé
 ## 3. Vérifications effectuées
 
 - `python -m pytest` : **69 tests verts** (61 + 8 tests de non-régression).
+- Annulation de job testée avant et après démarrage, sans fuite de coroutine.
 - Serveur MCP stdio : 19 outils, schémas présents, `block_ads` par défaut `true` sur `web_extract`, `batch_extract`, `web_scrape`, `web_crawl`.
 - `private_search` synchrone : retour en 0,05 s.
 - Extraction réelle avec `block_ads` : `trafilatura+adclean`, fallback testé.
