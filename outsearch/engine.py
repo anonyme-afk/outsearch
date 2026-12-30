@@ -234,6 +234,7 @@ class OutsearchEngine:
         }
         payload["provider_responses"] = outcome.provider_responses
         payload["errors"] = outcome.errors
+        payload["stats"] = {**outcome.stats, "errors": outcome.errors[:5]}
         payload["notice"] = _UNTRUSTED_NOTICE
         return payload
 
