@@ -89,6 +89,22 @@ def _best_excerpt(query: str, text: str) -> str:
     return best[:400]
 
 
+def _significant_numbers(text: str) -> set[str]:
+    """Numeric values that can represent a factual claim (exclude bare years and 1-digit numbers)."""
+    values: set[str] = set()
+    for match in _NUMBER_RE.finditer(text.lower()):
+        raw = match.group(0).strip()
+        digits = "".join(ch for ch in raw if ch.isdigit() or ch in ".,")
+        if not digits:
+            continue
+        if re.fullmatch(r"(?:19|20)\d{2}", digits):
+            continue  # bare year: context, not a conflicting measurement
+        if len(digits.replace(".", "").replace(",", "")) <= 1:
+            continue
+        values.add(raw)
+    return values
+
+
 class SourceVerifier:
     def __init__(self, *, similarity_threshold: float = 0.86) -> None:
         self.similarity_threshold = similarity_threshold
@@ -199,25 +215,25 @@ class SourceVerifier:
             for right in clusters[i + 1 :]:
                 left_text = " ".join(f"{m.title}. {m.snippet} {m.content[:1200]}" for m in left["members"])
                 right_text = " ".join(f"{m.title}. {m.snippet} {m.content[:1200]}" for m in right["members"])
-                left_numbers = set(_NUMBER_RE.findall(left_text.lower()))
-                right_numbers = set(_NUMBER_RE.findall(right_text.lower()))
+                left_numbers = _significant_numbers(left_text)
+                right_numbers = _significant_numbers(right_text)
                 shared_terms = _key_terms(left_text) & _key_terms(right_text)
                 if not shared_terms:
                     continue
                 conflicting_numbers = (left_numbers - right_numbers) and (right_numbers - left_numbers)
                 left_neg = bool(_NEGATION_RE.search(left_text))
                 right_neg = bool(_NEGATION_RE.search(right_text))
-                if conflicting_numbers and len(shared_terms) >= 2:
+                if conflicting_numbers and len(shared_terms) >= 3:
                     contradictions.append(
                         {
                             "source_a": left["id"],
                             "source_b": right["id"],
                             "shared_terms": sorted(list(shared_terms))[:6],
-                            "reason": "different numeric values for overlapping terms",
+                            "reason": "different measurable numeric values for overlapping terms",
                             "status": "needs_review",
                         }
                     )
-                elif len(shared_terms) >= 4 and left_neg != right_neg:
+                elif len(shared_terms) >= 5 and left_neg != right_neg:
                     contradictions.append(
                         {
                             "source_a": left["id"],

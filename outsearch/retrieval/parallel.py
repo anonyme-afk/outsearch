@@ -81,6 +81,8 @@ class ParallelRetrievalEngine:
             "wikipedia": TokenBucket(2.0, 3),
             "github": TokenBucket(1.0, 2),
             "arxiv": TokenBucket(0.5, 1),
+            "stackexchange": TokenBucket(1.5, 2),
+            "hackernews": TokenBucket(2.0, 3),
         }
 
     async def retrieve(
@@ -125,13 +127,22 @@ class ParallelRetrievalEngine:
             return outcome
 
         pending = set(tasks)
+        first_result_at: float | None = None
         while pending:
             remaining = deadline - time.perf_counter()
             if remaining <= 0:
                 outcome.errors.append({"provider": "engine", "error": "overall retrieval deadline exceeded"})
                 break
+            # Once we already have useful results, don't wait forever on slow/failing
+            # providers: give them a short grace period, then return what we have.
+            grace = None
+            if outcome.results and first_result_at is not None:
+                grace = max(0.0, 4.0 - (time.perf_counter() - first_result_at))
+                remaining = min(remaining, grace)
             done, pending = await asyncio.wait(pending, timeout=remaining, return_when=asyncio.FIRST_COMPLETED)
             if not done:
+                if outcome.results:
+                    outcome.errors.append({"provider": "engine", "error": f"returned early after grace period with {len(pending)} slow task(s) pending"})
                 break
             for task in done:
                 provider_name, query = task_meta[task]
@@ -164,6 +175,8 @@ class ParallelRetrievalEngine:
                         "error_code": response.error_code,
                     }
                 )
+                if response.results and first_result_at is None:
+                    first_result_at = time.perf_counter()
                 outcome.results.extend(response.results)
                 # Track which providers actually produced results so the router can
                 # learn to avoid chronically failing ones.

@@ -33,15 +33,19 @@ def _clean_extracted_text(text: str) -> str:
     """Strip Markdown/URL artifacts so extractive answers contain readable prose."""
     if not text:
         return ""
-    # Remove fenced code blocks and images/links markdown.
+    # Remove fenced code blocks and images.
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
-    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
-    # Remove Wikipedia-style reference superscripts and raw URLs.
+    # Wikipedia-style references: [\[7\]](https://...#cite_note-...) and <sup>...</sup>.
     text = re.sub(r"<sup>.*?</sup>", "", text, flags=re.S)
+    text = re.sub(r"\[\\?\[\d+\\?\]\]\([^)]*\)", "", text)
+    text = re.sub(r"\\?\[\d+\\?\]", "", text)
+    # Generic markdown links -> label, then raw URLs.
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"https?://\S+", "", text)
-    text = re.sub(r"\[\d+\]", "", text)
-    return text
+    text = re.sub(r"\(\s*\)", "", text)
+    text = re.sub(r"\s{2,}", " ", text)
+    return text.strip()
 
 
 def _looks_like_boilerplate(sentence: str) -> bool:

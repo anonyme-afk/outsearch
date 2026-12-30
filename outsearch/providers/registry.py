@@ -9,6 +9,8 @@ from .html_engines import DuckDuckGoProvider, BingProvider, EcosiaProvider
 from .wikipedia import WikipediaProvider
 from .github import GitHubProvider
 from .arxiv import ArxivProvider
+from .stackexchange import StackExchangeProvider
+from .hackernews import HackerNewsProvider
 from .searxng import SearXNGProvider
 from .commercial import TavilyProvider, ExaProvider, FirecrawlProvider, BraveProvider
 
@@ -19,6 +21,8 @@ _FREE = [
     WikipediaProvider,
     GitHubProvider,
     ArxivProvider,
+    StackExchangeProvider,
+    HackerNewsProvider,
     SearXNGProvider,
 ]
 _COMMERCIAL = [TavilyProvider, ExaProvider, FirecrawlProvider, BraveProvider]

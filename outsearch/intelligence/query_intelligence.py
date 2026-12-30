@@ -215,14 +215,14 @@ def expand_query(query: str, intent: SearchIntent, keywords: list[str]) -> list[
 
 
 _PROVIDER_HINTS: dict[SearchIntent, list[str]] = {
-    SearchIntent.NEWS: ["duckduckgo", "bing", "ecosia", "searxng", "brave"],
+    SearchIntent.NEWS: ["duckduckgo", "ecosia", "hackernews", "searxng", "brave"],
     SearchIntent.SCIENTIFIC: ["arxiv", "wikipedia", "duckduckgo", "bing"],
-    SearchIntent.TECHNICAL: ["duckduckgo", "bing", "github", "wikipedia", "searxng"],
+    SearchIntent.TECHNICAL: ["duckduckgo", "stackexchange", "github", "wikipedia", "searxng"],
     SearchIntent.DOCUMENTARY: ["wikipedia", "duckduckgo", "bing", "searxng"],
     SearchIntent.COMPANY: ["wikipedia", "duckduckgo", "bing", "ecosia", "searxng"],
     SearchIntent.PRODUCT: ["duckduckgo", "bing", "ecosia", "searxng", "brave"],
     SearchIntent.SEMANTIC: ["duckduckgo", "bing", "wikipedia", "searxng"],
-    SearchIntent.DEEP: ["duckduckgo", "bing", "wikipedia", "arxiv", "ecosia"],
+    SearchIntent.DEEP: ["duckduckgo", "ecosia", "wikipedia", "arxiv", "hackernews"],
     SearchIntent.PRIVATE: [],
     SearchIntent.NAVIGATIONAL: ["duckduckgo", "bing", "searxng"],
     SearchIntent.FACTUAL: ["wikipedia", "duckduckgo", "bing", "ecosia", "searxng"],

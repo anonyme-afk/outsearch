@@ -58,10 +58,10 @@ class ProviderConfig:
 class SearchConfig:
     default_limit: int = 10
     max_limit: int = 50
-    provider_timeout_s: float = 12.0
-    total_timeout_s: float = 30.0
+    provider_timeout_s: float = 7.0
+    total_timeout_s: float = 22.0
     max_concurrency: int = 8
-    retries: int = 2
+    retries: int = 1
     backoff_base_s: float = 0.4
     searx_url: str | None = None
     ddg_enabled: bool = True
@@ -70,6 +70,8 @@ class SearchConfig:
     wikipedia_enabled: bool = True
     github_enabled: bool = True
     arxiv_enabled: bool = True
+    stackexchange_enabled: bool = True
+    hackernews_enabled: bool = True
     optional_commercial: bool = True
 
 

@@ -28,7 +28,8 @@ Ce n'est pas un wrapper autour de Tavily, Exa ou Firecrawl : le cœur (routage, 
 
 - **Query Intelligence** : classification d'intention (factuelle, actualité, scientifique, technique, documentaire, entreprise, produit, sémantique, approfondie, privée, navigationnelle), fraîcheur, complexité.
 - **Routage adaptatif** : sélection dynamique des sources selon l'intention, la latence, la fiabilité observée et le coût. Aucune source interrogée systématiquement.
-- **Récupération parallèle asynchrone** : multi-requêtes, retries avec backoff, timeouts, rate limiting, cache TTL, annulation.
+- **Récupération parallèle asynchrone** : multi-requêtes, retries avec backoff, timeouts, rate limiting, cache TTL, annulation, retour anticipé dès que des résultats pertinents existent.
+- **Fournisseurs gratuits sans clé** : DuckDuckGo, Ecosia, Wikipédia, GitHub, arXiv, StackExchange, Hacker News, SearXNG (optionnel).
 - **Classement hybride** : BM25 + similarité vectorielle + RRF + fraîcheur + qualité de source + diversité de domaines + déduplication exacte et quasi-dupliquée.
 - **Extraction profonde** : HTML, pages JavaScript (Playwright optionnel), PDF, JSON, Markdown, texte ; fallback automatique Trafilatura → readability → HTML.
 - **Filtrage publicitaire (`block_ads`, activé par défaut)** : listes EasyList/EasyPrivacy + interception réseau Playwright (`page.route`), nettoyage HTML des nœuds publicitaires, fallback automatique sans bloqueur si un site refuse de s'afficher, abandon propre si l'accès reste refusé.
@@ -79,7 +80,7 @@ export OUTSEARCH_BEARER_TOKEN="change-me"     # PowerShell : $env:OUTSEARCH_BEAR
 outsearch --transport streamable-http --host 127.0.0.1 --port 8765
 ```
 
-> Aucune clé API n'est nécessaire. DuckDuckGo, Ecosia, Wikipédia, GitHub et arXiv fonctionnent sans clé.
+> Aucune clé API n'est nécessaire. DuckDuckGo, Ecosia, Wikipédia, GitHub, arXiv, StackExchange et Hacker News fonctionnent sans clé.
 
 ---
 
