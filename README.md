@@ -8,7 +8,7 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2025--11--25-6E56CF">
   <img alt="Licence" src="https://img.shields.io/badge/Licence-Apache%202.0-green">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-70%20passing-brightgreen">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-72%20passing-brightgreen">
   <img alt="Clés API" src="https://img.shields.io/badge/API%20keys-optional-blue">
   <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-orange">
 </p>
@@ -124,7 +124,7 @@ pip install -e ".[server]"
 Vérifier :
 
 ```bash
-python -m pytest -q        # 70 tests
+python -m pytest -q        # 72 tests
 outsearch --help
 ```
 
@@ -475,7 +475,7 @@ outsearch/
 │   ├── mcp/              # serveur MCP (stdio + HTTP)
 │   ├── api/              # API REST minimale
 │   └── benchmarks/       # jeu de requêtes, métriques, harnais
-├── tests/                # 70 tests (unitaires, intégration, non-régression)
+├── tests/                # 72 tests (unitaires, intégration, non-régression)
 ├── docs/                 # INSTALL, MCP_CLAUDE_CODE, DELIVERY_CHECKLIST
 ├── scripts/              # demo, smoke MCP, serveur, benchmarks
 ├── docker/               # configuration SearXNG
@@ -514,7 +514,7 @@ outsearch/
 
 ## État de livraison (v0.1.0)
 
-- **70 tests pytest verts** (dont 9 tests de non-régression issus de l'audit).
+- **72 tests pytest verts** (dont 9 tests de non-régression issus de l'audit).
 - **MCP stdio et HTTP streamable** validés avec le client MCP officiel (protocole 2025-11-25), 19 outils découvrables.
 - **Recherche, extraction, crawl réels** vérifiés sur sources gratuites.
 - **Benchmark réel** : 29 requêtes, Precision@10 0,907, nDCG@10 0,912, MRR 0,983.
