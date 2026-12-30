@@ -23,12 +23,10 @@ from __future__ import annotations
 
 import asyncio
 import gzip
-import io
 import re
-import time
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
 from urllib.parse import urlsplit
 
 try:  # Optional Rust-backed engine.
@@ -157,10 +155,17 @@ class AdFilter:
             except re.error:
                 return False
         if pattern.startswith("||"):
-            domain = pattern[2:].split("^", 1)[0].split("/", 1)[0].lower()
+            body = pattern[2:].split("^", 1)[0]
+            domain, _, path_part = body.partition("/")
+            domain = domain.lower()
             if not domain:
                 return False
-            return host == domain or host.endswith("." + domain)
+            if not (host == domain or host.endswith("." + domain)):
+                return False
+            if path_part:
+                path = urlsplit(url).path.lower()
+                return path_part.lower() in path
+            return True
         if pattern.startswith("|"):
             return url.startswith(pattern[1:].rstrip("|"))
         if pattern.endswith("|"):

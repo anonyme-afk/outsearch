@@ -57,7 +57,7 @@ class BaseProvider(abc.ABC):
             )
             elapsed = (time.perf_counter() - started) * 1000
             return ProviderResponse(provider=self.name, results=results[: max(limit, 1)], latency_ms=elapsed)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return ProviderResponse(
                 provider=self.name,
                 latency_ms=(time.perf_counter() - started) * 1000,

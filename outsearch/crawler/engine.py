@@ -14,13 +14,11 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from ..config import Config
-from ..errors import SecurityError
-from ..extraction.extractor import Extractor, ExtractorOptions, markdown_to_text
+from ..extraction.extractor import Extractor, ExtractorOptions
 from ..fetch import Fetcher
 from ..models import ExtractedPage, canonical_url, content_fingerprint, domain_of
 from ..ranking.dedup import _similarity
 from ..ranking.source_quality import url_depth
-from ..security.ssrf import SSRFGuard
 from .robots import RobotsPolicy
 from .sitemap import discover_sitemaps
 

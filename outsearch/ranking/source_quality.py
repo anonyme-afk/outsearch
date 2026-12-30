@@ -100,7 +100,7 @@ def parse_date(value: str | None) -> dt.datetime | None:
             number = int(text)
             if number > 10**12:
                 number //= 1000
-            return dt.datetime.fromtimestamp(number, tz=dt.timezone.utc)
+            return dt.datetime.fromtimestamp(number, tz=dt.UTC)
         except (ValueError, OverflowError, OSError):
             return None
     return None
@@ -111,9 +111,9 @@ def freshness_score(published: str | None, *, now: dt.datetime | None = None, ha
     date = parse_date(published)
     if date is None:
         return 0.5
-    now = now or dt.datetime.now(tz=dt.timezone.utc)
+    now = now or dt.datetime.now(tz=dt.UTC)
     if date.tzinfo is None:
-        date = date.replace(tzinfo=dt.timezone.utc)
+        date = date.replace(tzinfo=dt.UTC)
     age_days = max(0.0, (now - date).total_seconds() / 86400.0)
     return max(0.0, min(1.0, 0.5 ** (age_days / max(1.0, half_life_days))))
 

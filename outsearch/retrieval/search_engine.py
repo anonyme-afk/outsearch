@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import asyncio
-import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from ..cache.store import TTLCache, make_key
+from ..cache.store import TTLCache
 from ..config import Config
-from ..errors import CancelledError, ValidationError
+from ..errors import ValidationError
 from ..extraction.extractor import Extractor, ExtractorOptions
 from ..fetch import Fetcher
 from ..intelligence.query_intelligence import QueryAnalysis, analyze_query

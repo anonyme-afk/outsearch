@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import quote_plus
 
 from ..errors import ProviderError
@@ -22,7 +22,7 @@ class HackerNewsProvider(BaseProvider):
         params = f"query={quote_plus(query)}&tags=story&hitsPerPage={min(max(limit, 3), 20)}"
         if freshness in {"day", "week", "month", "year"}:
             seconds = {"day": 86400, "week": 604800, "month": 2592000, "year": 31536000}[freshness]
-            numeric = int(datetime.now(tz=timezone.utc).timestamp()) - seconds
+            numeric = int(datetime.now(tz=UTC).timestamp()) - seconds
             params += f"&numericFilters=created_at_i>{numeric}"
         url = f"https://hn.algolia.com/api/v1/search?{params}"
         resp = await self.fetcher.fetch(

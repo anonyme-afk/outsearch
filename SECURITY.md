@@ -50,8 +50,9 @@ outsearch traite du contenu web non fiable, effectue des requêtes réseau vers 
 
 ### Authentification distante
 
-- Transport HTTP streamable : jeton bearer obligatoire si `OUTSEARCH_BEARER_TOKEN` est défini.
-- `/health` reste public pour les sondes.
+- Transport HTTP streamable : jeton bearer obligatoire si `OUTSEARCH_BEARER_TOKEN` est défini (comparaison à temps constant).
+- API REST `/v1/*` : même jeton bearer requis ; `/health` reste public.
+- Clones Git distants : HTTPS uniquement, validation SSRF (refus des adresses privées et des métadonnées cloud).
 - En production : terminer TLS devant le serveur (reverse proxy), ne jamais exposer sans jeton.
 
 ### Secrets

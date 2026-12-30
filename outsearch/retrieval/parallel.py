@@ -19,7 +19,6 @@ from typing import Any
 
 from ..cache.store import TTLCache, make_key
 from ..config import Config
-from ..errors import CancelledError
 from ..intelligence.router import AdaptiveSearchRouter, RoutePlan
 from ..models import SearchResult
 from ..providers.base import BaseProvider, ProviderResponse

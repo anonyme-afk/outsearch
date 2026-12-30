@@ -1,6 +1,5 @@
 """MCP protocol-level tests against the real server object (no network needed)."""
 
-import asyncio
 import json
 
 import pytest

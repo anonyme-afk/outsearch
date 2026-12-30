@@ -1,7 +1,7 @@
+from outsearch.config import Config
 from outsearch.extraction.extractor import extract_html_static, markdown_to_text, normalize_markdown
 from outsearch.indexing.semantic import SemanticIndex, chunk_text
 from outsearch.private_data.engine import PrivateKnowledgeEngine
-from outsearch.config import Config
 
 
 def test_extract_static_html() -> None:
@@ -59,6 +59,7 @@ def test_private_engine_respects_workspace_boundary(tmp_path, monkeypatch) -> No
     outside = tmp_path / "outside.txt"
     outside.write_text("secret", encoding="utf-8")
     import pytest
+
     from outsearch.errors import SecurityError
 
     with pytest.raises(SecurityError):

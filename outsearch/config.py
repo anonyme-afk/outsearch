@@ -58,8 +58,8 @@ class ProviderConfig:
 class SearchConfig:
     default_limit: int = 10
     max_limit: int = 50
-    provider_timeout_s: float = 7.0
-    total_timeout_s: float = 22.0
+    provider_timeout_s: float = 12.0
+    total_timeout_s: float = 25.0
     max_concurrency: int = 8
     retries: int = 1
     backoff_base_s: float = 0.4

@@ -12,14 +12,11 @@ Qdrant instance are available; the local JSON index is the default.
 from __future__ import annotations
 
 import json
-import math
 import os
-import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ..models import canonical_url
 from ..ranking.bm25 import bm25_scores
 from ..ranking.dense import cosine_similarity, embed_text
 from ..ranking.fusion import minmax

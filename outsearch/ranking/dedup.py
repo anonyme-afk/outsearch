@@ -30,6 +30,9 @@ def deduplicate_results(
     seen_urls: set[str] = set()
     seen_fingerprints: set[str] = set()
     removed = 0
+    # Bucket kept texts by their first 4-token shingle so near-duplicate checks
+    # only compare against plausible candidates instead of the whole list.
+    buckets: dict[str, list[int]] = {}
     for candidate in ordered:
         canonical = canonical_url(candidate.url)
         if canonical in seen_urls:
@@ -40,8 +43,12 @@ def deduplicate_results(
             removed += 1
             continue
         text = f"{candidate.title} {candidate.snippet or candidate.content}"[:3000]
+        words = text.lower().split()[:4]
+        key = " ".join(words)
         duplicate = False
-        for existing in kept:
+        candidate_indices = buckets.get(key, [])
+        for index in candidate_indices:
+            existing = kept[index]
             existing_text = f"{existing.title} {existing.snippet or existing.content}"[:3000]
             if _similarity(text, existing_text) >= similarity_threshold:
                 duplicate = True
@@ -57,4 +64,5 @@ def deduplicate_results(
         seen_urls.add(canonical)
         seen_fingerprints.add(fingerprint)
         kept.append(candidate)
+        buckets.setdefault(key, []).append(len(kept) - 1)
     return kept, removed

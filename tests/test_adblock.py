@@ -1,6 +1,5 @@
 """Tests for ad/tracker filtering, anti-adblock detection and HTML cleanup."""
 
-import pytest
 
 from outsearch.security.adblock import (
     AdFilter,

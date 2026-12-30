@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 from typing import Any
 
 from ..config import Config
@@ -20,7 +21,7 @@ def _auth_middleware(app: Any, token: str) -> Any:
             return
         headers = {k.lower(): v for k, v in scope.get("headers", [])}
         authorization = headers.get(b"authorization", b"").decode("latin-1")
-        if authorization != f"Bearer {token}":
+        if not hmac.compare_digest(authorization, f"Bearer {token}"):
             body = b'{"error":"unauthorized","detail":"Bearer token required"}'
             await send(
                 {

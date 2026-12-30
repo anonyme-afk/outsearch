@@ -201,7 +201,7 @@ Variables principales :
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `OUTSEARCH_SEARX_URL` | — | Instance SearXNG (JSON activé) |
-| `OUTSEARCH_BEARER_TOKEN` | — | Jeton requis pour HTTP distant |
+| `OUTSEARCH_BEARER_TOKEN` | — | Jeton requis pour HTTP distant (MCP et API REST) |
 | `OUTSEARCH_PRIVATE_ROOTS` | — | Racines autorisées pour les données privées |
 | `OUTSEARCH_ALLOW_PRIVATE_NETWORKS` | `false` | Autoriser les réseaux privés (déconseillé) |
 | `OUTSEARCH_RENDER_JS` | `false` | Rendu JavaScript par défaut |
@@ -258,7 +258,7 @@ Voir `BENCHMARKS.md` pour les dernières mesures.
 
 ## Sécurité
 
-Voir `SECURITY.md`. Points clés :
+Voir `SECURITY.md` et `AUDIT.md`. Points clés :
 
 - Protection SSRF complète (validation, DNS filtrant, redirections).
 - Contenu web traité comme non fiable ; détection d'injection de prompt.
@@ -308,7 +308,7 @@ outsearch/
 
 ## État de livraison (v0.1.0)
 
-- 61 tests pytest verts.
+- 69 tests pytest verts (dont 8 tests de non-régression issus de l'audit, voir `AUDIT.md`).
 - MCP stdio et HTTP streamable validés avec le client MCP officiel (protocole 2025-11-25).
 - Benchmark réel : 29 requêtes, Precision@10 0,907, nDCG@10 0,912, MRR 0,983 (voir `BENCHMARKS.md`).
 - Docker Compose fourni mais non exécuté dans l'environnement de build (Docker absent).

@@ -18,16 +18,23 @@ import os
 import platform
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from ..config import Config
 from ..engine import OutsearchEngine
-from ..models import SearchIntent
-from ..providers.registry import build_providers
 from ..fetch import Fetcher
-from .metrics import QueryScore, grade, mrr, ndcg_at_k, percentile, precision_at_k, recall_at_k, summarize
+from ..providers.registry import build_providers
+from .metrics import (
+    QueryScore,
+    grade,
+    mrr,
+    ndcg_at_k,
+    precision_at_k,
+    recall_at_k,
+    summarize,
+)
 
 DATA_PATH = Path(__file__).parent / "data" / "queries.json"
 RESULTS_DIR = Path(__file__).parent / "results"
@@ -220,7 +227,7 @@ async def run_commercial(
 async def main_async(args: argparse.Namespace) -> int:
     types = [t.strip() for t in args.types.split(",")] if args.types else None
     queries = load_queries(types)
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     environment = {
         "run_id": run_id,

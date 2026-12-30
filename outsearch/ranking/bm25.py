@@ -6,7 +6,7 @@ import math
 import re
 from collections import Counter
 
-_TOKEN_RE = re.compile(r"[a-z0-9]+(?:'[a-z]+)?", re.I)
+_TOKEN_RE = re.compile(r"[a-z0-9à-öø-ÿ]+(?:'[a-zà-öø-ÿ]+)?", re.I)
 _STOPWORDS = frozenset(
     "a an and are as at be by for from has have in is it its of on or that the to was were will with this these those".split()
 )

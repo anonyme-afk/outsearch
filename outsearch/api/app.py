@@ -6,6 +6,7 @@ health probes and non-MCP integrations.
 
 from __future__ import annotations
 
+import hmac
 from typing import Any
 
 from starlette.applications import Starlette
@@ -32,10 +33,22 @@ def build_api(config: Config | None = None) -> Starlette:
             return JSONResponse(exc.to_dict(), status_code=400 if exc.code in {"validation_error", "security_error", "unsafe_url"} else 502)
         return JSONResponse({"code": "internal_error", "message": str(exc)}, status_code=500)
 
+    def _authorized(request: Request) -> bool:
+        token = cfg.server.bearer_token
+        if not token:
+            return True
+        header = request.headers.get("authorization", "")
+        return hmac.compare_digest(header, f"Bearer {token}")
+
+    def _unauthorized() -> JSONResponse:
+        return JSONResponse({"code": "unauthorized", "message": "Bearer token required"}, status_code=401)
+
     async def health(_: Request) -> JSONResponse:
         return JSONResponse({"status": "ok", "service": "outsearch", "version": "0.1.0"})
 
     async def search(request: Request) -> JSONResponse:
+        if not _authorized(request):
+            return _unauthorized()
         try:
             body = await request.json()
             result = await engine().web_search(
@@ -53,6 +66,8 @@ def build_api(config: Config | None = None) -> Starlette:
             return _error(exc)
 
     async def extract(request: Request) -> JSONResponse:
+        if not _authorized(request):
+            return _unauthorized()
         try:
             body = await request.json()
             result = await engine().web_extract(
@@ -66,6 +81,8 @@ def build_api(config: Config | None = None) -> Starlette:
             return _error(exc)
 
     async def research(request: Request) -> JSONResponse:
+        if not _authorized(request):
+            return _unauthorized()
         try:
             body = await request.json()
             result = await engine().research(

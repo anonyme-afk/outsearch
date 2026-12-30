@@ -25,7 +25,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from ..errors import ExtractionError
-from ..fetch import Fetcher, RawResponse, normalize_content_type
+from ..fetch import Fetcher, RawResponse
 from ..models import ExtractedPage
 from ..security.injection import scan_prompt_injection
 from .readability import extract_main_html
@@ -422,7 +422,7 @@ class Extractor:
         if opts.block_ads:
             from ..security.adblock import clean_html_ads
 
-            before = len(page.markdown or "")
+            len(page.markdown or "")
             cleaned_html = clean_html_ads(page.html or html)
             if cleaned_html != (page.html or html):
                 c_title, c_markdown, c_plain, c_method = extract_html_static(cleaned_html, final_url)

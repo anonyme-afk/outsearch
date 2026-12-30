@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from ..config import Config
 from ..fetch import Fetcher
-from .base import BaseProvider
-from .html_engines import DuckDuckGoProvider, BingProvider, EcosiaProvider
-from .wikipedia import WikipediaProvider
-from .github import GitHubProvider
 from .arxiv import ArxivProvider
-from .stackexchange import StackExchangeProvider
+from .base import BaseProvider
+from .commercial import BraveProvider, ExaProvider, FirecrawlProvider, TavilyProvider
+from .github import GitHubProvider
 from .hackernews import HackerNewsProvider
+from .html_engines import BingProvider, DuckDuckGoProvider, EcosiaProvider
 from .searxng import SearXNGProvider
-from .commercial import TavilyProvider, ExaProvider, FirecrawlProvider, BraveProvider
+from .stackexchange import StackExchangeProvider
+from .wikipedia import WikipediaProvider
 
 _FREE = [
     DuckDuckGoProvider,

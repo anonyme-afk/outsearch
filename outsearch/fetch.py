@@ -228,7 +228,7 @@ class Fetcher:
                     )
             except (SecurityError, FetchError, TimeoutError_):
                 raise
-            except asyncio.TimeoutError as exc:
+            except TimeoutError as exc:
                 raise TimeoutError_(f"Timed out fetching {current}") from exc
             except aiohttp.ClientError as exc:
                 raise FetchError(f"HTTP client error for {current}: {exc}") from exc

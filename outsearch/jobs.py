@@ -18,6 +18,7 @@ class Job:
     updated_at: float = field(default_factory=time.time)
     result: Any | None = None
     error: str | None = None
+    progress: str = "queued"
     cancel_event: asyncio.Event = field(default_factory=asyncio.Event)
     task: asyncio.Task[Any] | None = None
 
@@ -29,6 +30,7 @@ class Job:
             "created_at": self.created_at,
             "updated_at": self.updated_at,
             "error": self.error,
+            "progress": self.progress,
             "has_result": self.result is not None,
         }
 
@@ -55,16 +57,21 @@ class JobRegistry:
     def start(self, job: Job, coro: Any) -> Job:
         async def runner() -> None:
             try:
+                job.progress = "running"
                 job.result = await coro
                 if job.cancel_event.is_set():
                     job.status = "cancelled"
+                    job.progress = "cancelled"
                 else:
                     job.status = "completed"
+                    job.progress = "completed"
             except asyncio.CancelledError:
                 job.status = "cancelled"
+                job.progress = "cancelled"
                 job.error = "cancelled"
             except Exception as exc:
                 job.status = "failed"
+                job.progress = "failed"
                 job.error = str(exc)[:500]
             finally:
                 job.updated_at = time.time()

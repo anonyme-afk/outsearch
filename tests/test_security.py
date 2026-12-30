@@ -1,8 +1,8 @@
 import pytest
 
 from outsearch.errors import UnsafeURLError
-from outsearch.security.ssrf import SSRFGuard, is_ip_blocked, validate_url_syntax
 from outsearch.security.injection import scan_prompt_injection
+from outsearch.security.ssrf import SSRFGuard, is_ip_blocked, validate_url_syntax
 
 
 @pytest.mark.parametrize(

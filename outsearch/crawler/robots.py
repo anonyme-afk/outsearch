@@ -48,7 +48,9 @@ class RobotsPolicy:
         if parser is None:
             return allow_all
         try:
-            return bool(parser.can_fetch(self.user_agent, url) or parser.can_fetch("*", url))
+            # The most specific matching user-agent wins; falling back to "*"
+            # must never override an explicit Disallow for our agent.
+            return bool(parser.can_fetch(self.user_agent, url))
         except Exception:
             return allow_all
 

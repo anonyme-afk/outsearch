@@ -18,8 +18,8 @@ from typing import Any
 
 from ..config import Config
 from ..errors import NotFoundError, SecurityError, ValidationError
-from ..extraction.extractor import extract_html_static, markdown_to_text
-from ..indexing.semantic import SemanticIndex, SemanticHit
+from ..extraction.extractor import extract_html_static
+from ..indexing.semantic import SemanticHit, SemanticIndex
 
 SUPPORTED_EXTENSIONS = {
     ".md", ".markdown", ".txt", ".rst", ".html", ".htm", ".json", ".yaml", ".yml",
@@ -191,10 +191,32 @@ class PrivateKnowledgeEngine:
             )
         # Remote URL: clone shallowly into the private data directory.
         if repository.startswith(("https://", "http://", "git@", "ssh://")):
-            if repository.startswith(("http://", "ssh://")):
-                # Only HTTPS public/authorised remotes are allowed by default.
-                if repository.startswith("ssh://"):
-                    raise SecurityError("SSH remotes are not supported in automatic cloning")
+            if repository.startswith("ssh://"):
+                raise SecurityError("SSH remotes are not supported in automatic cloning")
+            if repository.startswith("http://"):
+                raise SecurityError("Plain HTTP remotes are not allowed; use HTTPS")
+            # SSRF guard: a repository URL is attacker-controlled input and must
+            # not reach loopback/private/link-local/metadata addresses.
+            from urllib.parse import urlsplit
+
+            from ..security.ssrf import SSRFGuard, validate_url_syntax
+
+            validate_url_syntax(repository)
+            host = (urlsplit(repository).hostname or "").lower()
+            guard = SSRFGuard(
+                allow_private_networks=self.config.fetch.allow_private_networks,
+                allowed_private_hosts=self.config.fetch.allowed_private_hosts,
+            )
+            # Resolve and validate all addresses synchronously before spawning git.
+            import socket
+
+            try:
+                infos = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+            except socket.gaierror as exc:
+                raise ValidationError(f"Cannot resolve repository host {host}: {exc}") from exc
+            for info in infos:
+                if not guard.ip_allowed(info[4][0], host):
+                    raise SecurityError(f"Repository host {host} resolves to a blocked address")
             clone_root = Path(self.config.private.data_dir) / "repos"
             clone_root.mkdir(parents=True, exist_ok=True)
             name = hashlib.sha1(repository.encode()).hexdigest()[:12]

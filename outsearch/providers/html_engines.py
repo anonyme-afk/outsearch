@@ -8,7 +8,6 @@ selects between them, and the retrieval engine rate-limits each engine.
 from __future__ import annotations
 
 import base64
-import re
 from urllib.parse import parse_qs, quote_plus, unquote, urlsplit
 
 from bs4 import BeautifulSoup

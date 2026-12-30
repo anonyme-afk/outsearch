@@ -23,7 +23,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from ..config import Config
 from ..engine import OutsearchEngine
-from ..errors import OutsearchError, ValidationError
+from ..errors import OutsearchError
 
 logger = logging.getLogger("outsearch.mcp")
 
@@ -68,6 +68,9 @@ def build_server(config: Config | None = None, *, engine: OutsearchEngine | None
         return state["engine"]  # type: ignore[return-value]
 
     def get_engine_sync() -> OutsearchEngine:
+        # Only used by the synchronous private-index tools. Creating the shared
+        # engine here is safe because OutsearchEngine.__init__ does not open the
+        # aiohttp session (it is created lazily on the first fetch).
         if state["engine"] is None:
             state["engine"] = OutsearchEngine(cfg)
         return state["engine"]  # type: ignore[return-value]

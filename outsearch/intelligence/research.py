@@ -144,7 +144,7 @@ class ResearchEngine:
             existing = {q.lower() for q in used_queries}
             follow_ups = _gap_queries(question, all_results, existing, max_new=min(3, max_subqueries))
             if follow_ups:
-                remaining = max(1.0, deadline - time.perf_counter())
+                max(1.0, deadline - time.perf_counter())
                 follow_outcomes = await asyncio.gather(
                     *(
                         self.search.search(
