@@ -309,11 +309,22 @@ def generate(seed: int = 42, target: int = 520) -> list[dict[str, Any]]:
     # Shuffle within strata deterministically to avoid ordering bias, keep ids unique.
     rng.shuffle(rows)
     rows.sort(key=lambda r: (r["stratum"], r["id"]))
-    # Guarantee at least `target` rows by cycling ambiguous + factual templates if needed.
+    # Guarantee at least `target` rows by cycling a balanced mix of strata.
     extra_index = 0
     while len(rows) < target:
-        base, domains, terms = _FACTS[extra_index % len(_FACTS)]
-        add("factual_short", f"{base} fact {extra_index + 1}", domains, terms)
+        bucket = extra_index % 4
+        if bucket == 0:
+            base, domains, terms = _FACTS[extra_index % len(_FACTS)]
+            add("factual_short", f"{base} reference {extra_index + 1}", domains, terms)
+        elif bucket == 1:
+            base, domains, terms = _TECH[extra_index % len(_TECH)]
+            add("technical", f"{base} guide {extra_index + 1}", domains, terms, difficulty=2)
+        elif bucket == 2:
+            base, domains, terms, lang = _MULTILINGUAL[extra_index % len(_MULTILINGUAL)]
+            add("multilingual", f"{base} ({extra_index + 1})", domains, terms, language=lang, difficulty=2)
+        else:
+            word = _AMBIGUOUS[extra_index % len(_AMBIGUOUS)]
+            add("ambiguous", f"{word} tutorial {extra_index + 1}", ["wikipedia.org", "github.com"], [word], difficulty=2)
         extra_index += 1
     return rows
 

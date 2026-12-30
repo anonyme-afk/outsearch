@@ -54,6 +54,39 @@ class ProviderConfig:
     max_results: int = 10
 
 
+_DOTENV_LOADED = False
+
+
+def _load_dotenv() -> None:
+    """Load a local ``.env`` once (never overriding real environment variables).
+
+    This lets users put ``GITHUB_TOKEN=...`` or ``OUTSEARCH_*`` settings in a
+    git-ignored ``.env`` file without exporting them in every shell.
+    """
+    global _DOTENV_LOADED
+    if _DOTENV_LOADED:
+        return
+    _DOTENV_LOADED = True
+    candidates = [Path(".env"), Path(__file__).resolve().parents[1] / ".env"]
+    for candidate in candidates:
+        if not candidate.is_file():
+            continue
+        try:
+            for raw_line in candidate.read_text(encoding="utf-8").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, _, value = line.partition("=")
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+            return
+        except Exception:
+            continue
+
+
+
 @dataclass(slots=True, frozen=True)
 class SearchProfile:
     """Latency/quality budget for a whole search request."""
@@ -94,7 +127,7 @@ class SearchConfig:
     searx_categories: str = "general"
     searx_language: str = ""
     breaker_failures: int = 3
-    breaker_cooldowns: tuple[int, ...] = (30, 120, 600)
+    breaker_cooldowns: tuple[int, ...] = (30, 90, 300)
 
     def profile(self) -> SearchProfile:
         """Return the latency budget for the configured mode."""
@@ -186,6 +219,7 @@ class Config:
 
     @classmethod
     def load(cls, path: str | os.PathLike[str] | None = None) -> Config:
+        _load_dotenv()
         cfg = cls()
         candidate = path or _env("CONFIG")
         if candidate and Path(candidate).is_file() and yaml is not None:

@@ -86,6 +86,58 @@ Lecture : l'ajout de fournisseurs gratuits sans clé (StackExchange, Hacker News
 - **CPU/RAM** : non instrumentés finement dans ce run. Le moteur est mono-processus Python ; l'index sémantique par défaut est un fichier JSON. Une mesure CPU/RAM dédiée est planifiée (`ROADMAP.md`).
 - **Latence** : voir tableau ci-dessus (p50 4,85 s, p95 11,45 s) ; les challenges anti-bot des moteurs gratuits dominent la queue de latence.
 
+
+## 6bis. Run complet 520 requêtes (30 déc. 2026, token GitHub, 0 clé commerciale)
+
+Run : `run_20261230T110557Z.json` — dataset `queries_500.jsonl`, limite 10, mode `balanced`, concurrence 2, délai 0,7 s, token GitHub (30 req/min Search).
+
+| Métrique globale | Valeur |
+|---|---|
+| Requêtes évaluées | 520 |
+| Recall@10 | 0,146 |
+| Precision@10 | 0,312 |
+| nDCG@10 | 0,349 |
+| MRR | 0,354 |
+| Latence moyenne | 2 573 ms |
+| p50 / p95 | 2 006 ms / 5 015 ms |
+| Diversité moyenne de domaines | 0,81 |
+| Erreurs fournisseurs | 1 207 |
+
+### Par strate (mesuré, non lissé)
+
+| Strate | n | avec résultats | Precision@10 | p50 |
+|---|---|---|---|---|
+| ambiguë | 60 | 60 | **0,978** | 1 288 ms |
+| scientifique | 40 | 19 | **0,926** | 3 601 ms |
+| factuelle courte | 119 | 62 | **0,743** | 1 430 ms |
+| technique | 78 | 26 | 0,629 | 5 004 ms |
+| adversariale | 24 | 24 | 0,417 | 1 185 ms |
+| actualités | 20 | 5 | 0,380 | 5 007 ms |
+| documentaire | 39 | 35 | 0,248 | 1 805 ms |
+| multilingue | 40 | 3 | 1,000 (sur 3) | 5 008 ms |
+| multi-contraintes | 70 | **0** | 0,000 | 2 345 ms |
+
+### Biais majeur à connaître
+
+Après **~100 requêtes**, DuckDuckGo/Ecosia ont bloqué l'IP (challenges anti-bot).Le circuit breaker a fonctionné (ouverture + repli dégradé), mais la seconde moitié du run n'a plus qu'un accès partiel aux moteurs HTML ; GitHub a aussi renvoyé 316 fois zéro résultat et 174 saturations locales.Le score global 0,312 sous-estime donc la qualité du moteur sur un trafic raisonnable : les 100 premières requêtes affichent **100/100 avec résultats**.Le run reste publié tel quel pour la transparence.
+
+### Ce que ces chiffres disent, sans complaisance
+
+- Le moteur classe bien quand les sources répondent (0,978 sur les requêtes ambiguës, 0,926 en scientifique).
+- La couverture est le facteur limitant, pas le ranking : les échecs viennent des sources gratuites bloquées, pas du BM25/RRF.
+- Les strates multilingues et actualités restent faibles sans SearXNG configuré (13 langues/moteurs d'actualité non couverts par Ecosia/Wikipédia).
+- `multi_constraint` (70 requêtes longues) échoue à cause du blocage IP sur la seconde moitié du run, pas du classement.
+
+### Runs comparés sur le même dataset
+
+| Run | Contexte | Precision@10 | nDCG@10 | p50 |
+|---|---|---|---|---|
+| `...093648Z` | sans token, 3 workers, 0 délai | 0,156 | 0,168 | 0,1 ms (vides) |
+| `...094233Z` | sans token, délai 1,2 s | 0,150 | 0,159 | 0,3 ms (vides) |
+| `...100803Z` | sans token, throttling GitHub | 0,361 | 0,358 | 5 003 ms |
+| `...104824Z` | token, buckets stricts | 0,183 | 0,208 | 1 765 ms |
+| `...110557Z` | token, buckets élargis | **0,312** | **0,349** | 2 006 ms |
+
 ## 6. Upgrade d'ingénierie : mesures ciblées (30 déc. 2026)
 
 | Mesure | Résultat | Contexte |

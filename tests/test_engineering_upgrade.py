@@ -57,13 +57,35 @@ def test_router_skips_open_circuit_providers() -> None:
         async def _search(self, query, *, limit, freshness, domains):
             return []
 
+    class Healthy(BaseProvider):
+        name = "healthy"
+        strengths = ("general",)
+
+        async def _search(self, query, *, limit, freshness, domains):
+            return []
+
+    class Healthy2(Healthy):
+        name = "healthy2"
+
     cfg = Config.load()
-    providers = {"dummy": Dummy(cfg, None)}  # type: ignore[arg-type]
+    providers = {
+        "dummy": Dummy(cfg, None),
+        "healthy": Healthy(cfg, None),
+        "healthy2": Healthy2(cfg, None),
+    }  # type: ignore[arg-type]
     router = AdaptiveSearchRouter(cfg, providers)
     for _ in range(cfg.search.breaker_failures):
         router.record("dummy", ok=False, latency_ms=10.0, error="challenge")
-    plan = router.plan(query="q", intent="factual", freshness="any", suggested=["dummy"])
-    assert plan.providers == []
+    plan = router.plan(query="q", intent="factual", freshness="any", suggested=["dummy", "healthy", "healthy2"])
+    # The open provider is skipped while at least two healthy providers remain.
+    assert "dummy" not in plan.providers and "healthy" in plan.providers and "healthy2" in plan.providers
+
+    # If every circuit is open, the router degrades gracefully and retries free providers.
+    for _ in range(cfg.search.breaker_failures):
+        router.record("healthy", ok=False, latency_ms=10.0, error="challenge")
+        router.record("healthy2", ok=False, latency_ms=10.0, error="challenge")
+    plan_all_open = router.plan(query="q", intent="factual", freshness="any", suggested=["dummy", "healthy"])
+    assert plan_all_open.providers, "degraded retry should not return an empty plan"
 
 
 # --------------------------------------------------------------- disk cache ---

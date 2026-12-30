@@ -84,7 +84,14 @@ class AdaptiveSearchRouter:
         }
         skipped_open = [name for name, p in self.providers.items() if p.available and not self.breaker.allow(name)]
         if not available:
-            return RoutePlan(query, [], 0, 0.0, False, ["no provider available"])
+            # Degraded mode: if every circuit is open (mass anti-bot event), retry the
+            # free providers anyway rather than returning zero results for every query.
+            degraded = [name for name, p in self.providers.items() if p.available and p.cost == 0]
+            if degraded:
+                available = {name: self.providers[name] for name in degraded}
+                reasons.append("all circuits open: degraded retry of free providers")
+            else:
+                return RoutePlan(query, [], 0, 0.0, False, ["no provider available"])
 
         if requested_providers:
             chosen = [name for name in requested_providers if name in available]
@@ -140,6 +147,21 @@ class AdaptiveSearchRouter:
                     chosen.append(name)
                 if len(chosen) >= max_providers:
                     break
+        # Degraded probe: never run a single-provider plan when free alternatives exist.
+        # If anti-bot cooldowns left fewer than 2 healthy providers, add open-circuit free
+        # providers as probes (bounded by the circuit's half-open logic at call time).
+        if len(chosen) < 2:
+            for name in ordered:
+                if name not in chosen and len(chosen) < 2:
+                    chosen.append(name)
+            if len(chosen) < 2:
+                for name, provider in self.providers.items():
+                    if name in chosen or not provider.available or provider.cost > 0:
+                        continue
+                    chosen.append(name)
+                    if len(chosen) >= 2:
+                        break
+                reasons.append("degraded probe: added free provider(s) to avoid a single-source plan")
         reasons.append(f"intent={intent}; selected {chosen} from {len(available)} available provider(s)")
         if skipped_open:
             reasons.append(f"circuit open, skipped: {sorted(set(skipped_open))}")
@@ -161,9 +183,11 @@ class AdaptiveSearchRouter:
         ok: bool,
         latency_ms: float,
         error: str | None = None,
+        count_for_breaker: bool = True,
     ) -> None:
         self.stats.setdefault(provider, ProviderStats()).record(ok=ok, latency_ms=latency_ms)
-        self.breaker.record(provider, ok=ok, error=error)
+        if count_for_breaker:
+            self.breaker.record(provider, ok=ok, error=error)
 
     def snapshot(self) -> dict[str, Any]:
         return {

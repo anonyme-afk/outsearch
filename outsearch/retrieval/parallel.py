@@ -12,6 +12,7 @@ Features:
 from __future__ import annotations
 
 import asyncio
+import os
 import random
 import time
 from dataclasses import dataclass, field
@@ -34,7 +35,9 @@ class TokenBucket:
         self.updated = time.monotonic()
         self._lock = asyncio.Lock()
 
-    async def acquire(self) -> None:
+    async def acquire(self, timeout: float | None = None) -> bool:
+        """Take one token. Returns False if none becomes available within timeout."""
+        deadline = None if timeout is None else time.monotonic() + timeout
         async with self._lock:
             while True:
                 now = time.monotonic()
@@ -43,8 +46,12 @@ class TokenBucket:
                 self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)
                 if self.tokens >= 1.0:
                     self.tokens -= 1.0
-                    return
+                    return True
+                if deadline is not None and now >= deadline:
+                    return False
                 wait = (1.0 - self.tokens) / self.rate
+                if deadline is not None:
+                    wait = min(wait, max(0.0, deadline - now))
                 await asyncio.sleep(min(wait, 2.0))
 
 
@@ -74,12 +81,13 @@ class ParallelRetrievalEngine:
         self._semaphore = asyncio.Semaphore(max(1, config.search.max_concurrency))
         # Conservative free-provider pacing; configurable via delay settings.
         self._buckets: dict[str, TokenBucket] = {
-            "duckduckgo": TokenBucket(0.5, 1),
+            "duckduckgo": TokenBucket(1.0, 3),
             "bing": TokenBucket(0.5, 1),
-            "ecosia": TokenBucket(0.4, 1),
+            "ecosia": TokenBucket(0.8, 3),
             "wikipedia": TokenBucket(2.0, 3),
-            "github": TokenBucket(1.0, 2),
-            "arxiv": TokenBucket(0.5, 1),
+            # Search API: 10 req/min unauthenticated, 30 req/min with a token.
+            "github": TokenBucket(0.5 if os.environ.get("GITHUB_TOKEN") else 0.12, 3),
+            "arxiv": TokenBucket(0.8, 2),
             "stackexchange": TokenBucket(1.5, 2),
             "hackernews": TokenBucket(2.0, 3),
         }
@@ -158,13 +166,19 @@ class ParallelRetrievalEngine:
                 except Exception as exc:  # pragma: no cover - guarded
                     outcome.errors.append({"provider": provider_name, "error": str(exc)})
                     continue
+                # Only genuine transport/anti-bot failures should open the circuit.
+                # A provider that answers 200 but has no *relevant* result is not broken:
+                # e.g. Wikipedia legitimately has nothing on a niche technical query.
                 ok = response.error is None
-                # A provider that answers but returns nothing relevant is recorded as
-                # a soft failure so the router can prefer healthier providers later.
-                if ok and not response.results:
-                    ok = False
+                hard_error = response.error is not None and response.error_code in {
+                    "timeout", "rate_limited", "provider_error"
+                }
                 self.router.record(
-                    provider_name, ok=ok, latency_ms=response.latency_ms, error=response.error
+                    provider_name,
+                    ok=ok,
+                    latency_ms=response.latency_ms,
+                    error=response.error if hard_error else None,
+                    count_for_breaker=hard_error or ok,
                 )
                 if response.error:
                     outcome.errors.append({"provider": provider_name, "error": response.error})
@@ -238,7 +252,17 @@ class ParallelRetrievalEngine:
 
         bucket = self._buckets.get(provider.name)
         if bucket is not None:
-            await bucket.acquire()
+            # Wait at most ~1s for a local token; a saturated provider must not
+            # hold the whole plan until the global deadline.
+            got_token = await bucket.acquire(timeout=2.0)
+            if not got_token:
+                return ProviderResponse(
+                    provider=provider.name,
+                    error="local rate limit: provider bucket saturated",
+                    error_code="local_rate_limited",
+                    latency_ms=0.0,
+                    degraded=True,
+                )
         if cancel_event is not None and cancel_event.is_set():
             raise asyncio.CancelledError
 
