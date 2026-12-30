@@ -14,6 +14,7 @@ metadata, internal links and a provenance record of which method produced it.
 
 from __future__ import annotations
 
+import asyncio
 import io
 import json
 import re
@@ -24,9 +25,10 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
+from ..cache.disk import DiskCache, PageCacheEntry
 from ..errors import ExtractionError
 from ..fetch import Fetcher, RawResponse
-from ..models import ExtractedPage
+from ..models import ExtractedPage, canonical_url
 from ..security.injection import scan_prompt_injection
 from .readability import extract_main_html
 
@@ -239,7 +241,10 @@ def markdown_to_text(markdown: str) -> str:
 
 def _extract_pdf(body: bytes, max_chars: int) -> tuple[str, str, int]:
     if PdfReader is None:
-        raise ExtractionError("PDF extraction requires pypdf")
+        raise ExtractionError(
+            "PDF extraction requires the optional 'pdf' extra",
+            detail="Install it with: pip install 'outsearch[pdf]'",
+        )
     reader = PdfReader(io.BytesIO(body))
     if len(reader.pages) > 200:
         raise ExtractionError("PDF has too many pages (limit 200)")
@@ -287,14 +292,63 @@ class ExtractorOptions:
     extra_metadata: dict[str, Any] = field(default_factory=dict)
 
 
+def _page_from_cache_dict(data: dict[str, Any]) -> ExtractedPage:
+    """Rebuild an ExtractedPage from a cached dict, ignoring computed fields."""
+    allowed = set(ExtractedPage.__dataclass_fields__)
+    return ExtractedPage(**{k: v for k, v in data.items() if k in allowed})
+
+
 class Extractor:
     """Fetch-and-extract façade used by every higher layer."""
 
-    def __init__(self, fetcher: Fetcher, *, playwright_timeout_ms: int = 20000) -> None:
+    def __init__(
+        self,
+        fetcher: Fetcher,
+        *,
+        playwright_timeout_ms: int = 20000,
+        disk_cache: DiskCache | None = None,
+        cache_mode: str = "auto",
+    ) -> None:
         self.fetcher = fetcher
         self.playwright_timeout_ms = playwright_timeout_ms
         self._playwright_lock = None
         self._adfilter: Any | None = None
+        self._disk_cache = disk_cache
+        self._cache_lock = asyncio.Lock()
+        # ``auto`` uses the disk cache when the fetcher config enables it, ``off``
+        # disables it (benchmarks), ``bypass`` ignores reads but refreshes writes.
+        self.cache_mode = cache_mode
+        self._background: set[asyncio.Task[Any]] = set()
+
+    def _cache_enabled(self) -> bool:
+        if self.cache_mode == "off" or self._disk_cache is None:
+            return False
+        return True
+
+    def _cache_ttl(self) -> tuple[float, float]:
+        cfg = self.fetcher.config
+        return float(cfg.cache_disk_ttl_s), float(cfg.cache_stale_ttl_s)
+
+    async def _store_page(self, url: str, page: ExtractedPage, response: RawResponse | None = None) -> None:
+        if not self._cache_enabled():
+            return
+        payload = page.to_dict(include_html=False)
+        etag = response.headers.get("etag") if response is not None else None
+        modified = response.headers.get("last-modified") if response is not None else None
+        try:
+            await self._disk_cache.set_page(canonical_url(url), payload, etag=etag, last_modified=modified)  # type: ignore[union-attr]
+        except Exception:
+            pass
+
+    async def _revalidate(self, url: str, entry: PageCacheEntry) -> None:
+        """Silent background refresh for stale entries (stale-while-revalidate)."""
+        try:
+            page = await self.extract(url, options=ExtractorOptions(block_ads=True))
+            if page.text:
+                await self._store_page(url, page)
+        except Exception:
+            # Keep serving the stale copy if the refresh fails.
+            pass
 
     async def _get_adfilter(self) -> Any:
         if self._adfilter is None:
@@ -306,6 +360,25 @@ class Extractor:
     async def extract(self, url: str, *, options: ExtractorOptions | None = None) -> ExtractedPage:
         opts = options or ExtractorOptions()
         started = time.perf_counter()
+        if self._cache_enabled() and self.cache_mode != "bypass":
+            entry = await self._disk_cache.get_page(canonical_url(url))  # type: ignore[union-attr]
+            if entry is not None:
+                fresh_ttl, stale_ttl = self._cache_ttl()
+                if entry.is_fresh(fresh_ttl):
+                    page = _page_from_cache_dict(entry.page)
+                    page.metadata["cache"] = "disk-fresh"
+                    page.elapsed_ms = (time.perf_counter() - started) * 1000
+                    return page
+                if entry.is_usable(stale_ttl):
+                    page = _page_from_cache_dict(entry.page)
+                    page.metadata["cache"] = "disk-stale"
+                    page.elapsed_ms = (time.perf_counter() - started) * 1000
+                    if self.fetcher.config.stale_while_revalidate:
+                        async with self._cache_lock:
+                            task = asyncio.create_task(self._revalidate(url, entry))
+                            self._background.add(task)
+                            task.add_done_callback(self._background.discard)
+                    return page
         response = await self.fetcher.fetch(url, timeout_s=self.fetcher.config.timeout_s)
         page = await self.extract_response(response, options=opts)
         # Automatic ad-filter fallback: if the page is blocked/empty/anti-adblock,
@@ -329,6 +402,7 @@ class Extractor:
                     if not looks_blocked(retried.text, status=retry_response.status, markers=False):
                         retried.metadata["adblock_fallback"] = "succeeded_without_filter"
                         retried.elapsed_ms = (time.perf_counter() - started) * 1000
+                        await self._store_page(url, retried, retry_response)
                         return retried
                     page.metadata["adblock_fallback"] = "still_blocked_without_filter"
                     page.warnings.append(
@@ -337,6 +411,8 @@ class Extractor:
                 except Exception as exc:
                     page.metadata["adblock_fallback"] = f"retry_failed: {type(exc).__name__}"
         page.elapsed_ms = (time.perf_counter() - started) * 1000
+        if page.text and page.status_code == 200:
+            await self._store_page(url, page, response)
         return page
 
     async def extract_response(self, response: RawResponse, *, options: ExtractorOptions | None = None) -> ExtractedPage:
@@ -454,6 +530,7 @@ class Extractor:
         try:
             from playwright.async_api import async_playwright
         except Exception:
+            # Optional 'browser' extra: rendering is skipped, static extraction is kept.
             return None
         adfilter = await self._get_adfilter() if block_ads else None
         page_host = urlsplit(url).hostname or ""

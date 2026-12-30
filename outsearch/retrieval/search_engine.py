@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from dataclasses import dataclass, field
 from typing import Any
 
+from ..cache.disk import DiskCache
 from ..cache.store import TTLCache
 from ..config import Config
 from ..errors import ValidationError
@@ -41,13 +43,23 @@ class SearchEngine:
         self.providers = _build(self.config, self.fetcher)
         self.router = AdaptiveSearchRouter(self.config, self.providers)
         self.ranker = HybridRanker(self.config.ranking)
-        self.extractor = Extractor(self.fetcher, playwright_timeout_ms=self.config.fetch.playwright_timeout_ms)
+        self.disk_cache = DiskCache(self.config.fetch.cache_db)
+        self.extractor = Extractor(
+            self.fetcher,
+            playwright_timeout_ms=self.config.fetch.playwright_timeout_ms,
+            disk_cache=self.disk_cache,
+            cache_mode=os.environ.get("OUTSEARCH_EXTRACT_CACHE", "auto"),
+        )
         from .parallel import ParallelRetrievalEngine
 
         self.retrieval = ParallelRetrievalEngine(self.config, self.providers, self.router, self.cache)
 
     async def close(self) -> None:
         await self.fetcher.close()
+        try:
+            self.disk_cache.close()
+        except Exception:
+            pass
 
     async def search(
         self,
@@ -65,6 +77,7 @@ class SearchEngine:
         if not query or not query.strip():
             raise ValidationError("query must not be empty")
         limit = max(1, min(limit or self.config.search.default_limit, self.config.search.max_limit))
+        profile = self.config.search.profile()
         analysis = analyze_query(query)
         if intent_override:
             try:
@@ -83,28 +96,43 @@ class SearchEngine:
             limit=limit,
         )
         queries = [query]
-        if (expand if expand is not None else plan.use_expansion) and analysis.sub_queries:
+        expand_enabled = expand if expand is not None else (plan.use_expansion and profile.expand)
+        if expand_enabled and analysis.sub_queries:
             queries = analysis.sub_queries[:3]
 
+        # Deadline propagation: the discovery phase gets its own budget, and
+        # early return cancels slow providers once enough relevant results exist.
+        discovery_deadline = min(plan.total_timeout_s, profile.discovery_budget_s)
         outcome = await self.retrieval.retrieve(
             plan,
             queries=queries,
             freshness=freshness,
             domains=domains,
             cancel_event=cancel_event,
+            deadline_s=discovery_deadline,
+            early_return_results=profile.early_return_results,
+            early_return_min_score=self.config.search.early_return_min_score,
+            hedge_grace_s=self.config.search.hedge_grace_s,
         )
         ranked, rank_stats = self.ranker.rank(
             query, outcome.results, expanded_queries=queries, deduplicate=True, diversity=True
         )
         # Optional full-content enrichment for the top results.
         if include_content:
-            top = ranked[: min(limit, 5)]
-            await asyncio.gather(*(self._enrich(result, cancel_event) for result in top), return_exceptions=True)
+            top = ranked[: min(limit, profile.max_sources)]
+            try:
+                await asyncio.wait_for(
+                    asyncio.gather(*(self._enrich(result, cancel_event) for result in top), return_exceptions=True),
+                    timeout=profile.extraction_budget_s,
+                )
+            except TimeoutError:
+                outcome.errors.append({"provider": "engine", "error": "extraction budget exceeded; partial content kept"})
             ranked, rank_stats = self.ranker.rank(
                 query, ranked, expanded_queries=queries, deduplicate=False, diversity=True
             )
 
         stats = {
+            "mode": profile.name,
             "elapsed_ms": round(outcome.elapsed_ms, 1),
             "queries_used": queries,
             "providers_planned": plan.providers,
@@ -186,4 +214,5 @@ class SearchEngine:
             "providers": {name: p.available for name, p in self.providers.items()},
             "provider_stats": self.router.snapshot(),
             "cache": self.cache.stats(),
+            "disk_cache": self.disk_cache.stats_sync(),
         }

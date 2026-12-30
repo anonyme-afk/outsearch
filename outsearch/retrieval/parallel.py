@@ -93,6 +93,9 @@ class ParallelRetrievalEngine:
         domains: list[str] | None = None,
         cancel_event: asyncio.Event | None = None,
         deadline_s: float | None = None,
+        early_return_results: int = 0,
+        early_return_min_score: float = 0.0,
+        hedge_grace_s: float = 1.0,
     ) -> RetrievalOutcome:
         started = time.perf_counter()
         outcome = RetrievalOutcome(queries_used=list(queries))
@@ -127,6 +130,8 @@ class ParallelRetrievalEngine:
 
         pending = set(tasks)
         first_result_at: float | None = None
+        unique_urls: set[str] = set()
+        relevant_count = 0
         while pending:
             remaining = deadline - time.perf_counter()
             if remaining <= 0:
@@ -136,7 +141,7 @@ class ParallelRetrievalEngine:
             # providers: give them a short grace period, then return what we have.
             grace = None
             if outcome.results and first_result_at is not None:
-                grace = max(0.0, 4.0 - (time.perf_counter() - first_result_at))
+                grace = max(0.0, hedge_grace_s - (time.perf_counter() - first_result_at))
                 remaining = min(remaining, grace)
             done, pending = await asyncio.wait(pending, timeout=remaining, return_when=asyncio.FIRST_COMPLETED)
             if not done:
@@ -158,7 +163,9 @@ class ParallelRetrievalEngine:
                 # a soft failure so the router can prefer healthier providers later.
                 if ok and not response.results:
                     ok = False
-                self.router.record(provider_name, ok=ok, latency_ms=response.latency_ms)
+                self.router.record(
+                    provider_name, ok=ok, latency_ms=response.latency_ms, error=response.error
+                )
                 if response.error:
                     outcome.errors.append({"provider": provider_name, "error": response.error})
                 if response.degraded and response.error_code == "rate_limited":
@@ -176,7 +183,25 @@ class ParallelRetrievalEngine:
                 )
                 if response.results and first_result_at is None:
                     first_result_at = time.perf_counter()
+                for item in response.results:
+                    key = item.url
+                    if key not in unique_urls:
+                        unique_urls.add(key)
+                        if item.raw_score >= early_return_min_score or item.score >= early_return_min_score:
+                            relevant_count += 1
                 outcome.results.extend(response.results)
+                # Hedged requests: once enough unique relevant results are available,
+                # cancel every remaining in-flight provider immediately.
+                if early_return_results and relevant_count >= early_return_results:
+                    outcome.errors.append(
+                        {"provider": "engine", "error": f"early return: quota of {early_return_results} relevant results reached"}
+                    )
+                    for pending_task in pending:
+                        pending_task.cancel()
+                    if pending:
+                        await asyncio.gather(*pending, return_exceptions=True)
+                        pending = set()
+                    break
                 # Track which providers actually produced results so the router can
                 # learn to avoid chronically failing ones.
                 if response.error is None and not response.results:

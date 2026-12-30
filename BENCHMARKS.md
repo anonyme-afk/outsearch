@@ -86,7 +86,24 @@ Lecture : l'ajout de fournisseurs gratuits sans clé (StackExchange, Hacker News
 - **CPU/RAM** : non instrumentés finement dans ce run. Le moteur est mono-processus Python ; l'index sémantique par défaut est un fichier JSON. Une mesure CPU/RAM dédiée est planifiée (`ROADMAP.md`).
 - **Latence** : voir tableau ci-dessus (p50 4,85 s, p95 11,45 s) ; les challenges anti-bot des moteurs gratuits dominent la queue de latence.
 
-## 6. Limites et menaces sur la validité
+## 6. Upgrade d'ingénierie : mesures ciblées (30 déc. 2026)
+
+| Mesure | Résultat | Contexte |
+|---|---|---|
+| Mode `fast` p50 | **1,36 s** (p95 1,82 s) | 10 requêtes réelles, 0 clé |
+| Mode `balanced` p50 | 4,85 s | run complet précédent |
+| Cache disque (extraction re-servie) | **~1 ms** | `DiskCache` SQLite WAL, 2ᵉ appel |
+| Cache disque après réchauffement | **0,02 s** pour une recherche `fast` | cache fournisseur + page |
+| BM25 Rust vs Python | **2,7×** plus rapide | 200 docs × 5 requêtes |
+| Déduplication 400 résultats (40 doublons) | 40 retirés, **638 ms** | index bigrammes + gate Rust |
+| Replay hors ligne (3 pages) | **~5,2 s** | réseau bloqué pendant le test |
+| Dataset stratifié | **520 requêtes**, 11 strates | `queries_500.jsonl` |
+| `outsearch doctor` | **~0,5 s**, 7/7 sources |
+| Tests | **84 verts** | dont 12 pour l'upgrade |
+
+Le rappel baisse en mode `fast` (moins de sources, moins d'expansion) : c'est un compromis explicite vitesse/qualité, pas une régression cachée.
+
+## 7. Limites et menaces sur la validité
 
 1. Les labels sont heuristiques (domaine + terme) et non un jugement humain exhaustif.
 2. Le web change : un run ultérieur peut différer.

@@ -17,18 +17,29 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ..ranking.bm25 import bm25_scores
+from ..ranking.bm25 import bm25_scores  # noqa: F401
 from ..ranking.dense import cosine_similarity, embed_text
 from ..ranking.fusion import minmax
+from ..rust_accel import bm25_scores as _accel_bm25
+from ..rust_accel import chunk_text as _accel_chunk
 
 
 def chunk_text(text: str, *, max_chars: int = 1800, overlap: int = 200) -> list[str]:
-    """Split text on paragraph/sentence boundaries with overlap."""
+    """Split text on paragraph/sentence boundaries with overlap.
+
+    Uses the optional Rust chunker when the extension is installed, with the
+    pure-Python implementation as a transparent fallback.
+    """
     text = " ".join((text or "").split())
     if not text:
         return []
     if len(text) <= max_chars:
         return [text]
+    if _accel_chunk is not None:
+        try:
+            return _accel_chunk(text, max_chars=max_chars, overlap=overlap)
+        except Exception:
+            pass
     chunks: list[str] = []
     start = 0
     length = len(text)
@@ -195,7 +206,7 @@ class SemanticIndex:
         if not candidates:
             return []
         docs = [f"{r['title']}\n{r['text']}" for r in candidates]
-        lex = bm25_scores(query, docs)
+        lex = _accel_bm25(query, docs)
         lex_n = minmax(lex)
         qvec = embed_text(query, self.dimensions)
         vecs = [cosine_similarity(qvec, r["vector"]) for r in candidates]

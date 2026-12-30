@@ -10,12 +10,17 @@ services:
       OUTSEARCH_TRANSPORT: streamable-http
       OUTSEARCH_HOST: 0.0.0.0
       OUTSEARCH_PORT: "8765"
-      OUTSEARCH_SEARX_URL: http://searxng:8080
+      # SearXNG multi-instance support: comma-separated list of instances.
+      OUTSEARCH_SEARX_URLS: http://searxng:8080
+      OUTSEARCH_SEARX_CATEGORIES: ${OUTSEARCH_SEARX_CATEGORIES:-general}
+      OUTSEARCH_SEARX_LANGUAGE: ${OUTSEARCH_SEARX_LANGUAGE:-}
+      OUTSEARCH_MODE: ${OUTSEARCH_MODE:-balanced}
       OUTSEARCH_BEARER_TOKEN: ${OUTSEARCH_BEARER_TOKEN:-}
       OUTSEARCH_PRIVATE_DIR: /data/private
       OUTSEARCH_CRAWL_STATE_DIR: /data/state
+      OUTSEARCH_CACHE_DB: /data/cache/pages.sqlite3
       OUTSEARCH_PRIVATE_ROOTS: /data/private
-      # Optional commercial keys — leave empty to stay 100% free.
+      # Optional commercial keys - leave empty to stay 100% free.
       TAVILY_API_KEY: ${TAVILY_API_KEY:-}
       EXA_API_KEY: ${EXA_API_KEY:-}
       FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}

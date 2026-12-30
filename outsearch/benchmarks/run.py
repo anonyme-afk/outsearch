@@ -37,12 +37,21 @@ from .metrics import (
 )
 
 DATA_PATH = Path(__file__).parent / "data" / "queries.json"
+DATA_500_PATH = Path(__file__).parent / "data" / "queries_500.jsonl"
 RESULTS_DIR = Path(__file__).parent / "results"
 
 
-def load_queries(types: list[str] | None = None) -> list[dict[str, Any]]:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    queries = data["queries"]
+def load_queries(types: list[str] | None = None, dataset: str | None = None) -> list[dict[str, Any]]:
+    """Load a dataset. ``dataset`` may be a path or one of ``small``/``500``."""
+    if dataset in (None, "small"):
+        data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+        queries = data["queries"]
+    else:
+        path = DATA_500_PATH if dataset == "500" else Path(dataset)
+        if path.suffix == ".jsonl":
+            queries = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        else:
+            queries = json.loads(path.read_text(encoding="utf-8"))["queries"]
     if types:
         queries = [q for q in queries if q["type"] in types]
     return queries
@@ -69,6 +78,16 @@ async def run_outsearch(
                     page = await engine.web_extract(item["url"], include_links=False, max_chars=20000)
                     text = f"{page.get('title','')} {page.get('markdown','')}".lower()
                     term_hits = [t for t in item["expected_terms"] if t.lower() in text]
+                    from .extraction_metrics import score_extraction
+
+                    quality = score_extraction(
+                        item.get("url", ""),
+                        page.get("markdown", ""),
+                        expected_terms=item["expected_terms"],
+                        max_chars=20000,
+                        truncated=bool(page.get("truncated")),
+                        token_estimate=int(page.get("token_estimate") or 0),
+                    )
                     entry.update(
                         {
                             "ok": True,
@@ -77,6 +96,7 @@ async def run_outsearch(
                             "chars": len(page.get("markdown", "")),
                             "term_recall": len(term_hits) / max(1, len(item["expected_terms"])),
                             "term_hits": term_hits,
+                            "extraction_quality": quality.to_dict(),
                         }
                     )
                     scores.append(
@@ -226,7 +246,9 @@ async def run_commercial(
 
 async def main_async(args: argparse.Namespace) -> int:
     types = [t.strip() for t in args.types.split(",")] if args.types else None
-    queries = load_queries(types)
+    queries = load_queries(types, dataset=args.dataset)
+    if args.mode:
+        os.environ["OUTSEARCH_MODE"] = args.mode
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     environment = {
@@ -235,6 +257,8 @@ async def main_async(args: argparse.Namespace) -> int:
         "platform": platform.platform(),
         "query_count": len(queries),
         "limit": args.limit,
+        "dataset": args.dataset or "small",
+        "mode": args.mode or os.environ.get("OUTSEARCH_MODE", "balanced"),
     }
     scores, raw = await run_outsearch(
         queries,
@@ -263,6 +287,8 @@ async def main_async(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="outsearch-bench")
     parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--dataset", default=None, help="small (default), 500, or a path to JSON/JSONL")
+    parser.add_argument("--mode", choices=["fast", "balanced", "deep"], default=None)
     parser.add_argument("--types", default=None, help="Comma-separated query types")
     parser.add_argument("--skip-extraction", action="store_true")
     parser.add_argument("--skip-crawl", action="store_true")

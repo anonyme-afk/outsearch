@@ -100,7 +100,51 @@ Question
 - **Pas de modèle neuronal obligatoire** : embeddings hash déterministes ; BGE-M3 branchable.
 - **Sécurité par défaut** : SSRF bloqué, réseau privé interdit sauf autorisation explicite, contenu web traité comme non fiable.
 
-## 8. Limites connues (v1)
+## 8. Latence, cache et résilience (upgrade d'ingénierie)
+
+### Profils et propagation des budgets
+
+`SearchConfig.profile()` renvoie un `SearchProfile` immuable selon `OUTSEARCH_MODE` :
+
+| Mode | total | découverte | extraction | sources | expansion | early return |
+|---|---|---|---|---|---|---|
+| fast | 2,5 s | 1,8 s | 0,6 s | 3 | non | 6 |
+| balanced | 8 s | 5 s | 2,5 s | 5 | oui | 8 |
+| deep | 25 s | 15 s | 8 s | 8 | oui | désactivé |
+
+Le budget de découverte est passé à `ParallelRetrievalEngine.retrieve(deadline_s=...)`, le budget d'extraction borne `_enrich()` via `asyncio.wait_for`.
+
+### Hedged requests
+
+Dès que `early_return_results` résultats uniques dépassent `early_return_min_score`, le moteur annule (`Task.cancel()`) toutes les tâches en vol et rend la main. Un délai de grâce (`hedge_grace_s`) évite de couper les réponses imminentes.
+
+### Cache multi-niveaux
+
+- **N1 RAM** : `TTLCache` (LRU + TTL) pour les réponses fournisseurs identiques et les payloads.
+- **N2 disque** : `DiskCache` SQLite (WAL, `synchronous=NORMAL`, `busy_timeout`) indexé par URL canonique, avec `ETag`/`Last-Modified`. TTL frais + TTL périmé, **stale-while-revalidate** : la copie périmée est servie immédiatement et un rafraîchissement silencieux est lancé.
+- I/O disque exécutées via `asyncio.to_thread` : la boucle asyncio n'est jamais bloquée.
+
+### Circuit breaker
+
+`CircuitBreaker` par fournisseur : fenêtre glissante de 20 requêtes, ouverture après N échecs consécutifs (`OUTSEARCH_BREAKER_FAILURES`, défaut 3), cooldowns exponentiels (30 s, 2 min, 10 min), sonde unique en half-open. Le routeur exclut les fournisseurs ouverts et les expose dans `health()`.
+
+### SearXNG
+
+`SearXNGProvider` accepte plusieurs instances (`OUTSEARCH_SEARX_URLS`), tourne en round-robin, met en cooldown par instance selon le code (403 → 600 s, 429 → 120 s, transport/5xx → 30 s) et transmet `categories` + `language`.
+
+### Plugins et extras
+
+`outsearch/plugins.py` sonde les capacités (`browser`, `pdf`, `vector`, `server`) à l'appel ; une capacité absente produit un message actionnable au lieu d'un crash. Les extras sont déclarés dans `pyproject.toml` (`browser`, `pdf`, `vector`, `crawl`, `all`).
+
+### Accélération Rust optionnelle
+
+`rust/outsearch_core` (PyO3, abi3-py311) expose quatre fonctions pures : `bm25_scores`, `dedupe_indices`, `clean_html`, `chunk_text`. `outsearch/rust_accel.py` bascule automatiquement sur Python si le wheel est absent ou lève (`OUTSEARCH_DISABLE_RUST=1` pour le forcer). Le réseau, asyncio, MCP et l'orchestration restent en Python.
+
+### Benchmark replay
+
+`outsearch/benchmarks/replay.py` : cassettes JSONL (clé = méthode + URL normalisée + hash du corps), `Recorder` (live) et `ReplayTransport` (hors ligne). Le `Fetcher` s'y branche via `OUTSEARCH_REPLAY` / `OUTSEARCH_RECORD`.
+
+## 9. Limites connues (v1)
 
 - Pas de LTR ni de cross-encoder embarqué.
 - Pas de crawl distribué multi-nœuds.

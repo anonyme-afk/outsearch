@@ -54,6 +54,19 @@ class ProviderConfig:
     max_results: int = 10
 
 
+@dataclass(slots=True, frozen=True)
+class SearchProfile:
+    """Latency/quality budget for a whole search request."""
+
+    name: str
+    total_budget_s: float
+    discovery_budget_s: float
+    extraction_budget_s: float
+    max_sources: int
+    expand: bool
+    early_return_results: int
+
+
 @dataclass(slots=True)
 class SearchConfig:
     default_limit: int = 10
@@ -73,6 +86,24 @@ class SearchConfig:
     stackexchange_enabled: bool = True
     hackernews_enabled: bool = True
     optional_commercial: bool = True
+    mode: str = "balanced"
+    early_return_results: int = 8
+    early_return_min_score: float = 0.18
+    hedge_grace_s: float = 1.0
+    searx_urls: tuple[str, ...] = ()
+    searx_categories: str = "general"
+    searx_language: str = ""
+    breaker_failures: int = 3
+    breaker_cooldowns: tuple[int, ...] = (30, 120, 600)
+
+    def profile(self) -> SearchProfile:
+        """Return the latency budget for the configured mode."""
+        mode = (self.mode or "balanced").strip().lower()
+        if mode == "fast":
+            return SearchProfile("fast", total_budget_s=2.5, discovery_budget_s=1.8, extraction_budget_s=0.6, max_sources=3, expand=False, early_return_results=min(self.early_return_results, 6))
+        if mode == "deep":
+            return SearchProfile("deep", total_budget_s=25.0, discovery_budget_s=15.0, extraction_budget_s=8.0, max_sources=8, expand=True, early_return_results=0)
+        return SearchProfile("balanced", total_budget_s=8.0, discovery_budget_s=5.0, extraction_budget_s=2.5, max_sources=5, expand=True, early_return_results=self.early_return_results)
 
 
 @dataclass(slots=True)
@@ -91,6 +122,10 @@ class FetchConfig:
     cache_max_entries: int = 512
     render_js: bool = False
     playwright_timeout_ms: int = 20000
+    cache_db: str = ".outsearch_cache/pages.sqlite3"
+    cache_disk_ttl_s: int = 86400
+    cache_stale_ttl_s: int = 604800
+    stale_while_revalidate: bool = True
 
 
 @dataclass(slots=True)
@@ -180,6 +215,17 @@ class Config:
         s.total_timeout_s = _env_float("TOTAL_TIMEOUT", s.total_timeout_s)
         s.max_concurrency = _env_int("MAX_CONCURRENCY", s.max_concurrency)
         s.searx_url = _env("SEARX_URL", s.searx_url)
+        s.mode = (_env("MODE", s.mode) or s.mode).strip().lower()
+        s.early_return_results = _env_int("EARLY_RETURN_RESULTS", s.early_return_results)
+        s.hedge_grace_s = _env_float("HEDGE_GRACE", s.hedge_grace_s)
+        searx_urls = _env("SEARX_URLS")
+        if searx_urls:
+            s.searx_urls = tuple(u.strip().rstrip("/") for u in searx_urls.split(",") if u.strip())
+        elif s.searx_url and not s.searx_urls:
+            s.searx_urls = (s.searx_url.rstrip("/"),)
+        s.searx_categories = _env("SEARX_CATEGORIES", s.searx_categories) or s.searx_categories
+        s.searx_language = _env("SEARX_LANGUAGE", s.searx_language) or ""
+        s.breaker_failures = _env_int("BREAKER_FAILURES", s.breaker_failures)
         s.ddg_enabled = _env_bool("DDG_ENABLED", s.ddg_enabled)
         s.bing_enabled = _env_bool("BING_ENABLED", s.bing_enabled)
         s.ecosia_enabled = _env_bool("ECOSIA_ENABLED", s.ecosia_enabled)
@@ -190,6 +236,10 @@ class Config:
         f.allow_private_networks = _env_bool("ALLOW_PRIVATE_NETWORKS", f.allow_private_networks)
         f.cache_ttl_s = _env_int("CACHE_TTL", f.cache_ttl_s)
         f.render_js = _env_bool("RENDER_JS", f.render_js)
+        f.cache_db = _env("CACHE_DB", f.cache_db) or f.cache_db
+        f.cache_disk_ttl_s = _env_int("CACHE_DISK_TTL", f.cache_disk_ttl_s)
+        f.cache_stale_ttl_s = _env_int("CACHE_STALE_TTL", f.cache_stale_ttl_s)
+        f.stale_while_revalidate = _env_bool("SWR", f.stale_while_revalidate)
         allowed = _env("ALLOWED_PRIVATE_HOSTS")
         if allowed:
             f.allowed_private_hosts = tuple(h.strip() for h in allowed.split(",") if h.strip())

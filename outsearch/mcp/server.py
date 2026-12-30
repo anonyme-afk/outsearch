@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import sys
 from typing import Any, Literal
 
@@ -580,8 +581,28 @@ def build_server(config: Config | None = None, *, engine: OutsearchEngine | None
 
 
 def main(argv: list[str] | None = None) -> None:
-    """CLI entrypoint: ``outsearch`` (stdio by default, or streamable HTTP)."""
+    """CLI entrypoint: ``outsearch`` (stdio by default, or streamable HTTP).
+
+    Subcommands:
+        outsearch doctor [--json]   diagnose installation in ~2 s
+        outsearch serve [...]       same as ``outsearch`` (explicit)
+        outsearch version
+    """
     import argparse
+
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    if raw_args and raw_args[0] == "doctor":
+        from ..cli import doctor_main
+
+        raise SystemExit(doctor_main(raw_args[1:]))
+    if raw_args and raw_args[0] == "version":
+        from .. import __version__
+
+        print(__version__)
+        return
+    if raw_args and raw_args[0] == "serve":
+        raw_args = raw_args[1:]
+        argv = raw_args
 
     parser = argparse.ArgumentParser(prog="outsearch", description="outsearch MCP server")
     parser.add_argument("--transport", choices=["stdio", "streamable-http", "sse"], default=None)
@@ -589,7 +610,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--config", default=None)
     parser.add_argument("--log-level", default="INFO")
+    parser.add_argument("--mode", choices=["fast", "balanced", "deep"], default=None)
     args = parser.parse_args(argv)
+    if args.mode:
+        os.environ["OUTSEARCH_MODE"] = args.mode
 
     logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO), stream=sys.stderr)
     config = Config.load(args.config)

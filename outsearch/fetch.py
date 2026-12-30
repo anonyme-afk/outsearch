@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import random
 import ssl
 import time
@@ -89,6 +90,20 @@ class Fetcher:
         )
         self._session: aiohttp.ClientSession | None = None
         self._session_lock = asyncio.Lock()
+        # Offline replay/record (VCR): set OUTSEARCH_REPLAY=/path/to/cassette.jsonl
+        # to avoid any network I/O, or OUTSEARCH_RECORD=/path to record live traffic.
+        self._replay: Any | None = None
+        self._recorder: Any | None = None
+        replay_path = os.environ.get("OUTSEARCH_REPLAY")
+        record_path = os.environ.get("OUTSEARCH_RECORD")
+        if replay_path:
+            from .benchmarks.replay import ReplayTransport
+
+            self._replay = ReplayTransport(replay_path, miss_policy=os.environ.get("OUTSEARCH_REPLAY_MISS", "error"))
+        if record_path:
+            from .benchmarks.replay import Recorder
+
+            self._recorder = Recorder(record_path)
 
     async def _get_session(self) -> aiohttp.ClientSession:
         if self._session is not None and not self._session.closed:
@@ -116,6 +131,12 @@ class Fetcher:
         if self._session is not None and not self._session.closed:
             await self._session.close()
         self._session = None
+        if self._recorder is not None:
+            try:
+                self._recorder.save()
+            except Exception:
+                pass
+            self._recorder = None
 
     async def __aenter__(self) -> Fetcher:
         await self._get_session()
@@ -140,13 +161,18 @@ class Fetcher:
             await self.guard.validate_url(url)
         else:
             validate_url_syntax(url)
+        if self._replay is not None:
+            body_bytes = data.encode() if isinstance(data, str) else data if isinstance(data, bytes) else None
+            return await asyncio.to_thread(
+                self._replay.fetch, url, method=method, body=body_bytes
+            )
         started = time.perf_counter()
         timeout_s = timeout_s or self.config.timeout_s
         max_bytes = max_bytes or self.config.max_bytes
         last_error: Exception | None = None
         for attempt in range(retries + 1):
             try:
-                return await self._fetch_once(
+                result = await self._fetch_once(
                     url,
                     method=method,
                     headers=headers,
@@ -155,6 +181,10 @@ class Fetcher:
                     max_bytes=max_bytes,
                     started=started,
                 )
+                if self._recorder is not None:
+                    body_bytes = data.encode() if isinstance(data, str) else data if isinstance(data, bytes) else None
+                    self._recorder.record(url, result, method=method, body=body_bytes)
+                return result
             except (SecurityError, FetchError, TimeoutError_) as exc:
                 last_error = exc
                 if isinstance(exc, SecurityError):

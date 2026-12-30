@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 
 from ..config import RankingConfig
 from ..models import SearchResult
-from .bm25 import bm25_scores
+from ..rust_accel import bm25_scores
 from .dedup import deduplicate_results
 from .dense import dense_scores
 from .fusion import minmax, reciprocal_rank_fusion

@@ -13,6 +13,7 @@ from typing import Any
 
 from ..config import Config
 from ..providers.base import BaseProvider
+from .circuit import CircuitBreaker
 
 
 @dataclass(slots=True)
@@ -50,10 +51,19 @@ class RoutePlan:
 
 
 class AdaptiveSearchRouter:
-    def __init__(self, config: Config, providers: dict[str, BaseProvider]) -> None:
+    def __init__(
+        self,
+        config: Config,
+        providers: dict[str, BaseProvider],
+        breaker: CircuitBreaker | None = None,
+    ) -> None:
         self.config = config
         self.providers = providers
         self.stats: dict[str, ProviderStats] = {name: ProviderStats() for name in providers}
+        self.breaker = breaker or CircuitBreaker(
+            failure_threshold=config.search.breaker_failures,
+            cooldowns=config.search.breaker_cooldowns,
+        )
 
     def plan(
         self,
@@ -67,7 +77,12 @@ class AdaptiveSearchRouter:
         total_timeout_s: float | None = None,
     ) -> RoutePlan:
         reasons: list[str] = []
-        available = {name: p for name, p in self.providers.items() if p.available}
+        available = {
+            name: p
+            for name, p in self.providers.items()
+            if p.available and self.breaker.allow(name)
+        }
+        skipped_open = [name for name, p in self.providers.items() if p.available and not self.breaker.allow(name)]
         if not available:
             return RoutePlan(query, [], 0, 0.0, False, ["no provider available"])
 
@@ -126,6 +141,8 @@ class AdaptiveSearchRouter:
                 if len(chosen) >= max_providers:
                     break
         reasons.append(f"intent={intent}; selected {chosen} from {len(available)} available provider(s)")
+        if skipped_open:
+            reasons.append(f"circuit open, skipped: {sorted(set(skipped_open))}")
         per_provider = max(3, min(limit, self.config.search.max_limit))
         return RoutePlan(
             query=query,
@@ -137,12 +154,21 @@ class AdaptiveSearchRouter:
             scores=scores,
         )
 
-    def record(self, provider: str, *, ok: bool, latency_ms: float) -> None:
+    def record(
+        self,
+        provider: str,
+        *,
+        ok: bool,
+        latency_ms: float,
+        error: str | None = None,
+    ) -> None:
         self.stats.setdefault(provider, ProviderStats()).record(ok=ok, latency_ms=latency_ms)
+        self.breaker.record(provider, ok=ok, error=error)
 
     def snapshot(self) -> dict[str, Any]:
         return {
             name: {
+                "circuit": self.breaker.state(name),
                 "calls": s.calls,
                 "failures": s.failures,
                 "reliability": round(s.reliability, 3),

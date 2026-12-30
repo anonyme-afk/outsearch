@@ -1,0 +1,19 @@
+[package]
+name = "outsearch_core"
+version = "0.1.0"
+edition = "2021"
+description = "Optional Rust acceleration for outsearch: HTML cleaning, BM25 scoring, deduplication, chunking."
+license = "Apache-2.0"
+
+[lib]
+name = "outsearch_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py311"] }
+regex = "1.11"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

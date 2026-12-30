@@ -8,7 +8,7 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
   <img alt="MCP" src="https://img.shields.io/badge/MCP-2025--11--25-6E56CF">
   <img alt="Licence" src="https://img.shields.io/badge/Licence-Apache%202.0-green">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-72%20passing-brightgreen">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-85%20passing-brightgreen">
   <img alt="Clés API" src="https://img.shields.io/badge/API%20keys-optional-blue">
   <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-orange">
 </p>
@@ -101,6 +101,15 @@ Ce n'est pas un wrapper autour de Tavily, Exa ou Firecrawl. Le cœur — routage
 - **Optimiseur de contexte LLM** — Markdown/JSON compact, budget de tokens, pagination réelle, citations, avertissement contenu non fiable.
 - **Données privées** — index isolé pour documents et dépôts Git, jamais mélangé au web public.
 - **MCP** — 19 outils, transports stdio et streamable HTTP, schémas stricts, erreurs typées, tâches longues annulables.
+- **Modes `fast` / `balanced` / `deep`** — budgets de temps stricts propagés par étape (`OUTSEARCH_MODE=fast` : 2,5 s max, hedged early return).
+- **Hedged requests** — retour anticipé dès qu'un quota de résultats pertinents est atteint, annulation immédiate des fournisseurs lents.
+- **Cache multi-niveaux** — RAM (TTL/LRU) + disque SQLite WAL (pages extraites, ETag/Last-Modified), stale-while-revalidate, extraction re-servie en ~1 ms.
+- **Circuit breaker par fournisseur** — fenêtre glissante, ouverture après 3 échecs, backoff 30 s → 2 min → 10 min, half-open probe.
+- **SearXNG multi-instances** — rotation, gestion 403 (JSON désactivé) / 429 / 5xx, catégories et langue configurables.
+- **Core + Plugins** — extras lazy (`browser`, `pdf`, `vector`, `crawl`, `server`) avec dégradation propre et message explicite.
+- **Accélération Rust optionnelle (PyO3)** — BM25, déduplication, chunking, nettoyage HTML, avec fallback Python transparent (`rust/outsearch_core`).
+- **Benchmark 500+ requêtes stratifiées + replay VCR hors ligne** — 520 requêtes générées, cassettes locales, métriques d'extraction.
+- **`outsearch doctor`** — diagnostic en ~0,5 s (Python, extras, réseau, SearXNG, cache, données privées).
 
 ---
 
@@ -124,8 +133,15 @@ pip install -e ".[server]"
 Vérifier :
 
 ```bash
-python -m pytest -q        # 72 tests
+python -m pytest -q        # 85 tests
 outsearch --help
+outsearch doctor           # diagnostic ~0,5 s : Python, extras, réseau, SearXNG, cache
+```
+
+Ou sans cloner (paquet installable) :
+
+```bash
+pipx install outsearch      # ou : uvx outsearch --transport stdio
 ```
 
 Lancer le serveur en stdio (mode MCP) :
@@ -323,7 +339,13 @@ Tout est optionnel. Voir [.env.example](.env.example) et [config/outsearch.yaml]
 | `OUTSEARCH_BEARER_TOKEN` | — | Jeton requis pour HTTP distant (MCP et API REST) |
 | `OUTSEARCH_PRIVATE_ROOTS` | — | Racines autorisées pour les données privées |
 | `OUTSEARCH_ALLOW_PRIVATE_NETWORKS` | `false` | Autoriser les réseaux privés (déconseillé) |
+| `OUTSEARCH_MODE` | `balanced` | Profil de latence : `fast` / `balanced` / `deep` |
+| `OUTSEARCH_SEARX_URLS` | — | Liste d'instances SearXNG (rotation) |
+| `OUTSEARCH_SEARX_CATEGORIES` / `OUTSEARCH_SEARX_LANGUAGE` | `general` / auto | Catégories et langue SearXNG |
 | `OUTSEARCH_RENDER_JS` | `false` | Rendu JavaScript par défaut |
+| `OUTSEARCH_CACHE_DB` | `.outsearch_cache/pages.sqlite3` | Cache disque SQLite WAL |
+| `OUTSEARCH_EXTRACT_CACHE` | `auto` | Cache d'extraction : `auto` / `off` / `bypass` |
+| `OUTSEARCH_REPLAY` | — | Cassette VCR pour exécution 100 % hors ligne |
 | `OUTSEARCH_PROVIDER_TIMEOUT` | `12` | Timeout par fournisseur (s) |
 | `OUTSEARCH_TOTAL_TIMEOUT` | `25` | Deadline globale de récupération (s) |
 | `OUTSEARCH_DDG_ENABLED` / `OUTSEARCH_ECOSIA_ENABLED` | `true` | Moteurs HTML gratuits |
@@ -411,6 +433,43 @@ Détail, méthodologie et limites : [BENCHMARKS.md](BENCHMARKS.md).
 
 ---
 
+## Modes, performance et résilience
+
+| Mode | Budget total | Découverte | Extraction | Usage |
+|---|---|---|---|---|
+| `fast` | 2,5 s | 1,8 s | 0,6 s | agents interactifs, cible < 1,5 s p50 |
+| `balanced` (défaut) | 8 s | 5 s | 2,5 s | qualité/vitesse équilibrées |
+| `deep` | 25 s | 15 s | 8 s | recherche récursive, JS, crawl étendu |
+
+```bash
+OUTSEARCH_MODE=fast outsearch --transport stdio
+OUTSEARCH_MODE=fast python -m outsearch.benchmarks.run --types factual,technical --limit 5
+```
+
+**Mesuré** : en mode `fast`, p50 = **1,36 s** sur 10 requêtes réelles (contre 4,85 s en `balanced`) ; cache disque : **1 ms** pour re-servir une page extraite ; BM25 Rust : **2,7×** plus rapide que Python.
+
+### Benchmark 500+ et replay hors ligne
+
+```bash
+python -m outsearch.benchmarks.generator --target 520   # dataset versionné JSONL (11 strates)
+python -m outsearch.benchmarks.run --dataset 500 --limit 10
+OUTSEARCH_REPLAY=outsearch/benchmarks/cassettes/pages.jsonl python scripts/demo.py extract
+```
+
+- Dataset : `outsearch/benchmarks/data/queries_500.jsonl` (520 requêtes : factuelles, multi-contraintes, multilingues, ambiguës, adversariales, extraction, crawl).
+- Cassettes : `outsearch/benchmarks/cassettes/` — replay 100 % hors ligne (réseau bloqué pendant le test), extraction de 3 pages en ~5 s.
+- Métriques : nDCG@10, MRR, Recall@K, Precision@K + qualité d'extraction (`useful_text_ratio`, `noise_ratio`, `truncation`, budget tokens, `term_recall`).
+
+### Accélération Rust (optionnelle)
+
+```bash
+cd rust/outsearch_core && maturin build --release
+pip install target/wheels/outsearch_core-*.whl
+python -m outsearch.cli --json | grep -i rust   # ou outsearch doctor
+```
+
+Le crate PyO3 expose `bm25_scores`, `dedupe_indices`, `clean_html`, `chunk_text`. Sans le wheel, tout fonctionne via le fallback Python (`OUTSEARCH_DISABLE_RUST=1` pour le forcer).
+
 ## Comparaison avec Tavily, Exa et Firecrawl
 
 | | Tavily | Exa | Firecrawl | outsearch |
@@ -475,7 +534,7 @@ outsearch/
 │   ├── mcp/              # serveur MCP (stdio + HTTP)
 │   ├── api/              # API REST minimale
 │   └── benchmarks/       # jeu de requêtes, métriques, harnais
-├── tests/                # 72 tests (unitaires, intégration, non-régression)
+├── tests/                # 85 tests (unitaires, intégration, non-régression)
 ├── docs/                 # INSTALL, MCP_CLAUDE_CODE, DELIVERY_CHECKLIST
 ├── scripts/              # demo, smoke MCP, serveur, benchmarks
 ├── docker/               # configuration SearXNG
@@ -514,11 +573,12 @@ outsearch/
 
 ## État de livraison (v0.1.0)
 
-- **72 tests pytest verts** (dont 9 tests de non-régression issus de l'audit).
+- **85 tests pytest verts** (dont 9 de non-régression d'audit et 12 de l'upgrade d'ingénierie).
 - **MCP stdio et HTTP streamable** validés avec le client MCP officiel (protocole 2025-11-25), 19 outils découvrables.
 - **Recherche, extraction, crawl réels** vérifiés sur sources gratuites.
 - **Benchmark réel** : 29 requêtes, Precision@10 0,907, nDCG@10 0,912, MRR 0,983.
 - **Audit complet** : 15 défauts corrigés, `ruff` propre.
+- **Upgrade d'ingénierie** : modes fast/balanced/deep, hedged early return, cache SQLite WAL + SWR, circuit breaker, SearXNG multi, benchmark 520 requêtes + replay VCR, accélération Rust optionnelle, `outsearch doctor`.
 - **Docker Compose** fourni mais non exécuté dans l'environnement de build (Docker absent).
 - **Tavily / Exa / Firecrawl** : adaptateurs prêts, non mesurés faute de clés — jamais inventés.
 

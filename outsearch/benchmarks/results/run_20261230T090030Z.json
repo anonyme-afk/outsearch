@@ -1,0 +1,1418 @@
+{
+  "environment": {
+    "run_id": "20261230T090030Z",
+    "python": "3.14.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "query_count": 10,
+    "limit": 5,
+    "dataset": "small",
+    "mode": "fast"
+  },
+  "outsearch": {
+    "summary": {
+      "count": 10,
+      "recall_at_10": 0.3667,
+      "precision_at_10": 0.8,
+      "ndcg_at_10": 0.7414,
+      "mrr": 0.8,
+      "latency_ms": {
+        "mean": 1420.3,
+        "p50": 1359.4,
+        "p95": 1815.1,
+        "max": 1815.4
+      },
+      "avg_duplicate_ratio": 0.0,
+      "avg_domain_diversity": 1.6,
+      "total_errors": 20
+    },
+    "search_summary": {
+      "count": 10,
+      "recall_at_10": 0.3667,
+      "precision_at_10": 0.8,
+      "ndcg_at_10": 0.7414,
+      "mrr": 0.8,
+      "latency_ms": {
+        "mean": 1420.3,
+        "p50": 1359.4,
+        "p95": 1815.1,
+        "max": 1815.4
+      },
+      "avg_duplicate_ratio": 0.0,
+      "avg_domain_diversity": 1.6,
+      "total_errors": 20
+    }
+  },
+  "raw": {
+    "fact-001": {
+      "id": "fact-001",
+      "type": "factual",
+      "query": "what is the capital of Australia",
+      "ok": true,
+      "latency_ms": 1098.7,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1086.2,
+        "queries_used": [
+          "what is the capital of Australia"
+        ],
+        "providers_planned": [
+          "duckduckgo",
+          "ecosia",
+          "wikipedia"
+        ],
+        "providers_responded": [
+          "duckduckgo",
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 15,
+        "deduplicated_count": 9,
+        "duplicates_removed": 0,
+        "distinct_domains": 3,
+        "distinct_providers": 2
+      },
+      "errors": [],
+      "results": [
+        {
+          "title": "Question",
+          "url": "https://en.wikipedia.org/wiki/Question",
+          "domain": "en.wikipedia.org",
+          "snippet": "addressee is asked to produce information which is already known to the speaker. For example, a teacher or game show host might ask &quot;What is the capital of Australia",
+          "provider": "wikipedia",
+          "published": "2026-12-23T04:56:26Z",
+          "retrieved_at": 1798621231.690502,
+          "score": 0.9726,
+          "signals": {
+            "bm25": 0.9624,
+            "dense": 1.0,
+            "freshness": 0.9865,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.9726
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "States and territories of Australia",
+          "url": "https://en.wikipedia.org/wiki/States_and_territories_of_Australia",
+          "domain": "en.wikipedia.org",
+          "snippet": "Australia, what are now the Australian Capital Territory and Jervis Bay Territory were within New South Wales, and the Coral Sea Islands were part of",
+          "provider": "wikipedia",
+          "published": "2026-12-30T08:37:04Z",
+          "retrieved_at": 1798621231.6906016,
+          "score": 0.772,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.3687,
+            "freshness": 1.0,
+            "source_quality": 0.9,
+            "rrf": 0.8182,
+            "provider_consensus": 0.0,
+            "base_score": 0.7987,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "What Is The Capital Of Australia? - WorldAtlas",
+          "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-australia.html",
+          "domain": "worldatlas.com",
+          "snippet": "Canberra was selected as the capital city of Australia as a compromise between the warring town of Melbourne and Sydney. Before the city was made the capital, it existed mainly as a European settlement in the 19th century; therefore, it remained a rural district during that period.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621232.0900068,
+          "score": 0.6902,
+          "signals": {
+            "bm25": 0.7054,
+            "dense": 0.7198,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8211,
+            "provider_consensus": 0.3333,
+            "base_score": 0.6902
+          },
+          "metadata": {
+            "also_from": [
+              "duckduckgo"
+            ]
+          }
+        },
+        {
+          "title": "Australian Capital Territory",
+          "url": "https://en.wikipedia.org/wiki/Australian_Capital_Territory",
+          "domain": "en.wikipedia.org",
+          "snippet": "until 1938, is an internal territory of Australia. Canberra, the capital city of Australia, is situated within the territory and is the territory&#039;s primate",
+          "provider": "wikipedia",
+          "published": "2026-12-22T01:18:58Z",
+          "retrieved_at": 1798621231.6904116,
+          "score": 0.3745,
+          "signals": {
+            "bm25": 0.2619,
+            "dense": 0.2326,
+            "freshness": 0.9843,
+            "source_quality": 0.9,
+            "rrf": 0.557,
+            "provider_consensus": 0.0,
+            "base_score": 0.4278,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Canberra | History, Map, Population, Climate, & Facts | Britannica",
+          "url": "https://www.britannica.com/place/Canberra",
+          "domain": "britannica.com",
+          "snippet": "Canberra, federal capital of the Commonwealth of Australia . It occupies part of the Australian Capital Territory, in southern Australia , and is about 150 miles (240 km) southwest of Sydney. Canberra lies astride the Molonglo River, which is a tributary of the Murrumbidgee River.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621232.088409,
+          "score": 0.3709,
+          "signals": {
+            "bm25": 0.2348,
+            "dense": 0.3594,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5624,
+            "provider_consensus": 0.3333,
+            "base_score": 0.3709
+          },
+          "metadata": {
+            "also_from": [
+              "duckduckgo"
+            ]
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    "fact-002": {
+      "id": "fact-002",
+      "type": "factual",
+      "query": "who wrote the novel 1984",
+      "ok": true,
+      "latency_ms": 1815.4,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1810.3,
+        "queries_used": [
+          "who wrote the novel 1984"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "ecosia",
+          "duckduckgo"
+        ],
+        "providers_responded": [
+          "duckduckgo",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 10,
+        "deduplicated_count": 9,
+        "duplicates_removed": 0,
+        "distinct_domains": 3,
+        "distinct_providers": 2
+      },
+      "errors": [
+        {
+          "provider": "engine",
+          "error": "returned early after grace period with 1 slow task(s) pending"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 1 pending retrieval task(s)"
+        }
+      ],
+      "results": [
+        {
+          "title": "Works by Douglas Adams",
+          "url": "https://en.wikipedia.org/wiki/Works_by_Douglas_Adams",
+          "domain": "en.wikipedia.org",
+          "snippet": "unproduced Doctor Who treatment. The novel was followed by another, So Long, and Thanks for All the Fish, in 1984. In 1987, Adams designed the video game Bureaucracy",
+          "provider": "wikipedia",
+          "published": "2026-11-18T13:03:16Z",
+          "retrieved_at": 1798621233.183615,
+          "score": 0.9477,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.8817,
+            "freshness": 0.9236,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.9477
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "The Godfather (novel series)",
+          "url": "https://en.wikipedia.org/wiki/The_Godfather_%28novel_series%29",
+          "domain": "en.wikipedia.org",
+          "snippet": "became one of the most successful franchises in film history. Puzo also wrote the second novel, The Sicilian, which was released in 1984, and was made",
+          "provider": "wikipedia",
+          "published": "2026-12-17T17:19:56Z",
+          "retrieved_at": 1798621233.1835659,
+          "score": 0.8925,
+          "signals": {
+            "bm25": 0.8759,
+            "dense": 1.0,
+            "freshness": 0.9763,
+            "source_quality": 0.9,
+            "rrf": 0.8019,
+            "provider_consensus": 0.0,
+            "base_score": 0.9192,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "George Orwell - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/George_Orwell",
+          "domain": "en.wikipedia.org",
+          "snippet": "Eric Arthur Blair (25 June 1903 - 21 January 1950) was an English novelist, poet, essayist, journalist, and critic who wrote under the pen name of George Orwell. His work is characterised by lucid prose, social criticism, opposition to all totalitarianism (both authoritarian communism and fascism), and support of democratic socialism. [2][3] Orwell is best known for his allegorical novella ...",
+          "provider": "duckduckgo",
+          "published": null,
+          "retrieved_at": 1798621233.7843673,
+          "score": 0.7399,
+          "signals": {
+            "bm25": 0.8298,
+            "dense": 0.8227,
+            "freshness": 0.5,
+            "source_quality": 0.9,
+            "rrf": 0.805,
+            "provider_consensus": 0.0,
+            "base_score": 0.7933,
+            "diversity_penalty": 0.0533
+          }
+        },
+        {
+          "title": "List of Dune characters",
+          "url": "https://en.wikipedia.org/wiki/List_of_Dune_characters",
+          "domain": "en.wikipedia.org",
+          "snippet": "fiction novel in history, and won the 1966 Hugo Award as well as the inaugural Nebula Award for Best Novel. Herbert wrote five sequels before his death in",
+          "provider": "wikipedia",
+          "published": "2026-12-30T01:05:29Z",
+          "retrieved_at": 1798621233.1836567,
+          "score": 0.6252,
+          "signals": {
+            "bm25": 0.6465,
+            "dense": 0.6514,
+            "freshness": 0.9994,
+            "source_quality": 0.9,
+            "rrf": 0.5171,
+            "provider_consensus": 0.0,
+            "base_score": 0.7052,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Heretics of Dune",
+          "url": "https://en.wikipedia.org/wiki/Heretics_of_Dune",
+          "domain": "en.wikipedia.org",
+          "snippet": "Heretics of Dune is a 1984 science fiction novel by Frank Herbert, the fifth in his Dune series of six novels. Set 1,500 years after the events of God Emperor",
+          "provider": "wikipedia",
+          "published": "2026-12-16T16:19:43Z",
+          "retrieved_at": 1798621233.1834767,
+          "score": 0.4967,
+          "signals": {
+            "bm25": 0.2928,
+            "dense": 0.7858,
+            "freshness": 0.9743,
+            "source_quality": 0.9,
+            "rrf": 0.3341,
+            "provider_consensus": 0.0,
+            "base_score": 0.5767,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    "fact-003": {
+      "id": "fact-003",
+      "type": "factual",
+      "query": "what is the speed of light in vacuum",
+      "ok": true,
+      "latency_ms": 1375.0,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1371.9,
+        "queries_used": [
+          "what is the speed of light in vacuum"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "duckduckgo",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 5,
+        "deduplicated_count": 5,
+        "duplicates_removed": 0,
+        "distinct_domains": 1,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "engine",
+          "error": "returned early after grace period with 2 slow task(s) pending"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 2 pending retrieval task(s)"
+        }
+      ],
+      "results": [
+        {
+          "title": "Light",
+          "url": "https://en.wikipedia.org/wiki/Light",
+          "domain": "en.wikipedia.org",
+          "snippet": "Plant growth is also affected by the color spectrum of light, a process known as photomorphogenesis. The speed of light in vacuum is defined to be exactly",
+          "provider": "wikipedia",
+          "published": "2026-12-20T21:32:22Z",
+          "retrieved_at": 1798621234.2993724,
+          "score": 0.9393,
+          "signals": {
+            "bm25": 0.9342,
+            "dense": 1.0,
+            "freshness": 0.9822,
+            "source_quality": 0.9,
+            "rrf": 0.7379,
+            "provider_consensus": 0.0,
+            "base_score": 0.9393
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Speed of light",
+          "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+          "domain": "en.wikipedia.org",
+          "snippet": "water; its highest speed is in a vacuum. The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0), exactly",
+          "provider": "wikipedia",
+          "published": "2026-12-05T00:17:54Z",
+          "retrieved_at": 1798621234.2991939,
+          "score": 0.9023,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.802,
+            "freshness": 0.953,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.9289,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Faster-than-light",
+          "url": "https://en.wikipedia.org/wiki/Faster-than-light",
+          "domain": "en.wikipedia.org",
+          "snippet": "light in vacuum (c). The special theory of relativity implies that only particles with zero rest mass (i.e., photons) may travel at the speed of light, and",
+          "provider": "wikipedia",
+          "published": "2026-11-16T06:40:40Z",
+          "retrieved_at": 1798621234.2993212,
+          "score": 0.7142,
+          "signals": {
+            "bm25": 0.908,
+            "dense": 0.5253,
+            "freshness": 0.9197,
+            "source_quality": 0.9,
+            "rrf": 0.4841,
+            "provider_consensus": 0.0,
+            "base_score": 0.7676,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Speed of electricity",
+          "url": "https://en.wikipedia.org/wiki/Speed_of_electricity",
+          "domain": "en.wikipedia.org",
+          "snippet": "travel as electromagnetic waves around the conductors typically at 50%–99% of the speed of light in vacuum. However, the electrons themselves move much more",
+          "provider": "wikipedia",
+          "published": "2026-11-15T11:03:45Z",
+          "retrieved_at": 1798621234.2994807,
+          "score": 0.6587,
+          "signals": {
+            "bm25": 0.8414,
+            "dense": 0.5929,
+            "freshness": 0.9182,
+            "source_quality": 0.9,
+            "rrf": 0.2383,
+            "provider_consensus": 0.0,
+            "base_score": 0.7387,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Vacuum",
+          "url": "https://en.wikipedia.org/wiki/Vacuum",
+          "domain": "en.wikipedia.org",
+          "snippet": "A vacuum (pl.: vacuums or vacua) is space devoid of matter. The word is derived from the Latin adjective vacuus (neuter vacuum) meaning &quot;vacant&quot; or &quot;void&quot;",
+          "provider": "wikipedia",
+          "published": "2026-12-30T06:08:08Z",
+          "retrieved_at": 1798621234.2994218,
+          "score": 0.13,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.0,
+            "freshness": 0.9998,
+            "source_quality": 0.9,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.21,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "fact-004": {
+      "id": "fact-004",
+      "type": "factual",
+      "query": "when was the Eiffel Tower completed",
+      "ok": true,
+      "latency_ms": 1388.8,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1385.6,
+        "queries_used": [
+          "when was the Eiffel Tower completed"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "duckduckgo",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 5,
+        "deduplicated_count": 5,
+        "duplicates_removed": 0,
+        "distinct_domains": 1,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "engine",
+          "error": "returned early after grace period with 2 slow task(s) pending"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 2 pending retrieval task(s)"
+        }
+      ],
+      "results": [
+        {
+          "title": "Watkin's Tower",
+          "url": "https://en.wikipedia.org/wiki/Watkin%27s_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "height of the Eiffel Tower in Paris, and it was part of Wembley Park&#039;s emergence as a recreational space. The tower was never completed and it was demolished",
+          "provider": "wikipedia",
+          "published": "2026-12-13T03:57:02Z",
+          "retrieved_at": 1798621235.6972272,
+          "score": 0.9382,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.8286,
+            "freshness": 0.9678,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.9382
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "KCTV Broadcast Tower",
+          "url": "https://en.wikipedia.org/wiki/KCTV_Broadcast_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "the Eiffel led Kansas City&#039;s building commissioner to dub the facility the &quot;Eye-full Tower&quot;. The Eiffel later surpassed the KCTV tower in height when",
+          "provider": "wikipedia",
+          "published": "2026-11-24T12:01:46Z",
+          "retrieved_at": 1798621235.697163,
+          "score": 0.7738,
+          "signals": {
+            "bm25": 0.9122,
+            "dense": 0.5581,
+            "freshness": 0.9341,
+            "source_quality": 0.9,
+            "rrf": 0.7379,
+            "provider_consensus": 0.0,
+            "base_score": 0.8005,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Eiffel Tower",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "The Eiffel Tower (/ˈaɪfəl/ EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer",
+          "provider": "wikipedia",
+          "published": "2026-12-29T03:32:31Z",
+          "retrieved_at": 1798621235.6969867,
+          "score": 0.4861,
+          "signals": {
+            "bm25": 0.026,
+            "dense": 1.0,
+            "freshness": 0.9977,
+            "source_quality": 0.9,
+            "rrf": 0.4841,
+            "provider_consensus": 0.0,
+            "base_score": 0.5394,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Tokyo Tower",
+          "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "tallest tower in Japan until the construction of Tokyo Skytree in 2012. It is a lattice tower inspired by the Eiffel Tower, and is painted white and international",
+          "provider": "wikipedia",
+          "published": "2026-12-07T09:53:43Z",
+          "retrieved_at": 1798621235.697122,
+          "score": 0.3046,
+          "signals": {
+            "bm25": 0.0147,
+            "dense": 0.5519,
+            "freshness": 0.9573,
+            "source_quality": 0.9,
+            "rrf": 0.2383,
+            "provider_consensus": 0.0,
+            "base_score": 0.3846,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Gustave Eiffel",
+          "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+          "domain": "en.wikipedia.org",
+          "snippet": "for the French railway network, most famously the Garabit Viaduct. He is best known for the Eiffel Tower, designed by his company and built for the 1889",
+          "provider": "wikipedia",
+          "published": "2026-12-28T19:02:01Z",
+          "retrieved_at": 1798621235.697081,
+          "score": 0.1296,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.0,
+            "freshness": 0.997,
+            "source_quality": 0.9,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.2096,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "fact-005": {
+      "id": "fact-005",
+      "type": "factual",
+      "query": "what is photosynthesis in plants",
+      "ok": true,
+      "latency_ms": 1343.7,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1340.5,
+        "queries_used": [
+          "what is photosynthesis in plants"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "duckduckgo",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "duckduckgo",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 5,
+        "deduplicated_count": 5,
+        "duplicates_removed": 0,
+        "distinct_domains": 1,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "duckduckgo",
+          "error": "DuckDuckGo returned a challenge or no parseable results"
+        },
+        {
+          "provider": "engine",
+          "error": "returned early after grace period with 1 slow task(s) pending"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 1 pending retrieval task(s)"
+        }
+      ],
+      "results": [
+        {
+          "title": "Plant",
+          "url": "https://en.wikipedia.org/wiki/Plant",
+          "domain": "en.wikipedia.org",
+          "snippet": "the plants gain water and mineral nutrients from the soil, while the plant gives the fungi carbohydrates manufactured in photosynthesis. Some plants serve",
+          "provider": "wikipedia",
+          "published": "2026-12-10T09:34:31Z",
+          "retrieved_at": 1798621237.0340977,
+          "score": 0.9825,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.9891,
+            "freshness": 0.9628,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.9825
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Photosynthesis",
+          "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+          "domain": "en.wikipedia.org",
+          "snippet": "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria,",
+          "provider": "wikipedia",
+          "published": "2026-12-28T07:34:43Z",
+          "retrieved_at": 1798621237.0339656,
+          "score": 0.9181,
+          "signals": {
+            "bm25": 0.9434,
+            "dense": 1.0,
+            "freshness": 0.9961,
+            "source_quality": 0.9,
+            "rrf": 0.7379,
+            "provider_consensus": 0.0,
+            "base_score": 0.9448,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Evolution of photosynthesis",
+          "url": "https://en.wikipedia.org/wiki/Evolution_of_photosynthesis",
+          "domain": "en.wikipedia.org",
+          "snippet": "four-carbon compounds. A CAM plant uses crassulacean acid metabolism, an adaptation for photosynthesis in arid conditions. C4 and CAM plants have special adaptations",
+          "provider": "wikipedia",
+          "published": "2026-10-26T00:05:28Z",
+          "retrieved_at": 1798621237.0341792,
+          "score": 0.6587,
+          "signals": {
+            "bm25": 0.5924,
+            "dense": 0.816,
+            "freshness": 0.8833,
+            "source_quality": 0.9,
+            "rrf": 0.4841,
+            "provider_consensus": 0.0,
+            "base_score": 0.712,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "C4 carbon fixation",
+          "url": "https://en.wikipedia.org/wiki/C4_carbon_fixation",
+          "domain": "en.wikipedia.org",
+          "snippet": "around RuBisCO is minimised is currently uncertain. In C3 plants, the first step in the light-independent reactions of photosynthesis is the fixation of",
+          "provider": "wikipedia",
+          "published": "2026-12-28T16:15:23Z",
+          "retrieved_at": 1798621237.0340517,
+          "score": 0.5898,
+          "signals": {
+            "bm25": 0.5106,
+            "dense": 0.8095,
+            "freshness": 0.9968,
+            "source_quality": 0.9,
+            "rrf": 0.2383,
+            "provider_consensus": 0.0,
+            "base_score": 0.6698,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Terence McKenna",
+          "url": "https://en.wikipedia.org/wiki/Terence_McKenna",
+          "domain": "en.wikipedia.org",
+          "snippet": "of Reality Through Vision Plants (Audio Cassette) Sound Photosynthesis Mind &amp; Time, Spirit &amp; Matter: The Complete Weekend in Santa Fe (Audio/Video Cassette)",
+          "provider": "wikipedia",
+          "published": "2026-12-17T05:45:21Z",
+          "retrieved_at": 1798621237.0342171,
+          "score": 0.127,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.0,
+            "freshness": 0.9754,
+            "source_quality": 0.9,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.207,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "tech-001": {
+      "id": "tech-001",
+      "type": "technical",
+      "query": "python asyncio create task documentation",
+      "ok": true,
+      "latency_ms": 1289.4,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1287.0,
+        "queries_used": [
+          "python asyncio create task documentation"
+        ],
+        "providers_planned": [
+          "github",
+          "stackexchange",
+          "duckduckgo"
+        ],
+        "providers_responded": [
+          "duckduckgo",
+          "github",
+          "stackexchange"
+        ],
+        "cache_hits": 0,
+        "input_count": 5,
+        "deduplicated_count": 5,
+        "duplicates_removed": 0,
+        "distinct_domains": 1,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        },
+        {
+          "provider": "duckduckgo",
+          "error": "DuckDuckGo returned a challenge or no parseable results"
+        }
+      ],
+      "results": [
+        {
+          "title": "Correctly using loop.create_future",
+          "url": "https://stackoverflow.com/questions/54273031/correctly-using-loop-create-future",
+          "domain": "stackoverflow.com",
+          "snippet": "Stack Overflow · score 16 · answered · tags: python, python-asyncio, concurrent.futures",
+          "provider": "stackexchange",
+          "published": "1547950606",
+          "retrieved_at": 1798621238.4216418,
+          "score": 0.6947,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.4081,
+            "freshness": 0.004,
+            "source_quality": 0.8,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.6947
+          },
+          "metadata": {
+            "score": 16,
+            "tags": [
+              "python",
+              "python-asyncio",
+              "concurrent.futures"
+            ],
+            "answered": true
+          }
+        },
+        {
+          "title": "Schedule Asyncio task to execute every X seconds?",
+          "url": "https://stackoverflow.com/questions/54153332/schedule-asyncio-task-to-execute-every-x-seconds",
+          "domain": "stackoverflow.com",
+          "snippet": "Stack Overflow · score 13 · answered · tags: python, discord, python-asyncio",
+          "provider": "stackexchange",
+          "published": "1547237021",
+          "retrieved_at": 1798621238.4216943,
+          "score": 0.646,
+          "signals": {
+            "bm25": 0.6512,
+            "dense": 1.0,
+            "freshness": 0.004,
+            "source_quality": 0.8,
+            "rrf": 0.4841,
+            "provider_consensus": 0.0,
+            "base_score": 0.6727,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "score": 13,
+            "tags": [
+              "python",
+              "discord",
+              "python-asyncio"
+            ],
+            "answered": true
+          }
+        },
+        {
+          "title": "When should an asyncio Task be given a name?",
+          "url": "https://stackoverflow.com/questions/74220085/when-should-an-asyncio-task-be-given-a-name",
+          "domain": "stackoverflow.com",
+          "snippet": "Stack Overflow · score 1 · unanswered · tags: python, python-asyncio",
+          "provider": "stackexchange",
+          "published": "1666864314",
+          "retrieved_at": 1798621238.4215488,
+          "score": 0.5093,
+          "signals": {
+            "bm25": 0.6996,
+            "dense": 0.4397,
+            "freshness": 0.0552,
+            "source_quality": 0.8,
+            "rrf": 0.7379,
+            "provider_consensus": 0.0,
+            "base_score": 0.5626,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "score": 1,
+            "tags": [
+              "python",
+              "python-asyncio"
+            ],
+            "answered": false
+          }
+        },
+        {
+          "title": "Python asyncio: how to have a producer/consumer pattern linked to a watchdog process?",
+          "url": "https://stackoverflow.com/questions/63544501/python-asyncio-how-to-have-a-producer-consumer-pattern-linked-to-a-watchdog-pro",
+          "domain": "stackoverflow.com",
+          "snippet": "Stack Overflow · score 0 · unanswered · tags: python-3.x, python-asyncio, python-watchdog",
+          "provider": "stackexchange",
+          "published": "1598168225",
+          "retrieved_at": 1798621238.4216676,
+          "score": 0.0788,
+          "signals": {
+            "bm25": 0.0107,
+            "dense": 0.1919,
+            "freshness": 0.0122,
+            "source_quality": 0.8,
+            "rrf": 0.2383,
+            "provider_consensus": 0.0,
+            "base_score": 0.1588,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "score": 0,
+            "tags": [
+              "python-3.x",
+              "python-asyncio",
+              "python-watchdog"
+            ],
+            "answered": false
+          }
+        },
+        {
+          "title": "how to setup python asyncio websocket server to gracefully loose connection with a client",
+          "url": "https://stackoverflow.com/questions/67992836/how-to-setup-python-asyncio-websocket-server-to-gracefully-loose-connection-with",
+          "domain": "stackoverflow.com",
+          "snippet": "Stack Overflow · score 1 · unanswered · tags: python, exception, websocket, server, python-asyncio",
+          "provider": "stackexchange",
+          "published": "1623787607",
+          "retrieved_at": 1798621238.4216099,
+          "score": 0.0026,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.0,
+            "freshness": 0.0214,
+            "source_quality": 0.8,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.0826,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "score": 1,
+            "tags": [
+              "python",
+              "exception",
+              "websocket",
+              "server",
+              "python-asyncio"
+            ],
+            "answered": false
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "tech-002": {
+      "id": "tech-002",
+      "type": "technical",
+      "query": "fastmcp python server streamable http",
+      "ok": true,
+      "latency_ms": 1194.3,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1189.5,
+        "queries_used": [
+          "fastmcp python server streamable http"
+        ],
+        "providers_planned": [
+          "stackexchange",
+          "duckduckgo",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "stackexchange"
+        ],
+        "cache_hits": 0,
+        "input_count": 6,
+        "deduplicated_count": 6,
+        "duplicates_removed": 0,
+        "distinct_domains": 4,
+        "distinct_providers": 2
+      },
+      "errors": [
+        {
+          "provider": "engine",
+          "error": "returned early after grace period with 1 slow task(s) pending"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 1 pending retrieval task(s)"
+        }
+      ],
+      "results": [
+        {
+          "title": "http - FastMCP",
+          "url": "https://gofastmcp.com/docs/python-sdk/fastmcp-client-transports-http",
+          "domain": "gofastmcp.com",
+          "snippet": "Streamable HTTP transport for FastMCP Client. Transport implementation that connects to an MCP server via Streamable HTTP Requests. Methods:",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621239.9845688,
+          "score": 0.89,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.89
+          }
+        },
+        {
+          "title": "fastmcp.server.http - FastMCP",
+          "url": "https://gofastmcp.com/docs/python-sdk/fastmcp-server-http",
+          "domain": "gofastmcp.com",
+          "snippet": "ASGI application wrapper for Streamable HTTP server transport. Validate Host and Origin headers before requests reach MCP sessions. Middleware that stores each request in a ContextVar and sets transport type. API reference for the fastmcp.server.http module.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621239.9838345,
+          "score": 0.6697,
+          "signals": {
+            "bm25": 0.8403,
+            "dense": 0.6227,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.7379,
+            "provider_consensus": 0.0,
+            "base_score": 0.6963,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "GitHub - rb58853/simple-mcp-server: A python implementation of the ...",
+          "url": "https://github.com/rb58853/simple-mcp-server",
+          "domain": "github.com",
+          "snippet": "This repository is based on the official MCP Python SDK repository, with the objective of creating an MCP server in Python using FastMCP. The project incorporates the following basic functionalities:",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621239.9853349,
+          "score": 0.5423,
+          "signals": {
+            "bm25": 0.4605,
+            "dense": 0.5862,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.4841,
+            "provider_consensus": 0.0,
+            "base_score": 0.5423
+          }
+        },
+        {
+          "title": "GitHub - isaramadunika/mcp-streamable-http",
+          "url": "https://github.com/isaramadunika/mcp-streamable-http",
+          "domain": "github.com",
+          "snippet": "This repository contains a complete, working example of how to build and run an MCP (Model Context Protocol) server using Python, mcp, and FastAPI. You’ll learn how to:",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621239.9861166,
+          "score": 0.4111,
+          "signals": {
+            "bm25": 0.4646,
+            "dense": 0.2771,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.2383,
+            "provider_consensus": 0.0,
+            "base_score": 0.4378,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "Bringing streamable HTTP transport and Python language support to MCP ...",
+          "url": "https://blog.cloudflare.com/streamable-http-mcp-servers-python/",
+          "domain": "blog.cloudflare.com",
+          "snippet": "We're continuing to make it easier for developers to bring their services into the AI ecosystem with the Model Context Protocol (MCP) with two new updates: support for the new Streamable HTTP transport in remote MCP servers and the ability to deploy Python-based MCP servers using FastAPI-MCP.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621239.9867003,
+          "score": 0.2843,
+          "signals": {
+            "bm25": 0.301,
+            "dense": 0.1711,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.2843
+          }
+        }
+      ],
+      "labels": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    "tech-003": {
+      "id": "tech-003",
+      "type": "technical",
+      "query": "qdrant hybrid search sparse dense vectors",
+      "ok": true,
+      "latency_ms": 1809.6,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1809.3,
+        "queries_used": [
+          "qdrant hybrid search sparse dense vectors"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "ecosia",
+          "duckduckgo"
+        ],
+        "providers_responded": [
+          "duckduckgo",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "duplicates_removed": 0,
+        "input_count": 0,
+        "output_count": 0
+      },
+      "errors": [
+        {
+          "provider": "duckduckgo",
+          "error": "DuckDuckGo returned a challenge or no parseable results"
+        },
+        {
+          "provider": "wikipedia",
+          "error": "Wikipedia returned only off-topic results"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 1 pending retrieval task(s)"
+        }
+      ],
+      "results": [],
+      "labels": []
+    },
+    "tech-004": {
+      "id": "tech-004",
+      "type": "technical",
+      "query": "trafilatura python web extraction documentation",
+      "ok": true,
+      "latency_ms": 1814.7,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1814.4,
+        "queries_used": [
+          "trafilatura python web extraction documentation"
+        ],
+        "providers_planned": [
+          "stackexchange",
+          "ecosia",
+          "github"
+        ],
+        "providers_responded": [
+          "github",
+          "stackexchange"
+        ],
+        "cache_hits": 0,
+        "duplicates_removed": 0,
+        "input_count": 0,
+        "output_count": 0
+      },
+      "errors": [
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        },
+        {
+          "provider": "stackexchange",
+          "error": "StackExchange returned only off-topic results"
+        },
+        {
+          "provider": "engine",
+          "error": "cancelled 1 pending retrieval task(s)"
+        }
+      ],
+      "results": [],
+      "labels": []
+    },
+    "tech-005": {
+      "id": "tech-005",
+      "type": "technical",
+      "query": "reciprocal rank fusion implementation information retrieval",
+      "ok": true,
+      "latency_ms": 1073.3,
+      "stats": {
+        "mode": "fast",
+        "elapsed_ms": 1065.5,
+        "queries_used": [
+          "reciprocal rank fusion implementation information retrieval"
+        ],
+        "providers_planned": [
+          "ecosia",
+          "wikipedia",
+          "stackexchange"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "stackexchange",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 6,
+        "deduplicated_count": 6,
+        "duplicates_removed": 0,
+        "distinct_domains": 6,
+        "distinct_providers": 2
+      },
+      "errors": [
+        {
+          "provider": "stackexchange",
+          "error": "StackExchange returned only off-topic results"
+        }
+      ],
+      "results": [
+        {
+          "title": "Binary search",
+          "url": "https://en.wikipedia.org/wiki/Binary_search",
+          "domain": "en.wikipedia.org",
+          "snippet": "language library implementation of binary search had the same overflow bug for more than nine years. In a practical implementation, the variables used",
+          "provider": "wikipedia",
+          "published": "2026-12-17T13:36:45Z",
+          "retrieved_at": 1798621244.5199404,
+          "score": 0.7071,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.0,
+            "freshness": 0.976,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.7071
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Better RAG Results With Reciprocal Rank Fusion | MongoDB",
+          "url": "https://www.mongodb.com/resources/basics/reciprocal-rank-fusion",
+          "domain": "mongodb.com",
+          "snippet": "Learn more about reciprocal rank fusion (RRF) and how to implement it into hybrid search. Discover its use cases and limitations.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621245.2232096,
+          "score": 0.5036,
+          "signals": {
+            "bm25": 0.1025,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8825,
+            "provider_consensus": 0.0,
+            "base_score": 0.5036
+          }
+        },
+        {
+          "title": "Reciprocal rank fusion outperforms condorcet and individual rank ...",
+          "url": "https://dl.acm.org/doi/10.1145/1571941.1572114",
+          "domain": "dl.acm.org",
+          "snippet": "Reciprocal Rank Fusion (RRF), a simple method for combining the document rankings from multiple IR systems, consistently yields better results than any individual system, and better results than the standard method Condorcet Fuse.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621245.2220585,
+          "score": 0.4624,
+          "signals": {
+            "bm25": 0.055,
+            "dense": 0.8543,
+            "freshness": 0.5,
+            "source_quality": 0.88,
+            "rrf": 0.6513,
+            "provider_consensus": 0.0,
+            "base_score": 0.4624
+          }
+        },
+        {
+          "title": "Reciprocal Rank Fusion (RRF) Explained | AI/TLDR",
+          "url": "https://ai-tldr.dev/learn/rag/retrieval-and-reranking/reciprocal-rank-fusion/",
+          "domain": "ai-tldr.dev",
+          "snippet": "Reciprocal Rank Fusion merges ranked lists from keyword and vector search into one. Learn the simple formula behind RRF and why hybrid search relies on it.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621245.222663,
+          "score": 0.3358,
+          "signals": {
+            "bm25": 0.0768,
+            "dense": 0.5334,
+            "freshness": 0.5,
+            "source_quality": 0.6,
+            "rrf": 0.4274,
+            "provider_consensus": 0.0,
+            "base_score": 0.3358
+          }
+        },
+        {
+          "title": "Reciprocal Rank Fusion (RRF) explained in 4 mins. - Medium",
+          "url": "https://medium.com/@devalshah1619/mathematical-intuition-behind-reciprocal-rank-fusion-rrf-explained-in-2-mins-002df0cc5e2a",
+          "domain": "medium.com",
+          "snippet": "Unlock the power of Reciprocal Rank Fusion (RRF) to supercharge your search algorithms. Learn the math behind RRF and why it outperforms traditional ranking methods.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798621245.2237885,
+          "score": 0.2882,
+          "signals": {
+            "bm25": 0.083,
+            "dense": 0.4517,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.2104,
+            "provider_consensus": 0.0,
+            "base_score": 0.2882
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    }
+  }
+}
