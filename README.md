@@ -259,6 +259,27 @@ Le client découvre 19 outils et renvoie des résultats sourcés. Guide détaill
 | `index_repository` | Indexation d'un dépôt Git local ou public HTTPS (validation SSRF). |
 | `private_search` | Recherche dans l'index privé uniquement — jamais mélangé au public. |
 
+<details>
+<summary><strong>Paramètres clés des outils (dépliable)</strong></summary>
+
+- **`web_search`** : `query`, `limit` (1-50), `freshness` (`any|day|week|month|year`), `domains`, `providers`, `include_content`, `format` (`markdown|json`), `max_tokens`, `page`.
+- **`deep_search`** : mêmes paramètres + `include_content=true` par défaut.
+- **`research`** : `question`, `max_subqueries` (1-10), `max_sources` (3-20), `time_budget_s` (10-300), `max_depth` (1-3), `async_job`.
+- **`web_extract` / `web_scrape`** : `url`, `render_js`, `include_links`, `max_chars` (500-200000), **`block_ads=true`**.
+- **`batch_extract`** : `urls` (≤ 50), `concurrency`, `max_chars`, **`block_ads=true`**.
+- **`web_crawl`** : `url`, `max_pages` (1-200), `max_depth` (0-6), `include_patterns`, `exclude_patterns`, `same_domain_only`, `resume`, `discover_sitemap`, **`block_ads=true`**, `async_job`.
+- **`web_map`** : `url`, `max_urls` (1-1000), `search`, `same_domain_only`.
+- **`crawl_status` / `cancel_job`** : `job_id`.
+- **`answer_search`** : `query`, `limit` (1-15). Réponse **extractive** avec citations.
+- **`verify_sources`** : `query`, `urls`, `limit`, `min_independent_sources`.
+- **`compare_sources`** : `query`, `urls`, `limit`.
+- **`search_similar`** : `query`, `seed_url`, `limit`, `scope` (`web|private`).
+- **`index_documents`** : `path`, `recursive`, `namespace`, `include`, `exclude`.
+- **`index_repository`** : `repository`, `branch`, `namespace`, `include`, `exclude`.
+- **`private_search`** : `query`, `limit`, `metadata_filter`, `source_prefix`.
+
+</details>
+
 ---
 
 ## Exemple réel
@@ -345,6 +366,23 @@ La démonstration exécute, sur des sources gratuites réelles :
 9. Un résultat optimisé pour LLM (budget de tokens respecté).
 
 Scénarios : `--scenario default|technical|news|research|extract|crawl`.
+
+### Démo web interactive (sans installation supplémentaire)
+
+```bash
+python scripts/run_api.py --host 127.0.0.1 --port 8766
+# puis ouvrir http://127.0.0.1:8766/demo
+```
+
+La page `docs/demo.html` (servie par `/demo`) interroge l'API REST locale : saisie de requête, choix de la fraîcheur et de la limite, résultats en cartes, Markdown et JSON brut, panneau d'analyse et de métadonnées, test de `/health`. Aucune dépendance front, aucun build, aucune clé.
+
+### Mode terminal interactif
+
+```bash
+python scripts/interactive.py
+```
+
+Commandes : `/search`, `/research`, `/extract`, `/crawl`, `/answer`, `/verify`, `/private`, `/help`, `/quit`.
 
 ---
 

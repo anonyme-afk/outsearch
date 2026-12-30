@@ -7,6 +7,7 @@ health probes and non-MCP integrations.
 from __future__ import annotations
 
 import hmac
+from contextlib import asynccontextmanager
 from typing import Any
 
 from starlette.applications import Starlette
@@ -45,6 +46,16 @@ def build_api(config: Config | None = None) -> Starlette:
 
     async def health(_: Request) -> JSONResponse:
         return JSONResponse({"status": "ok", "service": "outsearch", "version": "0.1.0"})
+
+    async def demo_page(_: Request):
+        from pathlib import Path
+
+        from starlette.responses import FileResponse, HTMLResponse
+
+        demo = Path(__file__).resolve().parents[2] / "docs" / "demo.html"
+        if demo.is_file():
+            return FileResponse(demo, media_type="text/html")
+        return HTMLResponse("<h1>outsearch</h1><p>docs/demo.html not found in this installation.</p>", status_code=404)
 
     async def search(request: Request) -> JSONResponse:
         if not _authorized(request):
@@ -95,11 +106,34 @@ def build_api(config: Config | None = None) -> Starlette:
         except Exception as exc:
             return _error(exc)
 
-    return Starlette(
+    @asynccontextmanager
+    async def lifespan(_: Starlette):
+        try:
+            yield
+        finally:
+            current = state.get("engine")
+            if current is not None:
+                try:
+                    await current.close()
+                except Exception:
+                    pass
+
+    app = Starlette(
+        lifespan=lifespan,
         routes=[
             Route("/health", health, methods=["GET"]),
+            Route("/demo", demo_page, methods=["GET"]),
             Route("/v1/search", search, methods=["POST"]),
             Route("/v1/extract", extract, methods=["POST"]),
             Route("/v1/research", research, methods=["POST"]),
         ]
+    )
+    origins = list(cfg.server.allow_origins) if cfg.server.allow_origins else ["http://localhost:8000", "http://127.0.0.1:8000", "null"]
+    from starlette.middleware.cors import CORSMiddleware
+
+    return CORSMiddleware(
+        app,
+        allow_origins=origins,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
     )

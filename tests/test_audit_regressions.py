@@ -160,3 +160,37 @@ async def test_job_cancel_before_start_closes_coroutine() -> None:
     snapshot = job.snapshot()
     assert snapshot["status"] == "cancelled"
     assert snapshot["progress"] == "cancelled"
+
+
+def test_rest_api_serves_interactive_demo_page() -> None:
+    from starlette.testclient import TestClient
+
+    from outsearch.api.app import build_api
+
+    cfg = Config.load()
+    cfg.server.bearer_token = None
+    client = TestClient(build_api(cfg))
+    response = client.get("/demo")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "/v1/search" in response.text
+
+
+def test_rest_api_cors_preflight() -> None:
+    from starlette.testclient import TestClient
+
+    from outsearch.api.app import build_api
+
+    cfg = Config.load()
+    cfg.server.bearer_token = None
+    client = TestClient(build_api(cfg))
+    response = client.options(
+        "/v1/search",
+        headers={
+            "Origin": "http://localhost:8000",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:8000"
