@@ -1,0 +1,61 @@
+# outsearch default configuration.
+# Environment variables (OUTSEARCH_*) override these values.
+
+search:
+  default_limit: 10
+  max_limit: 50
+  provider_timeout_s: 12
+  total_timeout_s: 30
+  max_concurrency: 8
+  retries: 2
+  backoff_base_s: 0.4
+  ddg_enabled: true
+  ecosia_enabled: true
+  bing_enabled: false
+  wikipedia_enabled: true
+  github_enabled: true
+  arxiv_enabled: true
+  optional_commercial: true
+
+fetch:
+  timeout_s: 20
+  max_bytes: 8388608
+  max_redirects: 5
+  allow_private_networks: false
+  respect_robots: true
+  cache_ttl_s: 300
+  cache_max_entries: 512
+  render_js: false
+  playwright_timeout_ms: 20000
+
+crawl:
+  max_pages: 20
+  max_depth: 2
+  per_domain_concurrency: 3
+  global_concurrency: 8
+  request_delay_s: 0.5
+  same_domain_only: true
+  state_dir: .outsearch_state
+
+ranking:
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  rrf_k: 60
+  w_bm25: 0.42
+  w_dense: 0.28
+  w_freshness: 0.12
+  w_source: 0.10
+  w_diversity: 0.08
+  dense_dimensions: 512
+  dedup_similarity: 0.88
+
+server:
+  host: 127.0.0.1
+  port: 8765
+  transport: stdio
+
+private:
+  data_dir: .outsearch_private
+  max_chunk_chars: 1800
+  chunk_overlap: 200
+  max_document_bytes: 20971520

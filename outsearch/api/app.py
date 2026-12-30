@@ -1,0 +1,88 @@
+"""Small REST API exposing health, search, extract and research.
+
+The MCP server is the primary interface; this REST surface is useful for demos,
+health probes and non-MCP integrations.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+from starlette.routing import Route
+
+from ..config import Config
+from ..engine import OutsearchEngine
+from ..errors import OutsearchError
+
+
+def build_api(config: Config | None = None) -> Starlette:
+    cfg = config or Config.load()
+    state: dict[str, Any] = {"engine": None}
+
+    def engine() -> OutsearchEngine:
+        if state["engine"] is None:
+            state["engine"] = OutsearchEngine(cfg)
+        return state["engine"]
+
+    def _error(exc: Exception) -> JSONResponse:
+        if isinstance(exc, OutsearchError):
+            return JSONResponse(exc.to_dict(), status_code=400 if exc.code in {"validation_error", "security_error", "unsafe_url"} else 502)
+        return JSONResponse({"code": "internal_error", "message": str(exc)}, status_code=500)
+
+    async def health(_: Request) -> JSONResponse:
+        return JSONResponse({"status": "ok", "service": "outsearch", "version": "0.1.0"})
+
+    async def search(request: Request) -> JSONResponse:
+        try:
+            body = await request.json()
+            result = await engine().web_search(
+                str(body.get("query", "")),
+                limit=int(body.get("limit", 10)),
+                freshness=str(body.get("freshness", "any")),
+                domains=body.get("domains"),
+                providers=body.get("providers"),
+                include_content=bool(body.get("include_content", False)),
+                format=str(body.get("format", "json")),
+                max_tokens=int(body.get("max_tokens", 4000)),
+            )
+            return JSONResponse(result)
+        except Exception as exc:
+            return _error(exc)
+
+    async def extract(request: Request) -> JSONResponse:
+        try:
+            body = await request.json()
+            result = await engine().web_extract(
+                str(body.get("url", "")),
+                render_js=bool(body.get("render_js", False)),
+                include_links=bool(body.get("include_links", True)),
+                max_chars=int(body.get("max_chars", 20000)),
+            )
+            return JSONResponse(result)
+        except Exception as exc:
+            return _error(exc)
+
+    async def research(request: Request) -> JSONResponse:
+        try:
+            body = await request.json()
+            result = await engine().research(
+                str(body.get("question", "")),
+                max_subqueries=int(body.get("max_subqueries", 5)),
+                max_sources=int(body.get("max_sources", 8)),
+                time_budget_s=float(body.get("time_budget_s", 60)),
+            )
+            return JSONResponse(result)
+        except Exception as exc:
+            return _error(exc)
+
+    return Starlette(
+        routes=[
+            Route("/health", health, methods=["GET"]),
+            Route("/v1/search", search, methods=["POST"]),
+            Route("/v1/extract", extract, methods=["POST"]),
+            Route("/v1/research", research, methods=["POST"]),
+        ]
+    )

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "description": "Reproducible outsearch benchmark query set. expected_domains and expected_terms are graded relevance signals (any match counts as relevant).",
+  "queries": [
+    {"id": "fact-001", "type": "factual", "query": "what is the capital of Australia", "expected_domains": ["britannica.com", "wikipedia.org"], "expected_terms": ["canberra"]},
+    {"id": "fact-002", "type": "factual", "query": "who wrote the novel 1984", "expected_domains": ["wikipedia.org", "britannica.com"], "expected_terms": ["orwell"]},
+    {"id": "fact-003", "type": "factual", "query": "what is the speed of light in vacuum", "expected_domains": ["wikipedia.org", "physics.nist.gov", "britannica.com"], "expected_terms": ["299", "792", "458"]},
+    {"id": "fact-004", "type": "factual", "query": "when was the Eiffel Tower completed", "expected_domains": ["wikipedia.org", "britannica.com", "toureiffel.paris"], "expected_terms": ["1889"]},
+    {"id": "fact-005", "type": "factual", "query": "what is photosynthesis in plants", "expected_domains": ["wikipedia.org", "britannica.com", "khanacademy.org"], "expected_terms": ["chlorophyll", "glucose"]},
+
+    {"id": "news-001", "type": "news", "query": "latest news artificial intelligence regulation Europe", "expected_domains": ["reuters.com", "europa.eu", "bbc.com", "lemonde.fr"], "expected_terms": ["regulation"], "freshness": "month"},
+    {"id": "news-002", "type": "news", "query": "recent news open source AI models", "expected_domains": ["reuters.com", "techcrunch.com", "theverge.com", "huggingface.co"], "expected_terms": ["open", "model"], "freshness": "month"},
+    {"id": "news-003", "type": "news", "query": "latest developments in quantum computing 2026", "expected_domains": ["nature.com", "ibm.com", "google.com", "reuters.com"], "expected_terms": ["quantum"], "freshness": "year"},
+
+    {"id": "tech-001", "type": "technical", "query": "python asyncio create task documentation", "expected_domains": ["docs.python.org"], "expected_terms": ["asyncio", "task"]},
+    {"id": "tech-002", "type": "technical", "query": "fastmcp python server streamable http", "expected_domains": ["github.com", "gofastmcp.com", "modelcontextprotocol.io"], "expected_terms": ["fastmcp", "streamable"]},
+    {"id": "tech-003", "type": "technical", "query": "qdrant hybrid search sparse dense vectors", "expected_domains": ["qdrant.tech", "github.com"], "expected_terms": ["hybrid", "sparse", "dense"]},
+    {"id": "tech-004", "type": "technical", "query": "trafilatura python web extraction documentation", "expected_domains": ["github.com", "trafilatura.readthedocs.io", "adrien.barbaresi.eu"], "expected_terms": ["trafilatura", "extraction"]},
+    {"id": "tech-005", "type": "technical", "query": "reciprocal rank fusion implementation information retrieval", "expected_domains": ["acm.org", "wikipedia.org", "github.com", "arxiv.org"], "expected_terms": ["reciprocal", "rank", "fusion"]},
+
+    {"id": "doc-001", "type": "documentary", "query": "docker compose healthcheck documentation", "expected_domains": ["docs.docker.com"], "expected_terms": ["healthcheck"]},
+    {"id": "doc-002", "type": "documentary", "query": "postgresql full text search tsvector documentation", "expected_domains": ["postgresql.org"], "expected_terms": ["tsvector"]},
+    {"id": "doc-003", "type": "documentary", "query": "model context protocol specification tools", "expected_domains": ["modelcontextprotocol.io"], "expected_terms": ["tools", "specification"]},
+
+    {"id": "sci-001", "type": "scientific", "query": "retrieval augmented generation arxiv survey", "expected_domains": ["arxiv.org"], "expected_terms": ["retrieval", "augmented", "generation"]},
+    {"id": "sci-002", "type": "scientific", "query": "BM25 Okapi probabilistic relevance framework paper", "expected_domains": ["dl.acm.org", "en.wikipedia.org", "arxiv.org"], "expected_terms": ["bm25", "okapi"]},
+    {"id": "sci-003", "type": "scientific", "query": "dense passage retrieval Karpukhin paper", "expected_domains": ["arxiv.org", "aclanthology.org"], "expected_terms": ["dense", "passage", "retrieval"]},
+
+    {"id": "sem-001", "type": "semantic", "query": "tools that let AI assistants search the web", "expected_domains": ["modelcontextprotocol.io", "github.com", "tavily.com", "exa.ai"], "expected_terms": ["search", "assistant"]},
+    {"id": "sem-002", "type": "semantic", "query": "self-hosted alternative to commercial web search APIs", "expected_domains": ["github.com", "searx.space", "docs.searxng.org"], "expected_terms": ["search", "self-hosted"]},
+
+    {"id": "deep-001", "type": "deep", "query": "difference between retrieval augmented generation and fine-tuning for large language models", "expected_domains": ["ibm.com", "datacamp.com", "redhat.com", "towardsdatascience.com"], "expected_terms": ["rag", "fine-tuning"]},
+    {"id": "deep-002", "type": "deep", "query": "comparison of Elasticsearch and Qdrant for vector search", "expected_domains": ["elastic.co", "qdrant.tech", "github.com"], "expected_terms": ["vector", "search"]},
+
+    {"id": "ext-001", "type": "extraction", "query": "https://docs.python.org/3/library/asyncio-task.html", "expected_domains": ["docs.python.org"], "expected_terms": ["coroutine", "task"], "url": "https://docs.python.org/3/library/asyncio-task.html"},
+    {"id": "ext-002", "type": "extraction", "query": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation", "expected_domains": ["wikipedia.org"], "expected_terms": ["retrieval", "generation"], "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"},
+    {"id": "ext-003", "type": "extraction", "query": "https://arxiv.org/abs/1706.03762", "expected_domains": ["arxiv.org"], "expected_terms": ["attention", "transformer"], "url": "https://arxiv.org/abs/1706.03762"},
+    {"id": "ext-004", "type": "extraction", "query": "https://modelcontextprotocol.io/specification/2025-11-25/basic", "expected_domains": ["modelcontextprotocol.io"], "expected_terms": ["json-rpc", "protocol"], "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic"},
+
+    {"id": "crawl-001", "type": "crawl", "query": "https://docs.python.org/3/library/", "expected_domains": ["docs.python.org"], "expected_terms": ["asyncio", "library"], "url": "https://docs.python.org/3/library/"},
+    {"id": "crawl-002", "type": "crawl", "query": "https://modelcontextprotocol.io/", "expected_domains": ["modelcontextprotocol.io"], "expected_terms": ["protocol", "specification"], "url": "https://modelcontextprotocol.io/"}
+  ]
+}

@@ -1,0 +1,2610 @@
+{
+  "environment": {
+    "run_id": "20261230T002610Z",
+    "python": "3.14.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "query_count": 10,
+    "limit": 10
+  },
+  "outsearch": {
+    "summary": {
+      "count": 10,
+      "recall_at_10": 0.7917,
+      "precision_at_10": 0.94,
+      "ndcg_at_10": 0.8787,
+      "mrr": 0.95,
+      "latency_ms": {
+        "mean": 3120.6,
+        "p50": 2567.8,
+        "p95": 5956.5,
+        "max": 6548.0
+      },
+      "avg_duplicate_ratio": 0.02,
+      "avg_domain_diversity": 6.7,
+      "total_errors": 7
+    },
+    "search_summary": {
+      "count": 10,
+      "recall_at_10": 0.7917,
+      "precision_at_10": 0.94,
+      "ndcg_at_10": 0.8787,
+      "mrr": 0.95,
+      "latency_ms": {
+        "mean": 3120.6,
+        "p50": 2567.8,
+        "p95": 5956.5,
+        "max": 6548.0
+      },
+      "avg_duplicate_ratio": 0.02,
+      "avg_domain_diversity": 6.7,
+      "total_errors": 7
+    }
+  },
+  "raw": {
+    "fact-001": {
+      "id": "fact-001",
+      "type": "factual",
+      "query": "what is the capital of Australia",
+      "ok": true,
+      "latency_ms": 1605.6,
+      "stats": {
+        "elapsed_ms": 1430.4,
+        "queries_used": [
+          "what is the capital of Australia"
+        ],
+        "providers_planned": [
+          "duckduckgo",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "duckduckgo",
+          "ecosia"
+        ],
+        "cache_hits": 0,
+        "input_count": 9,
+        "deduplicated_count": 9,
+        "duplicates_removed": 0,
+        "distinct_domains": 7,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "duckduckgo",
+          "error": "DuckDuckGo returned a challenge or no parseable results"
+        }
+      ],
+      "results": [
+        {
+          "title": "What is the Capital of Australia? - Jagran Josh",
+          "url": "https://www.jagranjosh.com/general-knowledge/capital-of-australia-1820003355-1",
+          "domain": "jagranjosh.com",
+          "snippet": "What is the Capital of Australia? Canberra is the capital city and is located in the Australian Capital Territory in southeastern Australia.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.449385,
+          "score": 0.89,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.89
+          }
+        },
+        {
+          "title": "What is the Capital of Australia? - Mappr",
+          "url": "https://www.mappr.co/capital-cities/australia/",
+          "domain": "mappr.co",
+          "snippet": "Learn why Canberra is the capital of Australia, how it was founded, and what features make it unique. Explore its location, population, climate, economy, and attractions on a map.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4474235,
+          "score": 0.7544,
+          "signals": {
+            "bm25": 0.9259,
+            "dense": 0.6668,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8609,
+            "provider_consensus": 0.0,
+            "base_score": 0.7544
+          }
+        },
+        {
+          "title": "What Is The Capital Of Australia? - WorldAtlas",
+          "url": "https://www.worldatlas.com/articles/what-is-the-capital-of-australia.html",
+          "domain": "worldatlas.com",
+          "snippet": "Canberra was selected as the capital city of Australia as a compromise between the warring town of Melbourne and Sydney. Before the city was made the capital, it existed mainly as a European settlement in the 19th century; therefore, it remained a rural district during that period.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.445804,
+          "score": 0.5302,
+          "signals": {
+            "bm25": 0.5833,
+            "dense": 0.4182,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.7262,
+            "provider_consensus": 0.0,
+            "base_score": 0.5302
+          }
+        },
+        {
+          "title": "Canberra | History, Map, Population, Climate, & Facts | Britannica",
+          "url": "https://www.britannica.com/place/Canberra",
+          "domain": "britannica.com",
+          "snippet": "Canberra, federal capital of the Commonwealth of Australia. It occupies part of the Australian Capital Territory, in southern Australia, and is about 150 miles (240 km) southwest of Sydney.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4414415,
+          "score": 0.2878,
+          "signals": {
+            "bm25": 0.1364,
+            "dense": 0.2602,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5957,
+            "provider_consensus": 0.0,
+            "base_score": 0.2878
+          }
+        },
+        {
+          "title": "Canberra - Simple English Wikipedia, the free encyclopedia",
+          "url": "https://simple.wikipedia.org/wiki/Canberra",
+          "domain": "simple.wikipedia.org",
+          "snippet": "Before Canberra was founded, Australia’s two most important cities, Sydney and Melbourne, were arguing which city should be the capital of the continent. First, Melbourne was elected the capital, but in 1908 there was a vote.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4465957,
+          "score": 0.2716,
+          "signals": {
+            "bm25": 0.1232,
+            "dense": 0.1505,
+            "freshness": 0.5,
+            "source_quality": 0.9,
+            "rrf": 0.3466,
+            "provider_consensus": 0.0,
+            "base_score": 0.2716
+          }
+        },
+        {
+          "title": "Travel Guide to Canberra, ACT - Tourism Australia",
+          "url": "https://www.australia.com/en-us/places/canberra-and-surrounds/guide-to-canberra.html",
+          "domain": "australia.com",
+          "snippet": "Explore our guide to Canberra, Australia. Experience the capital’s culture and history, monuments and galleries, and surroundings of parkland and native bush.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4487338,
+          "score": 0.2506,
+          "signals": {
+            "bm25": 0.1177,
+            "dense": 0.1915,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.4692,
+            "provider_consensus": 0.0,
+            "base_score": 0.2506
+          }
+        },
+        {
+          "title": "Australia - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Australia",
+          "domain": "en.wikipedia.org",
+          "snippet": "Canberra is the nation's capital, while its most populous cities are Sydney and Melbourne, each with a population of more than five million. Australia's culture is diverse, and the country has one of the highest proportions of foreign-born residents in the world. It has a highly developed economy and one of the highest per capita incomes globally.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4447567,
+          "score": 0.2005,
+          "signals": {
+            "bm25": 0.0771,
+            "dense": 0.0326,
+            "freshness": 0.5,
+            "source_quality": 0.9,
+            "rrf": 0.1121,
+            "provider_consensus": 0.0,
+            "base_score": 0.2005
+          }
+        },
+        {
+          "title": "Australia | History, Cities, Population, Capital, Map, & Facts | Britannica",
+          "url": "https://www.britannica.com/place/Australia",
+          "domain": "britannica.com",
+          "snippet": "Australia is the smallest continent and one of the largest countries on Earth, lying between the Pacific and Indian oceans in the Southern Hemisphere. Its capital city is Canberra, and its most important economic and cultural centers are Sydney and Melbourne.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4435222,
+          "score": 0.1961,
+          "signals": {
+            "bm25": 0.1172,
+            "dense": 0.1618,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.2276,
+            "provider_consensus": 0.0,
+            "base_score": 0.2227,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "Canberra - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Canberra",
+          "domain": "en.wikipedia.org",
+          "snippet": "Canberra was established following the federation of the Australian colonies to serve as the seat of government for the new nation, being a compromise between Sydney and Melbourne, Australia’s two largest cities.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590372.4406312,
+          "score": 0.1233,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.0,
+            "freshness": 0.5,
+            "source_quality": 0.9,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.15,
+            "diversity_penalty": 0.0267
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "fact-002": {
+      "id": "fact-002",
+      "type": "factual",
+      "query": "who wrote the novel 1984",
+      "ok": true,
+      "latency_ms": 3551.8,
+      "stats": {
+        "elapsed_ms": 2307.0,
+        "queries_used": [
+          "who wrote the novel 1984"
+        ],
+        "providers_planned": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 20,
+        "deduplicated_count": 20,
+        "duplicates_removed": 0,
+        "distinct_domains": 11,
+        "distinct_providers": 2
+      },
+      "errors": [],
+      "results": [
+        {
+          "title": "Who wrote the novel \"1984\"?",
+          "url": "https://www.vedantu.com/question-answer/who-wrote-the-novel-1984-692fed87993a9249b7fee26d",
+          "domain": "vedantu.com",
+          "snippet": "Discover the brilliant mind behind the dystopian masterpiece \"1984.\" Learn about the author who created Big Brother and shaped modern literature forever.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590374.900771,
+          "score": 0.89,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.89
+          }
+        },
+        {
+          "title": "Works by Douglas Adams",
+          "url": "https://en.wikipedia.org/wiki/Works_by_Douglas_Adams",
+          "domain": "en.wikipedia.org",
+          "snippet": "unproduced Doctor Who treatment. The novel was followed by another, So Long, and Thanks for All the Fish, in 1984. In 1987, Adams designed the video game Bureaucracy",
+          "provider": "wikipedia",
+          "published": "2026-11-18T13:03:16Z",
+          "retrieved_at": 1798590373.589697,
+          "score": 0.6969,
+          "signals": {
+            "bm25": 0.6137,
+            "dense": 0.5777,
+            "freshness": 0.9243,
+            "source_quality": 0.9,
+            "rrf": 0.9559,
+            "provider_consensus": 0.0,
+            "base_score": 0.6969
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Other Worlds Than These",
+          "url": "https://en.wikipedia.org/wiki/Other_Worlds_Than_These",
+          "domain": "en.wikipedia.org",
+          "snippet": "in a series formed by the 1984 novel The Talisman and its 2001 sequel Black House. Straub died in 2022 and King wrote the novel alone but using material",
+          "provider": "wikipedia",
+          "published": "2026-12-26T09:33:17Z",
+          "retrieved_at": 1798590373.6135502,
+          "score": 0.6625,
+          "signals": {
+            "bm25": 0.4848,
+            "dense": 0.7859,
+            "freshness": 0.9931,
+            "source_quality": 0.9,
+            "rrf": 0.7038,
+            "provider_consensus": 0.0,
+            "base_score": 0.6891,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "The Godfather (novel series)",
+          "url": "https://en.wikipedia.org/wiki/The_Godfather_%28novel_series%29",
+          "domain": "en.wikipedia.org",
+          "snippet": "became one of the most successful franchises in film history. Puzo also wrote the second novel, The Sicilian, which was released in 1984, and was made",
+          "provider": "wikipedia",
+          "published": "2026-12-17T17:19:56Z",
+          "retrieved_at": 1798590373.589574,
+          "score": 0.6115,
+          "signals": {
+            "bm25": 0.4945,
+            "dense": 0.6682,
+            "freshness": 0.9769,
+            "source_quality": 0.9,
+            "rrf": 0.7852,
+            "provider_consensus": 0.0,
+            "base_score": 0.6648,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Kenneth Johnson (filmmaker)",
+          "url": "https://en.wikipedia.org/wiki/Kenneth_Johnson_%28filmmaker%29",
+          "domain": "en.wikipedia.org",
+          "snippet": "into a novel. It was published by Tor Books and released on February 5, 2008. However, since his discussions with NBC, Warner Bros (who hold the television",
+          "provider": "wikipedia",
+          "published": "2026-08-31T16:42:04Z",
+          "retrieved_at": 1798590373.6136172,
+          "score": 0.5639,
+          "signals": {
+            "bm25": 0.5649,
+            "dense": 0.5414,
+            "freshness": 0.7957,
+            "source_quality": 0.9,
+            "rrf": 0.8692,
+            "provider_consensus": 0.0,
+            "base_score": 0.6439,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Murder, She Wrote",
+          "url": "https://en.wikipedia.org/wiki/Murder%2C_She_Wrote",
+          "domain": "en.wikipedia.org",
+          "snippet": "with the role of Jessica Fletcher. With Murder, She Wrote debuting on Sunday, September 30, 1984, the producers were able to parlay their &quot;mystery writer/amateur",
+          "provider": "wikipedia",
+          "published": "2026-12-25T11:05:33Z",
+          "retrieved_at": 1798590373.6134777,
+          "score": 0.4845,
+          "signals": {
+            "bm25": 0.4741,
+            "dense": 0.3802,
+            "freshness": 0.9914,
+            "source_quality": 0.9,
+            "rrf": 0.6249,
+            "provider_consensus": 0.0,
+            "base_score": 0.5645,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "List of Dune characters",
+          "url": "https://en.wikipedia.org/wiki/List_of_Dune_characters",
+          "domain": "en.wikipedia.org",
+          "snippet": "fiction novel in history, and won the 1966 Hugo Award as well as the inaugural Nebula Award for Best Novel. Herbert wrote five sequels before his death in",
+          "provider": "wikipedia",
+          "published": "2026-12-29T22:38:57Z",
+          "retrieved_at": 1798590373.6131935,
+          "score": 0.4632,
+          "signals": {
+            "bm25": 0.4212,
+            "dense": 0.4014,
+            "freshness": 0.9999,
+            "source_quality": 0.9,
+            "rrf": 0.5484,
+            "provider_consensus": 0.0,
+            "base_score": 0.5432,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "What is George Orwell's 1984 about, when was the novel released and why have sales soared? Here's all you need to know",
+          "url": "https://www.thesun.co.uk/news/2701311/george-orwell-1984-donald-trump-adviser-kellyanne-conway-alternative-facts",
+          "domain": "thesun.co.uk",
+          "snippet": "GEORGE Orwell's dystopian novel 1984 had \"doublegood\" sales after one of Trump's advisers used the phrase \"alternative facts\" in an interview, and the",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590374.917134,
+          "score": 0.4219,
+          "signals": {
+            "bm25": 0.061,
+            "dense": 0.8296,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.6747,
+            "provider_consensus": 0.0,
+            "base_score": 0.4219
+          }
+        },
+        {
+          "title": "Explainer: How Orwell's '1984' Looms Large in Wartime Russia - The Moscow Times",
+          "url": "https://www.themoscowtimes.com/2022/05/25/explainer-why-orwells-1984-looms-large-in-putins-russia-a77780",
+          "domain": "themoscowtimes.com",
+          "snippet": "George Orwell’s dystopian novel “1984” has been catapulted into the spotlight in Russia since the country invaded Ukraine on Feb. 24. Many have drawn parallels between the book — written in 1949 to describe a world under totalitarian surveillance...",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590374.9058235,
+          "score": 0.3458,
+          "signals": {
+            "bm25": 0.0429,
+            "dense": 0.6387,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.4872,
+            "provider_consensus": 0.0,
+            "base_score": 0.3458
+          }
+        },
+        {
+          "title": "George Orwell’s \"1984\" is published | June 8, 1949 | HISTORY",
+          "url": "https://www.history.com/this-day-in-history/June-8/george-orwells-nineteen-eighty-four-is-published",
+          "domain": "history.com",
+          "snippet": "George Orwell’s novel of a dystopian future, 1984, is published on June 8, 1949. The novel’s all-seeing leader,...",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590374.9019828,
+          "score": 0.3228,
+          "signals": {
+            "bm25": 0.0771,
+            "dense": 0.4738,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5966,
+            "provider_consensus": 0.0,
+            "base_score": 0.3228
+          }
+        }
+      ],
+      "labels": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "fact-003": {
+      "id": "fact-003",
+      "type": "factual",
+      "query": "what is the speed of light in vacuum",
+      "ok": true,
+      "latency_ms": 1933.0,
+      "stats": {
+        "elapsed_ms": 954.1,
+        "queries_used": [
+          "what is the speed of light in vacuum"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 20,
+        "deduplicated_count": 19,
+        "duplicates_removed": 0,
+        "distinct_domains": 9,
+        "distinct_providers": 2
+      },
+      "errors": [],
+      "results": [
+        {
+          "title": "How Fast Is the Speed of Light, and How Was It First Measured?",
+          "url": "https://physicsfundamentals.org/blog/speed-of-light",
+          "domain": "physicsfundamentals.org",
+          "snippet": "What Is the Speed of Light in m/s? The speed of light in a vacuum is exactly c = 299,792,458 m/s. This is not a measured approximation — since 1983, the General Conference on Weights and Measures fixed c at this exact value and redefined the metre accordingly.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590377.117034,
+          "score": 0.902,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.62,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.902
+          }
+        },
+        {
+          "title": "What is the speed of light in vacuum? - howengineeringworks.com",
+          "url": "https://www.howengineeringworks.com/questions/what-is-the-speed-of-light-in-vacuum/",
+          "domain": "howengineeringworks.com",
+          "snippet": "The speed of light in vacuum is one of the most important and fundamental constants in physics. Scientists denote it using the symbol c, and its accepted value is 3 × 10⁸ m/s (three hundred million metres per second).",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590377.117976,
+          "score": 0.7423,
+          "signals": {
+            "bm25": 0.8011,
+            "dense": 0.8217,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8219,
+            "provider_consensus": 0.0,
+            "base_score": 0.7423
+          }
+        },
+        {
+          "title": "All About the Speed of Light and What It Measures - ThoughtCo",
+          "url": "https://www.thoughtco.com/speed-of-light-3072257",
+          "domain": "thoughtco.com",
+          "snippet": "The speed of light is the fastest known speed in the universe and is a cosmic limit. Light travels at 299,792,458 meters per second in a vacuum, but it slows in different materials.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590377.1161323,
+          "score": 0.7248,
+          "signals": {
+            "bm25": 0.8375,
+            "dense": 0.6796,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.9095,
+            "provider_consensus": 0.0,
+            "base_score": 0.7248
+          }
+        },
+        {
+          "title": "Vacuum-tube computer",
+          "url": "https://en.wikipedia.org/wiki/Vacuum-tube_computer",
+          "domain": "en.wikipedia.org",
+          "snippet": "higher speeds. Gears and mechanical relays operate in milliseconds, whereas vacuum tubes can switch in microseconds. The first departure from what was possible",
+          "provider": "wikipedia",
+          "published": "2026-10-19T17:59:49Z",
+          "retrieved_at": 1798590376.7292073,
+          "score": 0.672,
+          "signals": {
+            "bm25": 0.7898,
+            "dense": 0.2713,
+            "freshness": 0.8734,
+            "source_quality": 0.9,
+            "rrf": 0.8685,
+            "provider_consensus": 0.0,
+            "base_score": 0.672
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Light",
+          "url": "https://en.wikipedia.org/wiki/Light",
+          "domain": "en.wikipedia.org",
+          "snippet": "Plant growth is also affected by the color spectrum of light, a process known as photomorphogenesis. The speed of light in vacuum is defined to be exactly",
+          "provider": "wikipedia",
+          "published": "2026-12-20T21:32:22Z",
+          "retrieved_at": 1798590376.7281487,
+          "score": 0.5917,
+          "signals": {
+            "bm25": 0.3036,
+            "dense": 0.7984,
+            "freshness": 0.9828,
+            "source_quality": 0.9,
+            "rrf": 0.7422,
+            "provider_consensus": 0.0,
+            "base_score": 0.6183,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Speed of Light - BYJU'S",
+          "url": "https://byjus.com/physics/value-of-c/",
+          "domain": "byjus.com",
+          "snippet": "Define speed of light. Speed of light is defined as the speed with which a light photon travels in a vacuum.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590377.114925,
+          "score": 0.5862,
+          "signals": {
+            "bm25": 0.3596,
+            "dense": 0.9626,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.6958,
+            "provider_consensus": 0.0,
+            "base_score": 0.5862
+          }
+        },
+        {
+          "title": "Faster-than-light",
+          "url": "https://en.wikipedia.org/wiki/Faster-than-light",
+          "domain": "en.wikipedia.org",
+          "snippet": "light in vacuum (c). The special theory of relativity implies that only particles with zero rest mass (i.e., photons) may travel at the speed of light, and",
+          "provider": "wikipedia",
+          "published": "2026-11-16T06:40:40Z",
+          "retrieved_at": 1798590376.7280486,
+          "score": 0.5079,
+          "signals": {
+            "bm25": 0.2953,
+            "dense": 0.6784,
+            "freshness": 0.9203,
+            "source_quality": 0.9,
+            "rrf": 0.5856,
+            "provider_consensus": 0.0,
+            "base_score": 0.5613,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Speed of light - Oxford Reference",
+          "url": "https://www.oxfordreference.com/display/10.1093/oi/authority.20110803100522596",
+          "domain": "oxfordreference.com",
+          "snippet": "The speed of light in a vacuum is the highest speed attainable in the universe (see relativity; Cerenkov radiation). It is thought to be a universal constant and is independent of the speed of the observer.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590377.1109328,
+          "score": 0.4866,
+          "signals": {
+            "bm25": 0.3164,
+            "dense": 0.7057,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5761,
+            "provider_consensus": 0.0,
+            "base_score": 0.4866
+          }
+        },
+        {
+          "title": "Speed of electricity",
+          "url": "https://en.wikipedia.org/wiki/Speed_of_electricity",
+          "domain": "en.wikipedia.org",
+          "snippet": "travel as electromagnetic waves around the conductors typically at 50%–99% of the speed of light in vacuum. However, the electrons themselves move much more",
+          "provider": "wikipedia",
+          "published": "2026-11-15T11:03:45Z",
+          "retrieved_at": 1798590376.7282546,
+          "score": 0.4714,
+          "signals": {
+            "bm25": 0.2756,
+            "dense": 0.6955,
+            "freshness": 0.9189,
+            "source_quality": 0.9,
+            "rrf": 0.5078,
+            "provider_consensus": 0.0,
+            "base_score": 0.5514,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Speed of light | Definition, Equation, Constant, & Facts | Britannica",
+          "url": "https://www.britannica.com/science/speed-of-light",
+          "domain": "britannica.com",
+          "snippet": "Speed of light, speed at which light waves propagate through different materials. In particular, the value for the speed of light in a vacuum is now defined as exactly 299,792,458 metres per second.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590377.1042507,
+          "score": 0.4677,
+          "signals": {
+            "bm25": 0.3215,
+            "dense": 0.6527,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.4986,
+            "provider_consensus": 0.0,
+            "base_score": 0.4677
+          }
+        }
+      ],
+      "labels": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "fact-004": {
+      "id": "fact-004",
+      "type": "factual",
+      "query": "when was the Eiffel Tower completed",
+      "ok": true,
+      "latency_ms": 1936.2,
+      "stats": {
+        "elapsed_ms": 1439.6,
+        "queries_used": [
+          "when was the Eiffel Tower completed"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 20,
+        "deduplicated_count": 18,
+        "duplicates_removed": 0,
+        "distinct_domains": 7,
+        "distinct_providers": 2
+      },
+      "errors": [],
+      "results": [
+        {
+          "title": "Eiffel Tower",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "The Eiffel Tower was the world's tallest structure when completed in 1889, a distinction it retained until 1929 when the Chrysler Building in New York City was topped out. [112]",
+          "provider": "wikipedia",
+          "published": "2026-12-29T03:32:31Z",
+          "retrieved_at": 1798590378.5264354,
+          "score": 0.8779,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.5408,
+            "freshness": 0.9983,
+            "source_quality": 0.9,
+            "rrf": 1.0,
+            "provider_consensus": 0.3333,
+            "base_score": 0.8779
+          },
+          "metadata": {
+            "language": "en",
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "Eiffel (film)",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_%28film%29",
+          "domain": "en.wikipedia.org",
+          "snippet": "atop the newly completed thousand-foot (300 metre) iron tower he has designed and constructed – the Eiffel Tower. September 1886 – Eiffel receives an award",
+          "provider": "wikipedia",
+          "published": "2026-11-15T23:59:24Z",
+          "retrieved_at": 1798590378.5279949,
+          "score": 0.6476,
+          "signals": {
+            "bm25": 0.3573,
+            "dense": 0.9749,
+            "freshness": 0.9198,
+            "source_quality": 0.9,
+            "rrf": 0.6354,
+            "provider_consensus": 0.0,
+            "base_score": 0.6743,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "When did the Eiffel Tower open to the public? | Britannica",
+          "url": "https://www.britannica.com/place/When-did-the-Eiffel-Tower-open-to-the-public",
+          "domain": "britannica.com",
+          "snippet": "Designed by the engineer [Gustave Eiffel] (https://www.britannica.com/biography/Gustave-Eiffel), the structure was completed in approximately two years.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590379.534944,
+          "score": 0.6275,
+          "signals": {
+            "bm25": 0.7599,
+            "dense": 0.4363,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.952,
+            "provider_consensus": 0.0,
+            "base_score": 0.6275
+          }
+        },
+        {
+          "title": "When was the Eiffel Tower built, learn on its history and main facts",
+          "url": "https://www.france.fr/en/article/9-anecdotes-revealing-all-you-need-to-know-about-the-eiffel-tower/",
+          "domain": "france.fr",
+          "snippet": "When it was built for the 1889 World’s Fair in Paris, the Eiffel Tower was the tallest tower in the world! Alas, it can no longer lay claim to that title, but it remains the most visited monument in the world that isn’t free to enter.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590379.5370507,
+          "score": 0.6191,
+          "signals": {
+            "bm25": 0.6116,
+            "dense": 0.6556,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8577,
+            "provider_consensus": 0.0,
+            "base_score": 0.6191
+          }
+        },
+        {
+          "title": "KCTV Broadcast Tower",
+          "url": "https://en.wikipedia.org/wiki/KCTV_Broadcast_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "the Eiffel led Kansas City&#039;s building commissioner to dub the facility the &quot;Eye-full Tower&quot;. The Eiffel later surpassed the KCTV tower in height when",
+          "provider": "wikipedia",
+          "published": "2026-11-24T12:01:46Z",
+          "retrieved_at": 1798590378.5276198,
+          "score": 0.6141,
+          "signals": {
+            "bm25": 0.5854,
+            "dense": 0.577,
+            "freshness": 0.9348,
+            "source_quality": 0.9,
+            "rrf": 0.7227,
+            "provider_consensus": 0.0,
+            "base_score": 0.6674,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Shukhov Tower",
+          "url": "https://en.wikipedia.org/wiki/Shukhov_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "when creating the plan) with an estimated mass of 2,200 tons (the Eiffel Tower weighs 7,300 tons). However, in the context of the Civil War and the lack",
+          "provider": "wikipedia",
+          "published": "2026-12-25T00:02:16Z",
+          "retrieved_at": 1798590378.5282068,
+          "score": 0.5681,
+          "signals": {
+            "bm25": 0.6096,
+            "dense": 0.4219,
+            "freshness": 0.9905,
+            "source_quality": 0.9,
+            "rrf": 0.8127,
+            "provider_consensus": 0.0,
+            "base_score": 0.6481,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "133 years and 330 metres - The Eiffel Tower",
+          "url": "https://www.toureiffel.paris/en/news/history-and-culture/133-years-and-1083-feet",
+          "domain": "toureiffel.paris",
+          "snippet": "After 2 years, 2 months and 5 days of construction works, the Eiffel Tower was completed on March 31, 1889. The very same day, Gustave Eiffel inaugurated the Tower, raising a large French flag at the top in the company of some of his collaborators and figures from the government and City of Paris.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590379.534415,
+          "score": 0.5604,
+          "signals": {
+            "bm25": 0.3075,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5159,
+            "provider_consensus": 0.0,
+            "base_score": 0.5604
+          }
+        },
+        {
+          "title": "Watkin's Tower",
+          "url": "https://en.wikipedia.org/wiki/Watkin%27s_Tower",
+          "domain": "en.wikipedia.org",
+          "snippet": "height of the Eiffel Tower in Paris, and it was part of Wembley Park&#039;s emergence as a recreational space. The tower was never completed and it was demolished",
+          "provider": "wikipedia",
+          "published": "2026-12-13T03:57:02Z",
+          "retrieved_at": 1798590378.5279105,
+          "score": 0.5392,
+          "signals": {
+            "bm25": 0.3733,
+            "dense": 0.7577,
+            "freshness": 0.9685,
+            "source_quality": 0.9,
+            "rrf": 0.5508,
+            "provider_consensus": 0.0,
+            "base_score": 0.6192,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Eiffel Tower history, architecture, design & construction",
+          "url": "https://www.toureiffel.paris/en/the-monument/history",
+          "domain": "toureiffel.paris",
+          "snippet": "Construction began on January 26, 1887. On March 31, 1889, the Tower was completed in record time – 2 years, 2 months and 5 days – and stood as a a remarkable engineering achievement.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590379.5338612,
+          "score": 0.4841,
+          "signals": {
+            "bm25": 0.3404,
+            "dense": 0.7494,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5996,
+            "provider_consensus": 0.0,
+            "base_score": 0.5107,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "2.5 million rivets and 18,038 metal parts: how the Eiffel Tower was ...",
+          "url": "https://parissecret.com/en/eiffel-tower-construction/",
+          "domain": "parissecret.com",
+          "snippet": "The Eiffel Tower had to be ready for the 1889 World’s Fair, held in Paris to celebrate the centennial of the French Revolution. And it was: construction was completed on March 31, 1889—just two years, two months, and five days later.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590379.5365145,
+          "score": 0.4688,
+          "signals": {
+            "bm25": 0.3141,
+            "dense": 0.6964,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.3983,
+            "provider_consensus": 0.0,
+            "base_score": 0.4688
+          }
+        }
+      ],
+      "labels": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    "fact-005": {
+      "id": "fact-005",
+      "type": "factual",
+      "query": "what is photosynthesis in plants",
+      "ok": true,
+      "latency_ms": 2701.2,
+      "stats": {
+        "elapsed_ms": 2259.3,
+        "queries_used": [
+          "what is photosynthesis in plants"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 20,
+        "deduplicated_count": 19,
+        "duplicates_removed": 0,
+        "distinct_domains": 9,
+        "distinct_providers": 2
+      },
+      "errors": [],
+      "results": [
+        {
+          "title": "What is photosynthesis and how does it affect plants in GCSE ... - BBC",
+          "url": "https://www.bbc.co.uk/bitesize/articles/zcx8g2p",
+          "domain": "bbc.co.uk",
+          "snippet": "Plants carry out a chemical reaction called photosynthesis, which happens in the chloroplasts of the leaves. The chloroplasts contain a green pigment called chlorophyll, and that enables an...",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590382.2904816,
+          "score": 0.8297,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.6632,
+            "freshness": 0.5,
+            "source_quality": 0.84,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.8297
+          }
+        },
+        {
+          "title": "Photosynthesis: What is it and how does it work?",
+          "url": "https://www.sciencefocus.com/nature/how-does-photosynthesis-work",
+          "domain": "sciencefocus.com",
+          "snippet": "Photosynthesis is the process by which carbohydrate molecules are synthesised. It's used by plants, algae and certain bacteria to turn sunlight, water and carbon dioxide into oxygen and energy, in the form of sugar. It’s probably the most important biochemical process on the planet.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590382.288207,
+          "score": 0.6634,
+          "signals": {
+            "bm25": 0.8547,
+            "dense": 0.4353,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.9069,
+            "provider_consensus": 0.0,
+            "base_score": 0.6634
+          }
+        },
+        {
+          "title": "Anoxygenic photosynthesis",
+          "url": "https://en.wikipedia.org/wiki/Anoxygenic_photosynthesis",
+          "domain": "en.wikipedia.org",
+          "snippet": "Anoxygenic photosynthesis is a special form of photosynthesis used by some bacteria, which differs from the better known oxygenic photosynthesis in plants and",
+          "provider": "wikipedia",
+          "published": "2026-12-11T16:24:20Z",
+          "retrieved_at": 1798590380.4134097,
+          "score": 0.5981,
+          "signals": {
+            "bm25": 0.0942,
+            "dense": 1.0,
+            "freshness": 0.9658,
+            "source_quality": 0.9,
+            "rrf": 0.9084,
+            "provider_consensus": 0.0,
+            "base_score": 0.5981
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Photosynthesis",
+          "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+          "domain": "en.wikipedia.org",
+          "snippet": "In plants, algae, and cyanobacteria, photosynthesis releases oxygen. This oxygenic photosynthesis is by far the most common type of photosynthesis used by living organisms.",
+          "provider": "wikipedia",
+          "published": "2026-12-28T07:34:43Z",
+          "retrieved_at": 1798590380.4130657,
+          "score": 0.511,
+          "signals": {
+            "bm25": 0.0935,
+            "dense": 0.7381,
+            "freshness": 0.9968,
+            "source_quality": 0.9,
+            "rrf": 0.8182,
+            "provider_consensus": 0.3333,
+            "base_score": 0.5377,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "language": "en",
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "Plant",
+          "url": "https://en.wikipedia.org/wiki/Plant",
+          "domain": "en.wikipedia.org",
+          "snippet": "the plants gain water and mineral nutrients from the soil, while the plant gives the fungi carbohydrates manufactured in photosynthesis. Some plants serve",
+          "provider": "wikipedia",
+          "published": "2026-12-10T09:34:31Z",
+          "retrieved_at": 1798590380.413194,
+          "score": 0.4014,
+          "signals": {
+            "bm25": 0.1055,
+            "dense": 0.5225,
+            "freshness": 0.9634,
+            "source_quality": 0.9,
+            "rrf": 0.7308,
+            "provider_consensus": 0.0,
+            "base_score": 0.4547,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Photosynthetic efficiency",
+          "url": "https://en.wikipedia.org/wiki/Photosynthetic_efficiency",
+          "domain": "en.wikipedia.org",
+          "snippet": "oxygenic photosynthesis efficiency) is the fraction of light energy converted into chemical energy during photosynthesis in green plants and algae.",
+          "provider": "wikipedia",
+          "published": "2026-12-12T10:45:45Z",
+          "retrieved_at": 1798590380.4133425,
+          "score": 0.3682,
+          "signals": {
+            "bm25": 0.0924,
+            "dense": 0.5415,
+            "freshness": 0.9672,
+            "source_quality": 0.9,
+            "rrf": 0.6461,
+            "provider_consensus": 0.0,
+            "base_score": 0.4482,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Photosynthesis - National Geographic Society",
+          "url": "https://education.nationalgeographic.org/resource/photosynthesis/",
+          "domain": "education.nationalgeographic.org",
+          "snippet": "Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to create oxygen and energy in the form of sugar.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590382.2877243,
+          "score": 0.3473,
+          "signals": {
+            "bm25": 0.0912,
+            "dense": 0.482,
+            "freshness": 0.5,
+            "source_quality": 0.62,
+            "rrf": 0.65,
+            "provider_consensus": 0.0,
+            "base_score": 0.3473
+          }
+        },
+        {
+          "title": "C4 carbon fixation",
+          "url": "https://en.wikipedia.org/wiki/C4_carbon_fixation",
+          "domain": "en.wikipedia.org",
+          "snippet": "around RuBisCO is minimised is currently uncertain. In C3 plants, the first step in the light-independent reactions of photosynthesis is the fixation of",
+          "provider": "wikipedia",
+          "published": "2026-12-28T16:15:23Z",
+          "retrieved_at": 1798590380.4131515,
+          "score": 0.3262,
+          "signals": {
+            "bm25": 0.0899,
+            "dense": 0.4276,
+            "freshness": 0.9975,
+            "source_quality": 0.9,
+            "rrf": 0.4878,
+            "provider_consensus": 0.0,
+            "base_score": 0.4062,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "Photosynthesis | Definition, Formula, Process, Diagram, Reactants ...",
+          "url": "https://www.britannica.com/science/photosynthesis",
+          "domain": "britannica.com",
+          "snippet": "Photosynthesis, the process by which green plants and certain other organisms transform light energy into chemical energy. During photosynthesis in green plants, light energy is captured and used to convert water, carbon dioxide, and minerals into oxygen and energy-rich organic compounds.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590382.286238,
+          "score": 0.3178,
+          "signals": {
+            "bm25": 0.0927,
+            "dense": 0.4409,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5677,
+            "provider_consensus": 0.0,
+            "base_score": 0.3178
+          }
+        },
+        {
+          "title": "Photosynthesis Study Guide - Key Concepts - ThoughtCo",
+          "url": "https://www.thoughtco.com/photosynthesis-basics-study-guide-608181",
+          "domain": "thoughtco.com",
+          "snippet": "Photosynthesis uses sunlight, carbon dioxide, and water to make glucose and oxygen in plants. Photosynthesis involves light-dependent reactions to make ATP and dark reactions to produce glucose.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590382.2922614,
+          "score": 0.3114,
+          "signals": {
+            "bm25": 0.0833,
+            "dense": 0.4654,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.4514,
+            "provider_consensus": 0.0,
+            "base_score": 0.3114
+          }
+        }
+      ],
+      "labels": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "tech-001": {
+      "id": "tech-001",
+      "type": "technical",
+      "query": "python asyncio create task documentation",
+      "ok": true,
+      "latency_ms": 4381.0,
+      "stats": {
+        "elapsed_ms": 4178.1,
+        "queries_used": [
+          "python asyncio create task documentation",
+          "python asyncio create task documentation documentation"
+        ],
+        "providers_planned": [
+          "github",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "github"
+        ],
+        "cache_hits": 0,
+        "input_count": 20,
+        "deduplicated_count": 11,
+        "duplicates_removed": 3,
+        "distinct_domains": 9,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        },
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        }
+      ],
+      "results": [
+        {
+          "title": "Coroutines and tasks — Python 3.15.3 documentation",
+          "url": "https://docs.python.org/3/library/asyncio-task.html",
+          "domain": "docs.python.org",
+          "snippet": "Use the high-level asyncio.create_task () function to create Tasks, or the low-level loop.create_task () or ensure_future () functions. Manual instantiation of Tasks is discouraged.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4039762,
+          "score": 0.9383,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.9628,
+            "freshness": 0.5,
+            "source_quality": 0.92,
+            "rrf": 1.0,
+            "provider_consensus": 0.3333,
+            "base_score": 0.9383
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "Coroutines and Tasks — Python 3.9.2 documentation - UNB",
+          "url": "https://www.cs.unb.ca/~bremner/teaching/cs2613/books/python3-doc/library/asyncio-task.html",
+          "domain": "cs.unb.ca",
+          "snippet": "While a Task awaits for the completion of a Future, the event loop runs other Tasks, callbacks, or performs IO operations. Use the high-level asyncio.create_task () function to create Tasks, or the low-level loop.create_task () or ensure_future () functions.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590386.9133031,
+          "score": 0.8323,
+          "signals": {
+            "bm25": 0.9343,
+            "dense": 0.9252,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8855,
+            "provider_consensus": 0.0,
+            "base_score": 0.8323
+          }
+        },
+        {
+          "title": "Python asyncio.create_task(): Run Multiple Tasks Concurrently",
+          "url": "https://www.pythontutorial.net/python-concurrency/python-asyncio-create_task/",
+          "domain": "pythontutorial.net",
+          "snippet": "It’s important that you can create multiple tasks and schedule them to run instantly on the event loop at the same time. To create a task, you pass a coroutine to the create_task () function of the asyncio package.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4059975,
+          "score": 0.7704,
+          "signals": {
+            "bm25": 0.7436,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.48,
+            "rrf": 0.6672,
+            "provider_consensus": 0.3333,
+            "base_score": 0.7704
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "asyncio-doc/examples/create_task.py at master - GitHub",
+          "url": "https://github.com/asyncio-docs/asyncio-doc/blob/master/examples/create_task.py",
+          "domain": "github.com",
+          "snippet": "Asyncio documentation. Contribute to asyncio-docs/asyncio-doc development by creating an account on GitHub.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4111047,
+          "score": 0.7555,
+          "signals": {
+            "bm25": 0.7804,
+            "dense": 0.785,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.7746,
+            "provider_consensus": 0.0,
+            "base_score": 0.7555
+          }
+        },
+        {
+          "title": "Beyond create_task (): A Guide to Concurrent Task Management in Python ...",
+          "url": "https://runebook.dev/en/docs/python/library/asyncio-task/asyncio.create_task",
+          "domain": "runebook.dev",
+          "snippet": "Here is a friendly, detailed explanation of common troubles and alternative methods for asyncio. create_task (), complete with code examples",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4117274,
+          "score": 0.7309,
+          "signals": {
+            "bm25": 0.7208,
+            "dense": 0.9398,
+            "freshness": 0.5,
+            "source_quality": 0.6,
+            "rrf": 0.5631,
+            "provider_consensus": 0.0,
+            "base_score": 0.7309
+          }
+        },
+        {
+          "title": "python - What does asyncio.create_task () do? - Stack Overflow",
+          "url": "https://stackoverflow.com/questions/62528272/what-does-asyncio-create-task-do",
+          "domain": "stackoverflow.com",
+          "snippet": "What does asyncio.create_task () do? It submits the coroutine to run \"in the background\", i.e. concurrently with the current task and all other tasks, switching between them at await points.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4065664,
+          "score": 0.6345,
+          "signals": {
+            "bm25": 0.681,
+            "dense": 0.6125,
+            "freshness": 0.5,
+            "source_quality": 0.8,
+            "rrf": 0.4621,
+            "provider_consensus": 0.0,
+            "base_score": 0.6345
+          }
+        },
+        {
+          "title": "asyncio — Asynchronous I/O — Python 3.15.3 documentation",
+          "url": "https://docs.python.org/3/library/asyncio.html",
+          "domain": "docs.python.org",
+          "snippet": "asyncio is a library to write concurrent code using the async/await syntax. asyncio is used as a foundation for multiple Python asynchronous frameworks that provide high-performance network and web-servers, database connection libraries, distributed task queues, etc.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4045339,
+          "score": 0.4883,
+          "signals": {
+            "bm25": 0.4729,
+            "dense": 0.4235,
+            "freshness": 0.5,
+            "source_quality": 0.92,
+            "rrf": 0.3642,
+            "provider_consensus": 0.3333,
+            "base_score": 0.515,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "Tasks and coroutines — asyncio developer notes documentation",
+          "url": "https://asyncio-notes.readthedocs.io/en/latest/4_asyncio-task.html",
+          "domain": "asyncio-notes.readthedocs.io",
+          "snippet": "In this documentation, some methods are documented as coroutines, even if they are plain Python functions returning a Future. This is intentional to have a freedom of tweaking the implementation of these functions in the future.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4055188,
+          "score": 0.4056,
+          "signals": {
+            "bm25": 0.3836,
+            "dense": 0.2224,
+            "freshness": 0.5,
+            "source_quality": 0.84,
+            "rrf": 0.2691,
+            "provider_consensus": 0.3333,
+            "base_score": 0.4056
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "asyncio — asynchronous I/O scheduler — MicroPython latest documentation",
+          "url": "https://docs.micropython.org/en/latest/library/asyncio.html",
+          "domain": "docs.micropython.org",
+          "snippet": "This is the documentation for the latest development branch of MicroPython and may refer to features that are not available in released versions. If you are looking for the documentation for a specific release, use the drop-down menu on the left and select the desired version.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590386.9127927,
+          "score": 0.2667,
+          "signals": {
+            "bm25": 0.2748,
+            "dense": 0.0543,
+            "freshness": 0.5,
+            "source_quality": 0.62,
+            "rrf": 0.1768,
+            "provider_consensus": 0.0,
+            "base_score": 0.2667
+          }
+        },
+        {
+          "title": "asyncio | Python Standard Library – Real Python",
+          "url": "https://realpython.com/ref/stdlib/asyncio/",
+          "domain": "realpython.com",
+          "snippet": "The Python asyncio module provides a framework for writing asynchronous programs using coroutines, event loops, and tasks. It allows you to write concurrent code using the async and await keywords, making it easier to manage I/O-bound tasks in your code.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590384.4075236,
+          "score": 0.1832,
+          "signals": {
+            "bm25": 0.0026,
+            "dense": 0.2326,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.0871,
+            "provider_consensus": 0.0,
+            "base_score": 0.1832
+          }
+        }
+      ],
+      "labels": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "tech-002": {
+      "id": "tech-002",
+      "type": "technical",
+      "query": "fastmcp python server streamable http",
+      "ok": true,
+      "latency_ms": 6548.0,
+      "stats": {
+        "elapsed_ms": 4769.0,
+        "queries_used": [
+          "fastmcp python server streamable http",
+          "fastmcp python server streamable http documentation"
+        ],
+        "providers_planned": [
+          "ecosia",
+          "github"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "github"
+        ],
+        "cache_hits": 0,
+        "input_count": 30,
+        "deduplicated_count": 27,
+        "duplicates_removed": 0,
+        "distinct_domains": 11,
+        "distinct_providers": 2
+      },
+      "errors": [
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        }
+      ],
+      "results": [
+        {
+          "title": "Streamable Server Demo: FastMCP Streamable HTTP Server",
+          "url": "https://mcpmarket.com/server/streamable-server-demo",
+          "domain": "mcpmarket.com",
+          "snippet": "Streamable Server Demo showcases an MCP server with FastMCP and streamable HTTP transport. Get a Python-based tool server, integrate with Claude Desktop, and learn about efficient streaming APIs.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590389.3168542,
+          "score": 0.89,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.89
+          }
+        },
+        {
+          "title": "sandersouza/grafanaFastMCP — Python FastMCP Server / CLI ( OpenAI Compliance ), com suporte a transportes Server-Sent Events (SSE), Streamable HTTP e STDIO.",
+          "url": "https://github.com/sandersouza/grafanaFastMCP",
+          "domain": "github.com",
+          "snippet": "Python FastMCP Server / CLI ( OpenAI Compliance ), com suporte a transportes Server-Sent Events (SSE), Streamable HTTP e STDIO. ⭐ 8 · Python · updated 2026-06-21T13:15:43Z",
+          "provider": "github",
+          "published": "2026-05-06T16:38:00Z",
+          "retrieved_at": 1798590388.1460788,
+          "score": 0.8751,
+          "signals": {
+            "bm25": 0.9829,
+            "dense": 0.7943,
+            "freshness": 0.6372,
+            "source_quality": 0.86,
+            "rrf": 0.9682,
+            "provider_consensus": 0.0,
+            "base_score": 0.8751
+          },
+          "metadata": {
+            "stars": 8,
+            "language": "Python",
+            "topics": []
+          }
+        },
+        {
+          "title": "sumedhkhodke/oura-mcp-server — Read-only MCP server for the Oura Ring v2 API (FastMCP, Python). Local stdio or hosted Streamable HTTP with GitHub OAuth; ships a Claude Code /oura skill.",
+          "url": "https://github.com/sumedhkhodke/oura-mcp-server",
+          "domain": "github.com",
+          "snippet": "Read-only MCP server for the Oura Ring v2 API (FastMCP, Python). Local stdio or hosted Streamable HTTP with GitHub OAuth; ships a Claude Code /oura skill. ⭐ 1 · Python · updated 2026-10-26T04:06:32Z",
+          "provider": "github",
+          "published": "2026-12-15T22:05:14Z",
+          "retrieved_at": 1798590388.146369,
+          "score": 0.8387,
+          "signals": {
+            "bm25": 0.9089,
+            "dense": 0.7526,
+            "freshness": 0.9736,
+            "source_quality": 0.86,
+            "rrf": 0.8756,
+            "provider_consensus": 0.0,
+            "base_score": 0.8653,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "stars": 1,
+            "language": "Python",
+            "topics": [
+              "claude",
+              "claude-code",
+              "fastmcp",
+              "health",
+              "mcp",
+              "mcp-server",
+              "model-context-protocol",
+              "oura",
+              "oura-ring",
+              "python",
+              "quantified-self",
+              "wearables"
+            ]
+          }
+        },
+        {
+          "title": "http - FastMCP",
+          "url": "https://gofastmcp.com/docs/python-sdk/fastmcp-client-transports-http",
+          "domain": "gofastmcp.com",
+          "snippet": "Streamable HTTP transport for FastMCP Client. Transport implementation that connects to an MCP server via Streamable HTTP Requests. Methods:",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590389.312939,
+          "score": 0.7772,
+          "signals": {
+            "bm25": 0.8106,
+            "dense": 0.934,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.8159,
+            "provider_consensus": 0.0,
+            "base_score": 0.7772
+          }
+        },
+        {
+          "title": "Build with FastMCP (Python) - MCP Manager",
+          "url": "https://docs.mcpmanager.ai/build-your-own-mcp-server/fastmcp",
+          "domain": "docs.mcpmanager.ai",
+          "snippet": "FastMCP is the most widely used Python framework for building MCP servers, and its high-level FastMCP class also ships inside the official MCP Python SDK. It can be a full OAuth authorization server and serve Streamable HTTP, so it can satisfy any of MCP Manager’s three authentication modes.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590391.8852465,
+          "score": 0.7588,
+          "signals": {
+            "bm25": 0.9329,
+            "dense": 0.6592,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.9055,
+            "provider_consensus": 0.0,
+            "base_score": 0.7588
+          }
+        },
+        {
+          "title": "fastmcp.server.http - FastMCP",
+          "url": "https://gofastmcp.com/docs/python-sdk/fastmcp-server-http",
+          "domain": "gofastmcp.com",
+          "snippet": "ASGI application wrapper for Streamable HTTP server transport. Validate Host and Origin headers before requests reach MCP sessions. Middleware that stores each request in a ContextVar and sets transport type. API reference for the fastmcp.server.http module.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590389.3123899,
+          "score": 0.6361,
+          "signals": {
+            "bm25": 0.732,
+            "dense": 0.6001,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.758,
+            "provider_consensus": 0.3333,
+            "base_score": 0.6628,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "josephkamau32/erp-lite-mcp — A Model Context Protocol (MCP) server exposing ERP-style data (sales orders, inventory, purchase requisitions) to AI agents — with a real human-in-the-loop approval gate on write actions. FastAPI + FastMCP + PostgreSQL, Streamable HTTP transport, Dockerized, tested.",
+          "url": "https://github.com/josephkamau32/erp-lite-mcp",
+          "domain": "github.com",
+          "snippet": "A Model Context Protocol (MCP) server exposing ERP-style data (sales orders, inventory, purchase requisitions) to AI agents — with a real human-in-the-loop approval gate on write actions. FastAPI + FastMCP + PostgreSQL, Streamable HTTP transport, Dockerized, tested. ⭐ 9 · Python · updated 2026-09-15T10:22:04Z",
+          "provider": "github",
+          "published": "2026-09-15T10:21:59Z",
+          "retrieved_at": 1798590388.1460183,
+          "score": 0.6063,
+          "signals": {
+            "bm25": 0.752,
+            "dense": 0.3688,
+            "freshness": 0.8183,
+            "source_quality": 0.86,
+            "rrf": 0.7043,
+            "provider_consensus": 0.0,
+            "base_score": 0.6596,
+            "diversity_penalty": 0.0533
+          },
+          "metadata": {
+            "stars": 9,
+            "language": "Python",
+            "topics": [
+              "agentic-ai",
+              "ai-agents",
+              "claude",
+              "claude-desktop",
+              "docker",
+              "enterprise-ai",
+              "erp",
+              "fastapi",
+              "fastmcp",
+              "human-in-the-loop",
+              "llm-tools",
+              "mcp",
+              "mcp-client",
+              "mcp-server",
+              "postgresql",
+              "pytest",
+              "python",
+              "sqlalchemy"
+            ]
+          }
+        },
+        {
+          "title": "legacy-ai-labs/mcp-server-language-converter — Hybrid MCP server exposing 11+ COBOL reverse-engineering tools (AST, ASG, CFG, DFG, copybook resolution, call-graph) for LLM-driven legacy modernization. Dual interface: MCP protocol (STDIO/SSE/Streamable HTTP) via FastMCP 2.0 + REST API via FastAPI. Python, PostgreSQL, LangGraph-ready.",
+          "url": "https://github.com/legacy-ai-labs/mcp-server-language-converter",
+          "domain": "github.com",
+          "snippet": "Hybrid MCP server exposing 11+ COBOL reverse-engineering tools (AST, ASG, CFG, DFG, copybook resolution, call-graph) for LLM-driven legacy modernization. Dual interface: MCP protocol (STDIO/SSE/Streamable HTTP) via FastMCP 2.0 + REST API via FastAPI. Python, PostgreSQL, LangGraph-ready. ⭐ 2 · Python · updated 2026-06-05T18:38:24Z",
+          "provider": "github",
+          "published": "2026-03-09T14:53:15Z",
+          "retrieved_at": 1798590388.1462557,
+          "score": 0.5697,
+          "signals": {
+            "bm25": 0.7586,
+            "dense": 0.4134,
+            "freshness": 0.5707,
+            "source_quality": 0.86,
+            "rrf": 0.7606,
+            "provider_consensus": 0.0,
+            "base_score": 0.6497,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "stars": 2,
+            "language": "Python",
+            "topics": [
+              "ai-agents",
+              "cobol",
+              "fastapi",
+              "fastmcp",
+              "langgraph",
+              "legacy-modernization",
+              "mcp",
+              "model-context-protocol",
+              "python",
+              "reverse-engineering"
+            ]
+          }
+        },
+        {
+          "title": "GTalksTech/auvik-mcp — MCP server for Auvik network monitoring. 15 tools for AI agents (Claude Code, Claude Desktop, Copilot Studio): alert triage and roll-up, device/interface/network inventory, hardware health, config-change detection, remote-access audit, EoL/warranty, performance stats. One guarded write (alert dismissal). Python, FastMCP, stdio and streamable HTTP.",
+          "url": "https://github.com/GTalksTech/auvik-mcp",
+          "domain": "github.com",
+          "snippet": "MCP server for Auvik network monitoring. 15 tools for AI agents (Claude Code, Claude Desktop, Copilot Studio): alert triage and roll-up, device/interface/network inventory, hardware health, config-change detection, remote-access audit, EoL/warranty, performance stats. One guarded write (alert dismissal). Python, FastMCP, stdio and streamable HTTP. ⭐ 3 · Python · updated 2026-12-14T21:13:31Z",
+          "provider": "github",
+          "published": "2026-12-14T11:26:34Z",
+          "retrieved_at": 1798590388.1462007,
+          "score": 0.5696,
+          "signals": {
+            "bm25": 0.7172,
+            "dense": 0.3354,
+            "freshness": 0.9709,
+            "source_quality": 0.86,
+            "rrf": 0.6497,
+            "provider_consensus": 0.0,
+            "base_score": 0.6496,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "stars": 3,
+            "language": "Python",
+            "topics": []
+          }
+        },
+        {
+          "title": "GitHub - rb58853/simple-mcp-server: A python implementation of the ...",
+          "url": "https://github.com/rb58853/simple-mcp-server",
+          "domain": "github.com",
+          "snippet": "This repository is based on the official MCP Python SDK repository, with the objective of creating an MCP server in Python using FastMCP. The project incorporates the following basic functionalities:",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590389.313426,
+          "score": 0.5362,
+          "signals": {
+            "bm25": 0.5824,
+            "dense": 0.5677,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.6248,
+            "provider_consensus": 0.3333,
+            "base_score": 0.6162,
+            "diversity_penalty": 0.08
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        }
+      ],
+      "labels": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "tech-003": {
+      "id": "tech-003",
+      "type": "technical",
+      "query": "qdrant hybrid search sparse dense vectors",
+      "ok": true,
+      "latency_ms": 881.3,
+      "stats": {
+        "elapsed_ms": 695.8,
+        "queries_used": [
+          "qdrant hybrid search sparse dense vectors"
+        ],
+        "providers_planned": [
+          "wikipedia",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 10,
+        "deduplicated_count": 10,
+        "duplicates_removed": 0,
+        "distinct_domains": 9,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "wikipedia",
+          "error": "provider returned zero results"
+        }
+      ],
+      "results": [
+        {
+          "title": "How to Build Hybrid Search in Qdrant (Dense + Sparse)",
+          "url": "https://milos-mitrovic.online/blog/how-to-build-hybrid-search-qdrant-dense-sparse-vectors",
+          "domain": "milos-mitrovic.online",
+          "snippet": "Build hybrid search in Qdrant by fusing dense vectors and BM25 sparse vectors with the Query API and RRF. Step-by-step Python code, config, and fixes.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3544948,
+          "score": 0.89,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.89
+          }
+        },
+        {
+          "title": "Qdrant Python Search: Filters, Hybrid Vectors & Tuning",
+          "url": "https://www.logiclooptech.dev/qdrant-python-search-filters-hybrid-and-tuning/",
+          "domain": "logiclooptech.dev",
+          "snippet": "Master Qdrant Python search with practical examples for filtering, hybrid dense/sparse vectors, pagination, and HNSW tuning.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3551345,
+          "score": 0.8276,
+          "signals": {
+            "bm25": 0.9828,
+            "dense": 0.803,
+            "freshness": 0.5,
+            "source_quality": 0.6,
+            "rrf": 0.8746,
+            "provider_consensus": 0.0,
+            "base_score": 0.8276
+          }
+        },
+        {
+          "title": "Qdrant Hybrid Search | Developer Documentation",
+          "url": "https://developers.llamaindex.ai/python/framework/integrations/vector_stores/qdrant_hybrid/",
+          "domain": "developers.llamaindex.ai",
+          "snippet": "Qdrant supports hybrid search by combining search results from sparse and dense vectors. dense vectors are the ones you have probably already been using — embedding models from OpenAI, BGE, SentenceTransformers, etc. are typically dense embedding models.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3538485,
+          "score": 0.8129,
+          "signals": {
+            "bm25": 0.9191,
+            "dense": 0.9166,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.7531,
+            "provider_consensus": 0.0,
+            "base_score": 0.8129
+          }
+        },
+        {
+          "title": "Hybrid Search with Qdrant - GitHub",
+          "url": "https://github.com/Gbrlmoraes/hybrid_search_with_qdrant",
+          "domain": "github.com",
+          "snippet": "This repository provides a practical implementation of an advanced hybrid search system using the Qdrant vector database. It demonstrates how to combine traditional keyword-based search (sparse vectors) with modern semantic search (dense vectors) for highly relevant results.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3609345,
+          "score": 0.8082,
+          "signals": {
+            "bm25": 0.9018,
+            "dense": 0.8308,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.6354,
+            "provider_consensus": 0.0,
+            "base_score": 0.8082
+          }
+        },
+        {
+          "title": "python - Hybrid Search Qdrant Collection - Stack Overflow",
+          "url": "https://stackoverflow.com/questions/79122268/hybrid-search-qdrant-collection",
+          "domain": "stackoverflow.com",
+          "snippet": "Hybrid search on a vectorized database: Perform a search on dense embeddings and a search of keyword match, this last one can be done on sparse vectors.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3591564,
+          "score": 0.6842,
+          "signals": {
+            "bm25": 0.9093,
+            "dense": 0.4306,
+            "freshness": 0.5,
+            "source_quality": 0.8,
+            "rrf": 0.5214,
+            "provider_consensus": 0.0,
+            "base_score": 0.6842
+          }
+        },
+        {
+          "title": "Qdrant hybrid search: dense and sparse vectors | DeployOpen",
+          "url": "https://deployopen.com/open-source/qdrant/features/hybrid-search-sparse-dense",
+          "domain": "deployopen.com",
+          "snippet": "Hybrid search in Qdrant runs dense and sparse retrieval in one query and fuses the rankings. This page covers how to design the prefetch stages, choose a fusion method, and plan for limits and shards.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3557904,
+          "score": 0.5966,
+          "signals": {
+            "bm25": 0.7526,
+            "dense": 0.4917,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.4108,
+            "provider_consensus": 0.0,
+            "base_score": 0.5966
+          }
+        },
+        {
+          "title": "Introduction_to_Qdrant_Hybrid_Search_in_practice.ipynb - Colab",
+          "url": "https://colab.research.google.com/github/qdrant/examples/blob/master/course/day_3/hybrid_search/Introduction_to_Qdrant_Hybrid_Search_in_practice.ipynb",
+          "domain": "colab.research.google.com",
+          "snippet": "Let's connect to a running Qdrant Cloud cluster and create a collection containing both sparse and dense named vectors. Start coding or generate with AI. Now, we have a collection that...",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.360122,
+          "score": 0.4998,
+          "signals": {
+            "bm25": 0.6095,
+            "dense": 0.3911,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.3035,
+            "provider_consensus": 0.0,
+            "base_score": 0.4998
+          }
+        },
+        {
+          "title": "Hybrid Search - Qdrant",
+          "url": "https://qdrant.tech/documentation/search/text-search/hybrid-search/",
+          "domain": "qdrant.tech",
+          "snippet": "Build hybrid search pipelines in Qdrant by combining dense semantic vectors and BM25 full-text search with the prefetch API and Reciprocal Rank Fusion for comprehensive search results.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.353221,
+          "score": 0.4475,
+          "signals": {
+            "bm25": 0.5334,
+            "dense": 0.3484,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.1993,
+            "provider_consensus": 0.0,
+            "base_score": 0.4475
+          }
+        },
+        {
+          "title": "How to Build Dense-and-Sparse Hybrid Search in Qdrant with RRF Fusion",
+          "url": "https://oneuptime.com/blog/post/2026-08-28-qdrant-dense-sparse-hybrid-search-rrf/view",
+          "domain": "oneuptime.com",
+          "snippet": "Learn how to store named dense and sparse vectors and fuse their candidate rankings with Qdrant's current Query API and Reciprocal Rank Fusion. Dense retrieval is good at semantic similarity, while sparse retrieval preserves exact lexical signals such as product codes, names, and uncommon terms.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3575304,
+          "score": 0.3321,
+          "signals": {
+            "bm25": 0.4961,
+            "dense": 0.0209,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.0982,
+            "provider_consensus": 0.0,
+            "base_score": 0.3321
+          }
+        },
+        {
+          "title": "Hybrid Queries - Qdrant",
+          "url": "https://qdrant.tech/documentation/search/hybrid-queries/",
+          "domain": "qdrant.tech",
+          "snippet": "Run hybrid queries in Qdrant: fuse dense, sparse, multivector, and BM25 results with RRF or DBSF, layer custom scoring with Formula Query, and pick the right method for your data.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590394.3525465,
+          "score": 0.0833,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.11,
+            "diversity_penalty": 0.0267
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    "tech-004": {
+      "id": "tech-004",
+      "type": "technical",
+      "query": "trafilatura python web extraction documentation",
+      "ok": true,
+      "latency_ms": 5233.6,
+      "stats": {
+        "elapsed_ms": 5019.2,
+        "queries_used": [
+          "trafilatura python web extraction documentation",
+          "trafilatura python web extraction documentation documentation"
+        ],
+        "providers_planned": [
+          "github",
+          "ecosia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "github"
+        ],
+        "cache_hits": 0,
+        "input_count": 20,
+        "deduplicated_count": 11,
+        "duplicates_removed": 1,
+        "distinct_domains": 6,
+        "distinct_providers": 1
+      },
+      "errors": [
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        },
+        {
+          "provider": "github",
+          "error": "provider returned zero results"
+        }
+      ],
+      "results": [
+        {
+          "title": "Python usage — Trafilatura 2.4.0 documentation",
+          "url": "https://trafilatura.readthedocs.io/en/latest/usage-python.html",
+          "domain": "trafilatura.readthedocs.io",
+          "snippet": "This tutorial focuses on text extraction from web pages with Python code snippets. Data mining with this library encompasses HTML parsing and language identification.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0701153,
+          "score": 0.9407,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.84,
+            "rrf": 1.0,
+            "provider_consensus": 0.3333,
+            "base_score": 0.9407
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "Trafilatura: discover web content, extract text and metadata",
+          "url": "https://trafilatura.readthedocs.io/",
+          "domain": "trafilatura.readthedocs.io",
+          "snippet": "Trafilatura is a Python package and command-line tool to gather text from the web and turn raw HTML into structured data. It handles web crawling, downloads, scraping, and extraction of main texts, metadata and comments.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0686605,
+          "score": 0.6461,
+          "signals": {
+            "bm25": 0.4838,
+            "dense": 0.882,
+            "freshness": 0.5,
+            "source_quality": 0.84,
+            "rrf": 0.7746,
+            "provider_consensus": 0.3333,
+            "base_score": 0.6728,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "trafilatura/docs/Trafilatura_Overview.ipynb at master · adbar ... - GitHub",
+          "url": "https://github.com/adbar/trafilatura/blob/master/docs/Trafilatura_Overview.ipynb",
+          "domain": "github.com",
+          "snippet": "Python & Command-line tool to gather text and metadata on the Web: Crawling, scraping, extraction, output as CSV, JSON, HTML, MD, TXT, XML - trafilatura/docs/Trafilatura_Overview.ipynb at master · adbar/trafilatura",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590399.5641754,
+          "score": 0.5974,
+          "signals": {
+            "bm25": 0.4286,
+            "dense": 0.7785,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.6672,
+            "provider_consensus": 0.0,
+            "base_score": 0.5974
+          }
+        },
+        {
+          "title": "Tutorials — trafilatura 1.6.2 documentation",
+          "url": "https://trafilatura-epsilla.readthedocs.io/en/latest/tutorials.html",
+          "domain": "trafilatura-epsilla.readthedocs.io",
+          "snippet": "Web scraping how-tos and tutorials.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0762577,
+          "score": 0.5802,
+          "signals": {
+            "bm25": 0.5834,
+            "dense": 0.3702,
+            "freshness": 0.5,
+            "source_quality": 0.84,
+            "rrf": 0.8855,
+            "provider_consensus": 0.3333,
+            "base_score": 0.5802
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "trafilatura: Web scraping tool for text discovery and retrieval",
+          "url": "https://dokk.org/documentation/trafilatura/v1.2.2/",
+          "domain": "dokk.org",
+          "snippet": "Trafilatura is a Python software package and command-line tool which seamlessly downloads, parses, and scrapes web page data: it can extract text & metadata while preserving parts of text formatting and page structure.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0827823,
+          "score": 0.4947,
+          "signals": {
+            "bm25": 0.3037,
+            "dense": 0.6841,
+            "freshness": 0.5,
+            "source_quality": 0.62,
+            "rrf": 0.4621,
+            "provider_consensus": 0.3333,
+            "base_score": 0.4947
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "Usage — trafilatura 1.6.2 documentation",
+          "url": "https://trafilatura-epsilla.readthedocs.io/en/latest/usage.html",
+          "domain": "trafilatura-epsilla.readthedocs.io",
+          "snippet": "Introduction Quickstart Extraction parameters Process files locally Process a list of links Link discovery Further information",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0788383,
+          "score": 0.4913,
+          "signals": {
+            "bm25": 0.4464,
+            "dense": 0.4458,
+            "freshness": 0.5,
+            "source_quality": 0.84,
+            "rrf": 0.5631,
+            "provider_consensus": 0.3333,
+            "base_score": 0.518,
+            "diversity_penalty": 0.0267
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        },
+        {
+          "title": "trafilatura/docs/quickstart.rst at master · adbar/trafilatura",
+          "url": "https://github.com/adbar/trafilatura/blob/master/docs/quickstart.rst",
+          "domain": "github.com",
+          "snippet": "Trafilatura is a tool that simplifies the process of turning raw HTML into structured, meaningful data. This quickstart guide will walk you through the main functions of the software package using Python or the command-line.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0804029,
+          "score": 0.31,
+          "signals": {
+            "bm25": 0.1423,
+            "dense": 0.3635,
+            "freshness": 0.5,
+            "source_quality": 0.86,
+            "rrf": 0.3642,
+            "provider_consensus": 0.0,
+            "base_score": 0.3367,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "Text Extraction Examples | adbar/trafilatura | DeepWiki",
+          "url": "https://deepwiki.com/adbar/trafilatura/9.2-text-extraction-examples",
+          "domain": "deepwiki.com",
+          "snippet": "This document provides practical examples of text extraction workflows using Trafilatura. It demonstrates common extraction patterns, output format processing, text analysis pipelines, and integration scenarios with real code examples.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.083894,
+          "score": 0.2859,
+          "signals": {
+            "bm25": 0.0,
+            "dense": 0.628,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.2859
+          }
+        },
+        {
+          "title": "Document Class and Data Structures | adbar/trafilatura | DeepWiki",
+          "url": "https://deepwiki.com/adbar/trafilatura/4.2-document-class-and-data-structures",
+          "domain": "deepwiki.com",
+          "snippet": "This page documents the Document class, the primary structured data container in the trafilatura extraction system for holding extracted web page content and metadata. It explains its fields and data flow, serialization, and related configuration objects.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590399.5660422,
+          "score": 0.2434,
+          "signals": {
+            "bm25": 0.0972,
+            "dense": 0.4008,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.0871,
+            "provider_consensus": 0.0,
+            "base_score": 0.27,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "trafilatura · PyPI",
+          "url": "https://pypi.org/project/trafilatura/",
+          "domain": "pypi.org",
+          "snippet": "It includes all necessary discovery and text processing components to perform web crawling, downloads, scraping, and extraction of main texts, metadata and comments.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590397.0725605,
+          "score": 0.2085,
+          "signals": {
+            "bm25": 0.1326,
+            "dense": 0.0,
+            "freshness": 0.5,
+            "source_quality": 0.62,
+            "rrf": 0.1768,
+            "provider_consensus": 0.3333,
+            "base_score": 0.2085
+          },
+          "metadata": {
+            "also_from": [
+              "ecosia"
+            ]
+          }
+        }
+      ],
+      "labels": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "tech-005": {
+      "id": "tech-005",
+      "type": "technical",
+      "query": "reciprocal rank fusion implementation information retrieval",
+      "ok": true,
+      "latency_ms": 2434.3,
+      "stats": {
+        "elapsed_ms": 2211.6,
+        "queries_used": [
+          "reciprocal rank fusion implementation information retrieval"
+        ],
+        "providers_planned": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "providers_responded": [
+          "ecosia",
+          "wikipedia"
+        ],
+        "cache_hits": 0,
+        "input_count": 11,
+        "deduplicated_count": 11,
+        "duplicates_removed": 0,
+        "distinct_domains": 10,
+        "distinct_providers": 2
+      },
+      "errors": [],
+      "results": [
+        {
+          "title": "Reciprocal Rank Fusion: Merging Multiple Retrieval Results into a ...",
+          "url": "https://www.wickedsmartdata.com/articles/reciprocal-rank-fusion-merging-multiple-retrieval-results-into-a-single-ranked-list-for-hybrid-rag-pipelines",
+          "domain": "wickedsmartdata.com",
+          "snippet": "This lesson teaches you Reciprocal Rank Fusion from the formula up through a complete, production-ready Python implementation, so you can build retrievers that outperform either approach alone.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9878476,
+          "score": 0.8217,
+          "signals": {
+            "bm25": 1.0,
+            "dense": 0.756,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 1.0,
+            "provider_consensus": 0.0,
+            "base_score": 0.8217
+          }
+        },
+        {
+          "title": "Reciprocal Rank Fusion: How Hybrid Search Really Works - Redis",
+          "url": "https://redis.io/blog/reciprocal-rank-fusion/",
+          "domain": "redis.io",
+          "snippet": "This guide covers what reciprocal rank fusion is, why raw scores from different retrievers usually shouldn't be added directly, where rank fusion shows up in production systems, and why retrieval speed matters more than the fusion step itself.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9863315,
+          "score": 0.576,
+          "signals": {
+            "bm25": 0.4783,
+            "dense": 0.694,
+            "freshness": 0.5,
+            "source_quality": 0.55,
+            "rrf": 0.8223,
+            "provider_consensus": 0.0,
+            "base_score": 0.576
+          }
+        },
+        {
+          "title": "Binary search",
+          "url": "https://en.wikipedia.org/wiki/Binary_search",
+          "domain": "en.wikipedia.org",
+          "snippet": "language library implementation of binary search had the same overflow bug for more than nine years. In a practical implementation, the variables used",
+          "provider": "wikipedia",
+          "published": "2026-12-17T13:36:45Z",
+          "retrieved_at": 1798590400.1595008,
+          "score": 0.5628,
+          "signals": {
+            "bm25": 0.6677,
+            "dense": 0.0,
+            "freshness": 0.9766,
+            "source_quality": 0.9,
+            "rrf": 0.9401,
+            "provider_consensus": 0.0,
+            "base_score": 0.5628
+          },
+          "metadata": {
+            "language": "en"
+          }
+        },
+        {
+          "title": "An Analysis of Fusion Functions for Hybrid Retrieval",
+          "url": "https://arxiv.org/abs/2210.11934",
+          "domain": "arxiv.org",
+          "snippet": "In particular, we examine fusion by a convex combination (CC) of lexical and semantic scores, as well as the Reciprocal Rank Fusion (RRF) method, and identify their advantages and potential pitfalls.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9870973,
+          "score": 0.5084,
+          "signals": {
+            "bm25": 0.3898,
+            "dense": 0.4932,
+            "freshness": 0.5,
+            "source_quality": 0.9,
+            "rrf": 0.7082,
+            "provider_consensus": 0.0,
+            "base_score": 0.5084
+          }
+        },
+        {
+          "title": "Better RAG Results With Reciprocal Rank Fusion | MongoDB",
+          "url": "https://www.mongodb.com/resources/basics/reciprocal-rank-fusion",
+          "domain": "mongodb.com",
+          "snippet": "Learn more about reciprocal rank fusion (RRF) and how to implement it into hybrid search. Discover its use cases and limitations.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9855547,
+          "score": 0.4498,
+          "signals": {
+            "bm25": 0.0286,
+            "dense": 1.0,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.5976,
+            "provider_consensus": 0.0,
+            "base_score": 0.4498
+          }
+        },
+        {
+          "title": "Reciprocal rank fusion outperforms condorcet and individual rank ...",
+          "url": "https://dl.acm.org/doi/10.1145/1571941.1572114",
+          "domain": "dl.acm.org",
+          "snippet": "Reciprocal Rank Fusion (RRF), a simple method for combining the document rankings from multiple IR systems, consistently yields better results than any individual system, and better results than the standard method Condorcet Fuse.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9840171,
+          "score": 0.433,
+          "signals": {
+            "bm25": 0.0156,
+            "dense": 0.8543,
+            "freshness": 0.5,
+            "source_quality": 0.88,
+            "rrf": 0.4904,
+            "provider_consensus": 0.0,
+            "base_score": 0.433
+          }
+        },
+        {
+          "title": "Reciprocal Rank Fusion (RRF) Explained | AI/TLDR",
+          "url": "https://ai-tldr.dev/learn/rag/retrieval-and-reranking/reciprocal-rank-fusion/",
+          "domain": "ai-tldr.dev",
+          "snippet": "Reciprocal Rank Fusion merges ranked lists from keyword and vector search into one. Learn the simple formula behind RRF and why hybrid search relies on it.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9832144,
+          "score": 0.3093,
+          "signals": {
+            "bm25": 0.0215,
+            "dense": 0.5334,
+            "freshness": 0.5,
+            "source_quality": 0.6,
+            "rrf": 0.3864,
+            "provider_consensus": 0.0,
+            "base_score": 0.3093
+          }
+        },
+        {
+          "title": "MMMORRF: Multimodal Multilingual MOdularized Reciprocal Rank Fusion",
+          "url": "https://arxiv.org/html/2503.20698v4",
+          "domain": "arxiv.org",
+          "snippet": "We create a search system MMMORRF that extracts text and features from both visual and audio modalities and integrates them with a novel modality-aware weighted reciprocal rank fusion.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9900525,
+          "score": 0.279,
+          "signals": {
+            "bm25": 0.0199,
+            "dense": 0.4997,
+            "freshness": 0.5,
+            "source_quality": 0.9,
+            "rrf": 0.0924,
+            "provider_consensus": 0.0,
+            "base_score": 0.3057,
+            "diversity_penalty": 0.0267
+          }
+        },
+        {
+          "title": "Reciprocal Rank Fusion (RRF) explained in 4 mins. - Medium",
+          "url": "https://medium.com/@devalshah1619/mathematical-intuition-behind-reciprocal-rank-fusion-rrf-explained-in-2-mins-002df0cc5e2a",
+          "domain": "medium.com",
+          "snippet": "Unlock the power of Reciprocal Rank Fusion (RRF) to supercharge your search algorithms. Learn the math behind RRF and why it outperforms traditional ranking methods.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.9847918,
+          "score": 0.2612,
+          "signals": {
+            "bm25": 0.0233,
+            "dense": 0.4517,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.1876,
+            "provider_consensus": 0.0,
+            "base_score": 0.2612
+          }
+        },
+        {
+          "title": "Reciprocal Rank Fusion (RRF): Formula and SQL Example",
+          "url": "https://www.paradedb.com/learn/search-concepts/reciprocal-rank-fusion",
+          "domain": "paradedb.com",
+          "snippet": "Learn how Reciprocal Rank Fusion combines keyword and vector search rankings, with the RRF formula, a worked example, and PostgreSQL SQL.",
+          "provider": "ecosia",
+          "published": null,
+          "retrieved_at": 1798590401.991945,
+          "score": 0.2488,
+          "signals": {
+            "bm25": 0.0286,
+            "dense": 0.3714,
+            "freshness": 0.5,
+            "source_quality": 0.5,
+            "rrf": 0.2855,
+            "provider_consensus": 0.0,
+            "base_score": 0.2488
+          }
+        }
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ]
+    }
+  }
+}

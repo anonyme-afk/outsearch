@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "outsearch"
+version = "0.1.0"
+description = "Open-source web search and intelligence engine for AI agents, exposed over MCP."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "outsearch contributors" }]
+keywords = ["mcp", "search", "retrieval", "rag", "web-crawler", "llm"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+  "mcp>=2.4,<3",
+  "aiohttp>=3.9,<4",
+  "trafilatura>=2.0,<3",
+  "pypdf>=5.0,<7",
+  "markdownify>=0.13,<2",
+  "beautifulsoup4>=4.12,<5",
+  "lxml>=5.0,<7",
+  "pydantic>=2.7,<3",
+  "tiktoken>=0.7,<1",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+server = ["uvicorn>=0.30,<1"]
+semantic = ["tiktoken>=0.7,<1"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+outsearch = "outsearch.mcp.server:main"
+outsearch-bench = "outsearch.benchmarks.run:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["outsearch"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
